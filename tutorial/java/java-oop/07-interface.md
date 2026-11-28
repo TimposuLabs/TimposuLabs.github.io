@@ -3,6 +3,10 @@ sidebar_position: 10
 title: 'Interface'
 ---
 
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu mendefinisikan dan mengimplementasikan interface.
+:::
+
 ## 📌 Definisi Interface
 Interface adalah blueprint dalam Java yang digunakan untuk mendefinisikan **kontrak (contract)** yang harus diimplementasikan oleh class.
 
@@ -12,7 +16,7 @@ Interface berisi:
 
 Tujuan:
 - Mendukung abstraction
-- Mendukung multiple inheritance
+- Memungkinkan satu class memiliki banyak tipe
 - Membuat kode lebih fleksibel
 
 ## 🔑 Keyword `implements`
@@ -132,6 +136,82 @@ public class Main {
 Transportasi
 ```
 
+### 🔹 Private Method (Java 9+)
+
+Method `private` dipakai untuk berbagi kode di antara method lain **di dalam interface itu sendiri**.
+
+```java
+interface Pencatat {
+    default void info(String pesan) {
+        System.out.println(format("INFO", pesan));
+    }
+
+    default void error(String pesan) {
+        System.out.println(format("ERROR", pesan));
+    }
+
+    private String format(String level, String pesan) {
+        return "[" + level + "] " + pesan;
+    }
+}
+
+class Aplikasi implements Pencatat {}
+
+public class Main {
+    public static void main(String[] args) {
+        Aplikasi app = new Aplikasi();
+        app.info("Mulai");
+        app.error("Gagal");
+    }
+}
+```
+
+📌 Output:
+```text
+[INFO] Mulai
+[ERROR] Gagal
+```
+
+## ⚔️ Konflik Default Method
+
+Jika dua interface yang tidak saling mewarisi memiliki `default` method dengan bentuk yang sama, class **wajib** meng-override-nya. `NamaInterface.super.method()` memanggil salah satu versinya.
+
+```java
+interface Printer {
+    default String info() {
+        return "Printer";
+    }
+}
+
+interface Scanner {
+    default String info() {
+        return "Scanner";
+    }
+}
+
+class MesinKantor implements Printer, Scanner {
+    @Override
+    public String info() {
+        return Printer.super.info() + " + " + Scanner.super.info();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(new MesinKantor().info());
+    }
+}
+```
+
+📌 Output:
+```text
+Printer + Scanner
+```
+
+:::note
+Method hasil implementasi interface harus `public`, karena method abstract pada interface bersifat `public`.
+:::
+
 ## ⚡ Functional Interface (Java 8+)
 
 Functional Interface adalah interface yang hanya memiliki **satu method abstract**.
@@ -159,6 +239,15 @@ public class Main {
 ```
 8
 ```
+
+## Latihan
+
+1. Buat interface `Bergerak`, lalu implementasikan pada dua class yang tidak berkerabat.
+2. Buat dua interface dengan default method yang sama, lalu selesaikan konfliknya.
+
+## Ringkasan
+
+Interface adalah kontrak. Satu class dapat mengimplementasikan banyak interface.
 
 ## 🎯 Penutup
 

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 15
+sidebar_position: 18
 title: 'Penutup Java OOP'
 ---
 
@@ -12,6 +12,12 @@ Dalam pembelajaran Java OOP, kita telah memahami beberapa konsep penting:
 - **Inheritance** → pewarisan sifat antar class
 - **Polymorphism** → satu interface, banyak implementasi
 - **Abstraction** → menyembunyikan kompleksitas
+- **Interface** → kontrak yang bisa diimplementasikan banyak class
+- **static dan final** → anggota milik class, serta pembatasan perubahan
+- **Class Object** → `toString()`, `equals()`, dan `hashCode()`
+- **Enum dan Record** → pilihan tetap dan pembawa data
+- **Relasi antar object** → association, aggregation, composition
+- **Exception Handling** → menangani kegagalan
 
 Semua konsep ini membantu membangun sistem yang:
 - Modular
@@ -66,9 +72,18 @@ Selalu perbaiki kode:
 - Kurangi duplikasi
 - Perjelas struktur
 
+## ➡️ Belajar Apa Selanjutnya?
+
+| Materi | Manfaat |
+| --- | --- |
+| [Java Generic](/java/java-generic) | Kode yang aman untuk berbagai tipe |
+| [Java Collection](/java/java-collection) | Menyimpan dan mengolah kumpulan data |
+| [Java Lambda](/java/java-lambda) | Menulis perilaku secara ringkas |
+| [Java Stream](/java/java-stream) | Memproses data secara deklaratif |
+| [Java Unit Test](/java/java-unit-test) | Memastikan kode bekerja sesuai harapan |
+
 ## 🎯 Penutup
 
 OOP adalah fondasi penting dalam pengembangan software modern. Dengan memahami dan menerapkannya secara konsisten, kamu dapat membangun aplikasi yang profesional, scalable, dan siap digunakan di dunia industri.
 
 Terus belajar, terus praktik, dan jangan berhenti eksplorasi 🚀
-

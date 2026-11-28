@@ -1,169 +1,258 @@
 ---
-sidebar_position: 13
+sidebar_position: 17
 title: 'Mini Project Java OOP'
 ---
 
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu menerapkan konsep OOP dalam satu aplikasi.
+:::
+
 ## 📌 Deskripsi
-Mini project ini mendemonstrasikan penerapan OOP pada sistem sederhana (Studi Kasus Mini Project: Sistem Manajemen Mahasiswa):
-- Mengelola data **Mahasiswa**, **Dosen**, dan **Mata Kuliah**
-- Relasi antar object (association)
-- Penerapan encapsulation, composition, dan basic polymorphism
+
+Kita membuat **Sistem Akademik** sederhana yang berjalan di konsol:
+
+- mengelola data **Mahasiswa**, **Dosen**, dan **Mata Kuliah**;
+- mendaftarkan mata kuliah ke mahasiswa dengan batas SKS;
+- menolak pendaftaran ganda atau yang melebihi batas.
 
 ## 🧱 Desain Class
 
-### 🔹 Class Mahasiswa
-- atribut: nim, nama, daftar mata kuliah
-- method: `tambahMataKuliah()`, `tampilkanData()`
+```mermaid
+classDiagram
+    class Orang {
+        <<abstract>>
+        -String nama
+        +getNama() String
+        +peran() String
+        +identitas() String
+    }
+    class Dosen {
+        -String nidn
+    }
+    class Mahasiswa {
+        -String nim
+        -List~MataKuliah~ daftar
+        +ambil(MataKuliah mk)
+    }
+    class MataKuliah {
+        <<record>>
+        String kode
+        String nama
+        int sks
+        Dosen pengampu
+    }
+    Orang <|-- Dosen
+    Orang <|-- Mahasiswa
+    Mahasiswa o-- MataKuliah : mengambil
+    MataKuliah --> Dosen : diampu
+```
 
-### 🔹 Class Dosen
-- atribut: nidn, nama
-- method: `tampilkanData()`
+## 🔧 Implementasi
 
-### 🔹 Class MataKuliah
-- atribut: kode, nama, dosen
-- method: `tampilkanInfo()`
+Simpan setiap class di file yang sesuai, semuanya dalam **satu folder**.
 
-## 🔧 Implementasi Awal (Versi Sederhana)
+### 📁 `Orang.java`
+```java title=Orang.java
+public abstract class Orang {
+    private final String nama;
 
-### 📁 `Mahasiswa.java`
-```java
-import java.util.ArrayList;
-
-class Mahasiswa {
-    private String nim;
-    private String nama;
-    private ArrayList<MataKuliah> listMK = new ArrayList<>();
-
-    public Mahasiswa(String nim, String nama) {
-        this.nim = nim;
+    protected Orang(String nama) {
+        if (nama == null || nama.isBlank()) {
+            throw new IllegalArgumentException("Nama wajib diisi");
+        }
         this.nama = nama;
     }
 
-    public void tambahMataKuliah(MataKuliah mk) {
-        listMK.add(mk);
+    public String getNama() {
+        return nama;
     }
 
-    public void tampilkanData() {
-        System.out.println("NIM: " + nim);
-        System.out.println("Nama: " + nama);
-        System.out.println("Mata Kuliah:");
-        for (MataKuliah mk : listMK) {
-            System.out.println("- " + mk.getNama());
-        }
+    public abstract String peran();
+
+    public abstract String identitas();
+
+    @Override
+    public String toString() {
+        return peran() + " " + identitas() + " - " + nama;
     }
 }
 ```
 
 ### 📁 `Dosen.java`
-```java
-class Dosen {
-    private String nidn;
-    private String nama;
+```java title=Dosen.java
+public class Dosen extends Orang {
+    private final String nidn;
 
     public Dosen(String nidn, String nama) {
+        super(nama);
         this.nidn = nidn;
-        this.nama = nama;
     }
 
-    public String getNama() {
-        return nama;
+    @Override
+    public String peran() {
+        return "Dosen";
+    }
+
+    @Override
+    public String identitas() {
+        return nidn;
     }
 }
 ```
 
 ### 📁 `MataKuliah.java`
-```java
-class MataKuliah {
-    private String kode;
-    private String nama;
-    private Dosen dosen;
+```java title=MataKuliah.java
+public record MataKuliah(String kode, String nama, int sks, Dosen pengampu) {
 
-    public MataKuliah(String kode, String nama, Dosen dosen) {
-        this.kode = kode;
-        this.nama = nama;
-        this.dosen = dosen;
+    public MataKuliah {
+        if (sks <= 0) {
+            throw new IllegalArgumentException("SKS harus lebih dari 0");
+        }
     }
 
-    public String getNama() {
-        return nama;
+    public String info() {
+        return kode + " - " + nama + " (" + sks + " SKS, " + pengampu.getNama() + ")";
+    }
+}
+```
+
+### 📁 `PendaftaranException.java`
+```java title=PendaftaranException.java
+public class PendaftaranException extends Exception {
+    public PendaftaranException(String pesan) {
+        super(pesan);
+    }
+}
+```
+
+### 📁 `Mahasiswa.java`
+```java title=Mahasiswa.java
+import java.util.ArrayList;
+import java.util.List;
+
+public class Mahasiswa extends Orang {
+    private static final int BATAS_SKS = 6;
+
+    private final String nim;
+    private final List<MataKuliah> daftar = new ArrayList<>();
+
+    public Mahasiswa(String nim, String nama) {
+        super(nama);
+        this.nim = nim;
     }
 
-    public void tampilkanInfo() {
-        System.out.println(kode + " - " + nama + " (Dosen: " + dosen.getNama() + ")");
+    public void ambil(MataKuliah mk) throws PendaftaranException {
+        if (daftar.contains(mk)) {
+            throw new PendaftaranException(mk.kode() + " sudah diambil");
+        }
+        if (totalSks() + mk.sks() > BATAS_SKS) {
+            throw new PendaftaranException("Batas " + BATAS_SKS + " SKS terlampaui");
+        }
+        daftar.add(mk);
+    }
+
+    public int totalSks() {
+        int total = 0;
+        for (MataKuliah mk : daftar) {
+            total += mk.sks();
+        }
+        return total;
+    }
+
+    public void tampilkanKrs() {
+        System.out.println("KRS " + getNama() + ":");
+        for (MataKuliah mk : daftar) {
+            System.out.println("- " + mk.info());
+        }
+        System.out.println("Total SKS: " + totalSks());
+    }
+
+    @Override
+    public String peran() {
+        return "Mahasiswa";
+    }
+
+    @Override
+    public String identitas() {
+        return nim;
     }
 }
 ```
 
 ### 📁 `Main.java`
-```java
+```java title=Main.java
 public class Main {
     public static void main(String[] args) {
-        Dosen d1 = new Dosen("D001", "Pak Budi");
+        Dosen budi = new Dosen("D001", "Pak Budi");
+        Mahasiswa ucup = new Mahasiswa("M001", "Ucup");
 
-        MataKuliah mk1 = new MataKuliah("IF101", "Pemrograman Java", d1);
-        MataKuliah mk2 = new MataKuliah("IF102", "Struktur Data", d1);
+        Orang[] orang = {budi, ucup};
+        for (Orang o : orang) {
+            System.out.println(o);
+        }
 
-        Mahasiswa m1 = new Mahasiswa("M001", "Ucup");
-        m1.tambahMataKuliah(mk1);
-        m1.tambahMataKuliah(mk2);
+        MataKuliah java = new MataKuliah("IF101", "Pemrograman Java", 3, budi);
+        MataKuliah struktur = new MataKuliah("IF102", "Struktur Data", 3, budi);
+        MataKuliah basisData = new MataKuliah("IF103", "Basis Data", 3, budi);
 
-        m1.tampilkanData();
+        MataKuliah[] pilihan = {java, java, struktur, basisData};
+        for (MataKuliah mk : pilihan) {
+            try {
+                ucup.ambil(mk);
+                System.out.println("Berhasil: " + mk.kode());
+            } catch (PendaftaranException e) {
+                System.out.println("Gagal: " + e.getMessage());
+            }
+        }
+
+        ucup.tampilkanKrs();
     }
 }
+```
+
+## ▶️ Menjalankan
+
+```bash
+javac *.java
+java Main
 ```
 
 📌 Output:
-```
-NIM: M001
-Nama: Ucup
-Mata Kuliah:
-- Pemrograman Java
-- Struktur Data
-```
-
-## ♻️ Refactoring dengan Prinsip OOP
-
-### 🔹 Perbaikan:
-- Tambahkan method tampilkan detail MataKuliah
-- Gunakan encapsulation lebih baik
-- Kurangi duplikasi tanggung jawab
-
-### 📁 Mahasiswa (Refactored)
-```java
-public void tampilkanData() {
-    System.out.println("NIM: " + nim);
-    System.out.println("Nama: " + nama);
-    System.out.println("Mata Kuliah:");
-    for (MataKuliah mk : listMK) {
-        mk.tampilkanInfo();
-    }
-}
+```text
+Dosen D001 - Pak Budi
+Mahasiswa M001 - Ucup
+Berhasil: IF101
+Gagal: IF101 sudah diambil
+Berhasil: IF102
+Gagal: Batas 6 SKS terlampaui
+KRS Ucup:
+- IF101 - Pemrograman Java (3 SKS, Pak Budi)
+- IF102 - Struktur Data (3 SKS, Pak Budi)
+Total SKS: 6
 ```
 
-📌 Output setelah refactor:
-```
-NIM: M001
-Nama: Ucup
-Mata Kuliah:
-IF101 - Pemrograman Java (Dosen: Pak Budi)
-IF102 - Struktur Data (Dosen: Pak Budi)
-```
+`List` dan `ArrayList` adalah penampung data yang ukurannya bisa bertambah. Bahasan lengkapnya ada di seri Java Collection.
 
 ## 🧠 Analisis OOP
 
 | Konsep | Implementasi |
 |------|-------------|
-| Encapsulation | attribute private |
-| Composition | Mahasiswa memiliki MataKuliah |
-| Association | MataKuliah memiliki Dosen |
-| Abstraction | method tampilkanInfo() |
+| Encapsulation | Daftar mata kuliah `private`, hanya bertambah lewat `ambil()` |
+| Inheritance | `Dosen` dan `Mahasiswa` turunan `Orang` |
+| Abstraction | `Orang` abstract dengan kontrak `peran()` dan `identitas()` |
+| Polymorphism | `Orang[]` mencetak perilaku sesuai jenis object |
+| Aggregation | `Mahasiswa` mengacu ke `MataKuliah` yang dibuat di luar |
+| Association | `MataKuliah` diampu `Dosen` |
+| Record | `MataKuliah` sebagai pembawa data |
+| Custom exception | `PendaftaranException` untuk aturan pendaftaran |
 
-## 🚀 Pengembangan Lanjutan
+## 🚀 Tantangan Lanjutan
 
-- Tambah fitur CRUD Mahasiswa
-- Tambah validasi data
-- Gunakan interface untuk service layer
-- Integrasi dengan database
+1. Tambahkan method `batalkan(String kode)`.
+2. Buat menu interaktif dengan `Scanner`.
+3. Tambahkan enum `StatusMahasiswa`, dan tolak pendaftaran jika statusnya tidak aktif.
+4. Cegah dua mata kuliah dengan kode sama, walaupun nama atau SKS-nya berbeda.
 
 ## 🎯 Penutup
-Mini project ini menunjukkan bagaimana konsep OOP digunakan untuk membangun sistem yang terstruktur, modular, dan scalable.
+
+Mini project ini menunjukkan bagaimana konsep OOP bekerja bersama untuk menjaga aturan dalam sebuah program.

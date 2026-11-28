@@ -1,7 +1,11 @@
 ---
-sidebar_position: 11
+sidebar_position: 15
 title: 'Object-Oriented Design'
 ---
+
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu mengenal prinsip SOLID dan diagram class dasar.
+:::
 
 ## 📌 Pengertian OOD
 Object-Oriented Design (OOD) adalah proses merancang sistem perangkat lunak menggunakan prinsip OOP agar:
@@ -53,11 +57,7 @@ class ReportPrinter {
 }
 ```
 
-📌 Output:
-```
-Generate report
-Print report
-```
+Pada contoh yang benar, perubahan cara mencetak tidak mengharuskan perubahan pada class yang membuat laporan.
 
 ### 🔹 2. Open/Closed Principle (OCP)
 Class terbuka untuk ekstensi, tetapi tertutup untuk modifikasi.
@@ -93,16 +93,19 @@ class Circle implements Shape {
 }
 ```
 
-▶️ Output
+▶️ Contoh pemakaian (di dalam `main`):
 
 ```java
 Shape shape = new Circle(7);
 System.out.println(shape.area());
 ```
 
-```bash
+📌 Output:
+```text
 153.93804002589985
 ```
+
+Bentuk baru, misalnya segitiga, cukup dibuat sebagai class baru yang mengimplementasikan `Shape`, tanpa mengubah class yang sudah ada.
 
 ### 🔹 3. Liskov Substitution Principle (LSP)
 
@@ -118,6 +121,7 @@ class Bird {
 }
 
 class Ostrich extends Bird {
+    @Override
     void fly() {
         throw new UnsupportedOperationException("Can't fly");
     }
@@ -155,6 +159,8 @@ interface Worker {
     void eat();
 }
 ```
+
+`Robot` yang mengimplementasikan `Worker` terpaksa menyediakan `eat()` walaupun tidak membutuhkannya.
 
 #### ✅ Perbaikan
 
@@ -218,16 +224,19 @@ class Application {
 }
 ```
 
-▶️ Output
+▶️ Contoh pemakaian (di dalam `main`):
 
 ```java
 Application app = new Application(new MySQLDatabase());
 app.start();
 ```
 
-```
+📌 Output:
+```text
 Connect MySQL
 ```
+
+Cara memberikan dependency dari luar melalui constructor disebut **constructor injection**.
 
 ## 📊 UML Diagram Dasar
 
@@ -253,6 +262,33 @@ Contoh sederhana:
 | + logout()        |
 +-------------------+
 ```
+
+### 🔹 Notasi UML Dasar
+
+| Simbol | Arti |
+| --- | --- |
+| `+` | public |
+| `-` | private |
+| `#` | protected |
+
+```mermaid
+classDiagram
+    class PaymentMethod {
+        <<interface>>
+        +pay(double amount)
+    }
+    class OVO
+    class GoPay
+    class PaymentService {
+        -PaymentMethod paymentMethod
+        +process(double amount)
+    }
+    PaymentMethod <|.. OVO : implements
+    PaymentMethod <|.. GoPay : implements
+    PaymentService --> PaymentMethod : memakai
+```
+
+Penjelasan jenis relasinya ada di materi [Relasi Antar Object](./relasi-antar-object.md).
 
 ## 🔧 Studi Kasus Desain Sederhana (Sistem Pembayaran)
 
@@ -320,6 +356,23 @@ public class Main {
 Pay with OVO: 100000.0
 ```
 
+
+:::note
+Contoh memakai `double` agar sederhana. Untuk perhitungan uang sungguhan, gunakan `BigDecimal` atau simpan satuan terkecil dalam bilangan bulat.
+:::
+
+:::tip
+SOLID adalah **panduan**, bukan aturan wajib. Menambah interface dan class tanpa kebutuhan justru membuat program lebih rumit.
+:::
+
+## Latihan
+
+1. Temukan pelanggaran SRP pada salah satu program Anda.
+2. Tambahkan metode pembayaran baru tanpa mengubah `PaymentService`.
+
+## Ringkasan
+
+SOLID membantu mengatur tanggung jawab dan ketergantungan antar class.
 
 ## 🎯 Kesimpulan
 

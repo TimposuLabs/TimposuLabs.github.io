@@ -3,6 +3,10 @@ sidebar_position: 9
 title: 'Abstraction'
 ---
 
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu memakai abstraction untuk menyederhanakan penggunaan class.
+:::
+
 ## 📌 Pengertian Abstraction
 Abstraction adalah konsep dalam OOP yang digunakan untuk **menyembunyikan detail implementasi** dan hanya menampilkan **fungsi penting (essential features)** kepada pengguna.
 
@@ -49,7 +53,7 @@ Hewan makan
 
 ## 🔌 Interface
 
-Interface adalah blueprint yang hanya berisi method abstract (secara default) dan konstanta.
+Interface mendefinisikan **kontrak**. Method tanpa body di interface secara otomatis `public abstract`. Interface juga dapat memiliki konstanta serta method `default`, `static`, dan `private`.
 
 ### Contoh:
 ```java
@@ -78,12 +82,14 @@ Mobil berjalan
 
 ## ⚖️ Perbedaan Abstract Class vs Interface
 
-| Abstract Class | Interface |
-|---------------|----------|
-| Bisa punya method biasa | Hanya method abstract (default) |
-| Bisa punya constructor | Tidak punya constructor |
-| Menggunakan `extends` | Menggunakan `implements` |
-| Single inheritance | Bisa multiple inheritance |
+| Aspek | Abstract Class | Interface |
+|---|---------------|----------|
+| Method dengan body | Bisa | Bisa, lewat `default`, `static`, dan `private` |
+| Constructor | Punya | Tidak punya |
+| Attribute | Boleh memiliki *instance field* | Hanya konstanta (`public static final`) |
+| Dipakai dengan | `extends` | `implements` |
+| Jumlah per class | Satu superclass | Bisa banyak interface |
+| Cocok untuk | Class yang berkerabat dan berbagi data atau kode | Kemampuan yang bisa dimiliki class yang tidak berkerabat |
 
 ## 🔧 Implementasi dalam Java
 
@@ -117,6 +123,10 @@ public class Main {
 153.86
 ```
 
+:::note
+Abstraction tidak selalu membutuhkan `abstract class` atau `interface`. Method dengan nama yang jelas, misalnya `rekening.setor(...)`, juga menyembunyikan detail dari pemanggilnya.
+:::
+
 ## 🧠 Kapan Menggunakan Abstraction
 
 Gunakan abstraction ketika:
@@ -124,6 +134,15 @@ Gunakan abstraction ketika:
 - Membuat kontrak (interface) antar class
 - Mengurangi kompleksitas sistem
 - Membuat sistem scalable dan fleksibel
+
+## Latihan
+
+1. Tambahkan class `Persegi` yang menurunkan `Shape`.
+2. Jelaskan kapan Anda memilih abstract class dibanding interface.
+
+## Ringkasan
+
+Abstraction membuat pemanggil fokus pada apa yang bisa dilakukan, bukan rinciannya.
 
 ## 🎯 Penutup
 
