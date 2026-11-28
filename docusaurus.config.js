@@ -204,6 +204,10 @@ const config = {
                 to: '/supervised/',
                 label: 'Supervised Learning',
               },
+              {
+                to: '/deeplearning/',
+                label: 'Deeplearning',
+              },
             ],
           },
           {to: '/blog', label: 'Blog', position: 'left'},
@@ -436,6 +440,17 @@ const config = {
           id: 'supervised',
           path: 'tutorial/supervised',
           routeBasePath: 'supervised',
+          sidebarPath: require.resolve('./sidebars.js'),
+          remarkPlugins: [require('remark-math').default],
+          rehypePlugins: [require('rehype-katex').default],
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+          id: 'deeplearning',
+          path: 'tutorial/deeplearning',
+          routeBasePath: 'deeplearning',
           sidebarPath: require.resolve('./sidebars.js'),
           remarkPlugins: [require('remark-math').default],
           rehypePlugins: [require('rehype-katex').default],
