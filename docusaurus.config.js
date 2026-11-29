@@ -206,7 +206,7 @@ const config = {
               },
               {
                 to: '/deeplearning/',
-                label: 'Deeplearning',
+                label: 'Deep Learning',
               },
             ],
           },
