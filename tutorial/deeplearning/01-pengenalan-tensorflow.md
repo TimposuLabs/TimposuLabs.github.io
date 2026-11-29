@@ -117,6 +117,10 @@ Pada project ini, model siap pakai akan diambil dari **TensorFlow Hub**.
 
 Workflow TensorFlow mirip dengan workflow Scikit-Learn. Bedanya, kali ini kita menggunakan data tidak terstruktur.
 
+![Perbandingan enam langkah workflow Scikit-Learn dan workflow TensorFlow](/img/deeplearning/workflow-scikitlearn-tensorflow.webp)
+
+Pada gambar, melatih model dan membuat prediksi digabung dalam satu langkah. Pada diagram berikut, keduanya dipisah, sehingga workflow TensorFlow menjadi tujuh langkah:
+
 ```mermaid
 flowchart TD
     A[1. Siapkan data<br/>ubah menjadi tensor] --> B[2. Pilih model<br/>dari TensorFlow Hub]
