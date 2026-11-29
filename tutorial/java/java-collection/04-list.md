@@ -1,7 +1,11 @@
 ---
-sidebar_position: 4
+sidebar_position: 5
 title: 'Java List'
 ---
+
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu memakai `List` dan memilih antara `ArrayList` dan `LinkedList`.
+:::
 
 `List` adalah struktur data collection yang memiliki sifat sebagai berikut: 
  
@@ -15,21 +19,23 @@ title: 'Java List'
 
  * `ArrayList` adalah implementasi dari `List` seperti pada array.
  * Element pada `ArrayList` diindex seperti array. 
- * Default kapasitas array di `ArrayList` adalah 10, namun ketika kita memasukkan data dan array sudah penuh, maka secara otomatis `ArrayList` akan membuat array baru dengan kapasitas baru dengan ukuran: kapasitas lama + data baru.
+ * Constructor `new ArrayList<>()` memakai kapasitas awal 10 yang baru dialokasikan saat elemen pertama ditambahkan. Saat array di dalamnya penuh, `ArrayList` membuat array baru yang lebih besar. Pada implementasi JDK 21, umumnya kapasitas bertambah sekitar **1,5 kali**. Angka ini adalah detail implementasi, bukan bagian dari spesifikasi.
 
 ## LinkedList
 
-`LinkedList` adalah implementasi `List` dengan struktur data Double Linked List, data yang dimasukan akan berurut sesuai waktu memasukan data. `LinkedList` menampung datanya berdasarkan node per node. 
+`LinkedList` adalah implementasi `List` dengan struktur data Double Linked List, data yang dimasukkan akan berurut sesuai waktu memasukkan data. `LinkedList` menampung datanya berdasarkan node per node. 
 
 ## ArrayList vs LinkedList
 
-| Operation | ArrayList | LinkedList |
-| --- |---|---|
-| add | Cepat kalau indexnya belum penuh | cepat |
-| set | cepat karena berdasar index | lambat |
-| get | cepat | lambat |
-| remove | lambat harus menggeser index | cepat |
+| Operasi | `ArrayList` | `LinkedList` |
+| --- | --- | --- |
+| Tambah di akhir | Cepat, O(1) *amortized* | Cepat, O(1) |
+| Tambah di awal | Lambat, elemen harus digeser | Cepat, O(1) |
+| `get` dan `set` berdasarkan indeks | Cepat, O(1) | Lambat, O(n) |
+| Hapus di awal | Lambat, elemen harus digeser | Cepat, O(1) |
+| Hapus di tengah | O(n), karena menggeser elemen | O(n), karena posisinya harus dicari dulu |
 
+Pada `LinkedList`, penghapusan di tengah hanya menjadi O(1) jika posisinya sudah ditemukan, misalnya saat memakai iterator.
 
 ### Contoh ArrayList
 
@@ -40,7 +46,7 @@ import java.util.List;
 public class DemoList {
 
 	public static void main(String[] args) {
-		List<String> names = new ArrayList<>(); // bisa dimasukan default kapasitas contoh ArrayList<>(100)
+		List<String> names = new ArrayList<>(); // bisa dimasukkan default kapasitas contoh ArrayList<>(100)
 		names.add("Tirta");
 		names.add("Agus");
 		names.add("Fahmi");
@@ -87,3 +93,12 @@ Setelah menghapus data:
 Tirta
 Fahmi
 ```
+
+## Latihan
+
+1. Buat daftar belanja, lalu ubah dan hapus salah satu isinya.
+2. Cari posisi sebuah data dengan `indexOf`.
+
+## Ringkasan
+
+`List` menjaga urutan, memiliki indeks, dan boleh berisi data duplikat. `ArrayList` adalah pilihan yang umum.

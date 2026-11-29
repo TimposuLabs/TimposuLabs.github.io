@@ -1,9 +1,13 @@
 ---
-sidebar_position: 10
+sidebar_position: 12
 title: 'Java Queue'
 ---
 
- `Queue` digunakan untuk memasukan data berdasarkan antrian (siapa yang pertama masuk dia yang pertama keluar) FIFO (First In First Out). Interface `Queue` mempunyai 3 class konkrit yaitu `ArrayDeque`, `PriorityQueue` dan `LinkedList`.
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu memakai `Queue` dan membedakan antrian FIFO dari antrian berprioritas.
+:::
+
+`Queue` digunakan untuk menampung data yang menunggu diproses. Umumnya urutannya **FIFO** (*First In First Out*), tetapi tidak semua implementasinya demikian: `PriorityQueue` mengeluarkan data berdasarkan **prioritas**. Beberapa class konkrit yang umum adalah `ArrayDeque`, `PriorityQueue`, dan `LinkedList`.
 
  ![Queue](/img/java/queue-implementation.png)
  ___source:__ https://www.programiz.com/java-programming/queue_
@@ -17,7 +21,7 @@ title: 'Java Queue'
 * `element()`: Mengembalikan elemen di bagian depan antrian tanpa menghapusnya. Jika antrian kosong, akan menimbulkan exception.
 * `peek()`: Mengembalikan elemen di bagian depan antrian tanpa menghapusnya. Jika antrian kosong, akan mengembalikan nilai `null`.
 
-Interface `Queue` diimplementasikan oleh beberapa class di Java, termasuk `LinkedList`, `ArrayDeque`, dan `PriorityQuee`. Masing-masing class ini menyediakan implementasi yang berbeda dari interface `Queue`, dengan karakteristik dan fitur kinerja yang berbeda.
+Interface `Queue` diimplementasikan oleh beberapa class di Java, termasuk `LinkedList`, `ArrayDeque`, dan `PriorityQueue`. Masing-masing class ini menyediakan implementasi yang berbeda dari interface `Queue`, dengan karakteristik dan fitur kinerja yang berbeda.
 
 ![Queue](https://www.programiz.com/sites/tutorial2program/files/queue-interface.png)
 ___source:__ https://www.programiz.com/java-programming/queue_
@@ -26,7 +30,7 @@ ___source:__ https://www.programiz.com/java-programming/queue_
  
  * `ArrayDeque` = menggunakan array sebagai implementasi queue nya
  * `LinkedList` = menggunakan double linked list sebagai implementasi queue nya
- * `PriorityQueue` = menggunakan array sebagai implementasi queue nya, namun diurutkan menggunakan `Comparable` atau `Comparator`.
+ * `PriorityQueue` = menggunakan struktur *heap* berbasis array. Elemen terdepan ditentukan oleh `Comparable` atau `Comparator`.
 
 Berikut Contoh penggunaan `Queue`:
 
@@ -40,7 +44,7 @@ public class DemoQueue {
 	public static void main(String[] args) {
 		
 //		Queue<String> names = new ArrayDeque<String>();
-		Queue<String> names = new PriorityQueue<String>(); // mengurutkan data element dengan menggukan comparator
+		Queue<String> names = new PriorityQueue<String>(); // mengurutkan data element dengan menggunakan comparator
 		
 		names.add("Ucup");
 		names.add("Dika");
@@ -57,8 +61,62 @@ public class DemoQueue {
 }
 ```
 
+📌 Output:
+
+```text
+Anton
+Dika
+Shena
+Ucup
+0
+```
+
+
 ## Lihat Juga
 
 * https://docs.oracle.com/javase/8/docs/api/java/util/Queue.html
 * https://www.geeksforgeeks.org/queue-interface-java/
 * https://www.programiz.com/java-programming/queue
+
+## Iterasi `PriorityQueue` Tidak Terurut
+
+Hanya **elemen terdepan** yang dijamin sesuai prioritas. Mencetak atau melakukan iterasi **tidak** menjamin urutan. Untuk mendapatkan data secara berurutan, ambil satu per satu dengan `poll()`.
+
+```java
+import java.util.List;
+import java.util.PriorityQueue;
+import java.util.Queue;
+
+public class Main {
+    public static void main(String[] args) {
+        Queue<Integer> angka = new PriorityQueue<>();
+        angka.addAll(List.of(5, 1, 4, 2, 3));
+
+        System.out.println("Dicetak : " + angka);
+
+        System.out.print("Di-poll :");
+        while (!angka.isEmpty()) {
+            System.out.print(" " + angka.poll());
+        }
+        System.out.println();
+    }
+}
+```
+
+📌 Output:
+
+```text
+Dicetak : [1, 2, 4, 5, 3]
+Di-poll : 1 2 3 4 5
+```
+
+`ArrayDeque` dan `PriorityQueue` menolak `null`. `LinkedList` menerimanya, tetapi `null` sebaiknya tidak dipakai di antrian karena `poll()` dan `peek()` memakai `null` sebagai tanda antrian kosong.
+
+## Latihan
+
+1. Buat antrian pelanggan dengan `ArrayDeque`.
+2. Buat `PriorityQueue` pasien yang mendahulukan tingkat kegawatan tertinggi.
+
+## Ringkasan
+
+`Queue` menyediakan dua gaya operasi: yang melempar exception dan yang mengembalikan nilai khusus. `PriorityQueue` bukan FIFO.

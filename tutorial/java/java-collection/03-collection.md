@@ -1,11 +1,15 @@
 ---
-sidebar_position: 3
+sidebar_position: 4
 title: 'Java Interface Collection'
 ---
 
-`Collection` merupakan parrent dari semua interface yang ada pada collections, dan merupakan turunan dari interface `Iterable`.
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu memakai operasi dasar pada interface `Collection`.
+:::
 
-Perbedaan `Collection` dan `Iterable` adalah  data pada `Collection` dapat di modifikasi (bisa ditambah, ubah atau dihapus).
+`Collection` merupakan induk dari interface `List`, `Set`, dan `Queue`, serta merupakan turunan dari interface `Iterable`. Interface `Map` **bukan** turunan `Collection`.
+
+`Iterable` hanya menjamin bahwa elemennya dapat diiterasi. `Collection` menambahkan operasi seperti `size`, `contains`, `add`, dan `remove`. Operasi yang mengubah data bersifat **opsional**: collection yang tidak dapat diubah, misalnya hasil `List.of`, akan melempar `UnsupportedOperationException`.
 
 Contoh:
 
@@ -41,7 +45,7 @@ public class DemoCollection {
         System.out.println("\nCek data");
         System.out.println(names.contains("Vivin"));
         System.out.println(names.containsAll(List.of("Nurul", "Ade")));
-        System.out.println(names.containsAll(List.of("Nurul", "Recky"))); // false -> data yang dimasukan harus lengkap
+        System.out.println(names.containsAll(List.of("Nurul", "Recky"))); // false -> data yang dimasukkan harus lengkap
     }
 }
 ```
@@ -67,3 +71,12 @@ true
 true
 false
 ```
+
+## Latihan
+
+1. Gunakan `addAll`, `retainAll`, dan `removeAll` pada dua collection berisi angka.
+2. Panggil `add` pada hasil `List.of`, lalu baca exception-nya.
+
+## Ringkasan
+
+`Collection` menyediakan operasi umum untuk `List`, `Set`, dan `Queue`. Tidak semua implementasi mendukung operasi yang mengubah data.

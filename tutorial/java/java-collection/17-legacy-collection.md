@@ -1,14 +1,18 @@
 ---
-sidebar_position: 17
+sidebar_position: 20
 title: 'Legacy Collection'
 ---
 
-Collection sudah ada sejak Java versi 1, namun seiring waktu, Java Collection semakin berkembang. Sebenarnya ada beberapa legacy collection (collection jadul) yang belum kita bahas, namun jarang sekali digunakan sekarang ini:
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu mengenali legacy collection dan memilih penggantinya.
+:::
+
+Sebelum Collections Framework hadir pada **Java 1.2**, Java sudah memiliki class seperti `Vector`, `Hashtable`, dan `Stack`. Class lama ini disebut **legacy collection** dan untuk kode baru umumnya sudah digantikan:
 
 
 ## Vector
 
-`Vector` class adalah implementasi dari interface `List`. Cara kerja `Vector` mirip dengan `ArrayList`, yang membedakan adalah semua method di Vector menggunakan kata kunci  synchronized yang artinya dia thread safe. Namun problemnya adalah, karena semua method menggunakan kata kunci synchronized, secara otomatis impact nya ke-performance yang menjadi lambat dibandingkan menggunakan `ArrayList`. Lalu bagaimana jika kita ingin membuat List yang bisa digunakan di proses paralel? Di versi Java baru, sudah disediakan yang lebih canggih untuk itu, oleh karena itu penggunakan Vector sudah jarang sekali ditemui sekarang.
+`Vector` class adalah implementasi dari interface `List`. Cara kerja `Vector` mirip dengan `ArrayList`, yang membedakan adalah semua method di Vector menggunakan kata kunci  synchronized yang artinya setiap method-nya aman dipanggil dari beberapa thread. Rangkaian beberapa pemanggilan tetap perlu disinkronkan sendiri. Namun problemnya adalah, karena semua method menggunakan kata kunci synchronized, secara otomatis impact nya ke-performance yang menjadi lambat dibandingkan menggunakan `ArrayList`. Lalu bagaimana jika kita ingin membuat List yang bisa digunakan di proses paralel? Di versi Java baru, sudah disediakan yang lebih canggih untuk itu, oleh karena itu penggunakan Vector sudah jarang sekali ditemui sekarang.
 
 Contoh `Vector`:
 
@@ -55,8 +59,48 @@ stack.push("Dandi");
 stack.push("Sultan");
 stack.push("Fahmi");
 
-// Error: stack.pop() akan menimbulkan exception EmptyStackException jika stack 0
-for (var value = stack.pop() ; value != null ; value = stack.pop()) {
-	System.out.println(value); 
+// pop() pada stack kosong melempar EmptyStackException,
+// jadi periksa dulu dengan isEmpty()
+while (!stack.isEmpty()) {
+	System.out.println(stack.pop());
 }
 ```
+
+## Pengganti Stack: `ArrayDeque`
+
+```java
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+public class Main {
+    public static void main(String[] args) {
+        Deque<String> stack = new ArrayDeque<>();
+        stack.push("Dandi");
+        stack.push("Sultan");
+        stack.push("Fahmi");
+
+        while (!stack.isEmpty()) {
+            System.out.println(stack.pop());
+        }
+    }
+}
+```
+
+📌 Output:
+
+```text
+Fahmi
+Sultan
+Dandi
+```
+
+`Hashtable` tidak menerima key atau value `null`.
+
+## Latihan
+
+1. Ubah contoh `Vector` agar memakai `ArrayList`.
+2. Ubah contoh `Hashtable` agar memakai `HashMap`.
+
+## Ringkasan
+
+Untuk kode baru, gunakan `ArrayList`, `HashMap` atau `ConcurrentHashMap`, serta `ArrayDeque` sesuai kebutuhan.

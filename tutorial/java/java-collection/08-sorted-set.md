@@ -1,13 +1,17 @@
 ---
-sidebar_position: 8
+sidebar_position: 10
 title: 'Java SortedSet'
 ---
+
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu memakai `SortedSet` dengan `Comparable` atau `Comparator`.
+:::
 
 ![](https://files.codingninjas.in/article_images/sortedset-0-1649608675.webp)
 
 `SortedSet` adalah turunan dari interface `Set`, namun pada `SortedSet` elemen-elemen yang dimasukkan ke dalam `SortedSet` akan otomatis diurutkan.
 
-Jika pada element yang dimasukan adalah turunan atau implementasi dari interface `Comparable`, maka secara otomatis akan diurutkan menggunakan comparable tersebut.
+Jika pada element yang dimasukkan adalah turunan atau implementasi dari interface `Comparable`, maka secara otomatis akan diurutkan menggunakan comparable tersebut.
 
 Jika element bukan turunan atau implementasi dari interface `Comparable`, maka kita bisa menggunakan `Comparator` untuk kemudian di beri tahu kepada `SortedSet` bagaimana cara mengurutkan elemen-elemennya.
 
@@ -23,7 +27,7 @@ Method yang dapat digunakan pada `SortedSet`:
 
 ## SortedSet dengan Comparable
 
-Jika pada element yang dimasukan adalah turunan atau implementasi dari interface `Comparable`, maka secara otomatis akan diurutkan menggunakan comparable tersebut.
+Jika pada element yang dimasukkan adalah turunan atau implementasi dari interface `Comparable`, maka secara otomatis akan diurutkan menggunakan comparable tersebut.
 
 Contoh:
 
@@ -178,3 +182,16 @@ students = Collections.emptySortedSet();
 
 * [Java Comparable](/blog/java-comparable-interface) 
 * [Java Comparator](/blog/java-comparator-interface)
+
+:::warning
+`TreeSet` menentukan duplikat dari hasil perbandingan. Dua `Student` berbeda yang namanya sama akan dianggap **satu data** oleh comparator pada contoh di atas. Lihat [equals, hashCode, dan compareTo](./equals-hashcode-compareto.md).
+:::
+
+## Latihan
+
+1. Urutkan `Student` secara menurun berdasarkan nama.
+2. Gunakan `first`, `last`, `headSet`, dan `tailSet`.
+
+## Ringkasan
+
+`SortedSet` menjaga elemen tetap terurut dan memakai hasil perbandingan untuk menentukan duplikat.

@@ -1,7 +1,11 @@
 ---
-sidebar_position: 23
+sidebar_position: 26
 title: 'Spliterator Interface'
 ---
+
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu membagi data collection dengan `Spliterator`.
+:::
 
 Spliterator adalah interface yang bisa digunakan untuk melakukan partisi data collection. Biasanya ini digunakan ketika kita akan memproses collection dalam jumlah besar, lalu agar lebih cepat di split menjadi beberapa dan diproses secara paralel agar lebih cepat. Penggunaan Spliterator biasanya erat kaitannya dengan Java Thread atau Java Concurrency, namun di  materi ini kita tidak akan membahas tentang itu, lebih fokus ke Spliterator
 
@@ -10,6 +14,7 @@ Contoh:
 ```java
 import java.util.List;
 import java.util.Spliterator;
+import java.util.function.Consumer;
 
 public class DemoSpliteratorInterface {
 	
@@ -59,8 +64,20 @@ Recky
 Vivin
 ```
 
-Spliterator cocok digunakan untuk memproses data collection yang memiliki elemen dengan jumlah yang besar. Misalnya sebuah collection yang memiliki data dengan jumlah 1 juta elemen data, dengan Spliterator kita dapat membaginya, misalnya  menjadi 10 split dengan masing-masing 100 ribu elemen data, kita dapat running/proses masing-masing 10 split tersebut secara paralel.
+Bagian milik `spliterator3` berisi `Ade` dan tidak dicetak pada contoh ini. `estimateSize` adalah perkiraan; untuk list pada contoh ini, nilainya tepat.
+
+
+Spliterator cocok untuk memproses collection berisi banyak elemen. Misalnya, collection berisi satu juta elemen dapat dipecah berulang kali dengan `trySplit`, lalu setiap bagian diproses secara paralel. `trySplit` **tidak menjamin** semua bagian berukuran sama, dan dapat mengembalikan `null` jika data tidak dapat dibagi lagi.
 
 :::info
 Spliterator sering digunakan pada Java Multi Thread
 :::
+
+## Latihan
+
+1. Cetak juga isi `spliterator3`.
+2. Gunakan `tryAdvance` untuk memproses satu elemen.
+
+## Ringkasan
+
+`Spliterator` dapat melakukan iterasi sekaligus membagi data, dan menjadi dasar pemrosesan paralel pada Stream.
