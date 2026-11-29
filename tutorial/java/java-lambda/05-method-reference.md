@@ -1,11 +1,24 @@
 ---
-sidebar_position: 5
+sidebar_position: 7
 title: 'Method Reference'
 ---
 
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu memakai keempat jenis method reference.
+:::
+
 Method Reference berfungsi untuk mempersingkat gaya penulisan yang berasal dari isi lambda yang sudah ada.  Method reference hanya mengakses method lain atau mengakses method yang ada di parameter method lambda-nya. Jadi singkatnya method reference menyederhanakan gaya lambda yang sudah ada menjadi lebih sederhana.
 
-Method reference digunakan apabila kita hanya butuh pengembalian value saja atau tidak perlu melakukan kondisi untuk pengembalian value.
+Method reference dapat dipakai saat isi lambda **hanya memanggil satu method atau constructor** dengan argumen yang diteruskan apa adanya. Method yang dirujuk boleh berisi logika apa pun, termasuk kondisi, dan boleh tidak mengembalikan nilai. Contohnya `System.out::println` sebagai `Consumer`.
+
+## Empat Jenis Method Reference
+
+| Jenis | Bentuk | Setara dengan lambda |
+| --- | --- | --- |
+| Static method | `Integer::parseInt` | `s -> Integer.parseInt(s)` |
+| Instance method dari object tertentu | `app::isUpperCase` | `s -> app.isUpperCase(s)` |
+| Instance method dari sebuah tipe | `String::toUpperCase` | `s -> s.toUpperCase()` |
+| Constructor | `ArrayList::new` | `() -> new ArrayList<>()` |
 
 Perhatikan contoh ekspresi lambda di bawah ini:
 
@@ -13,7 +26,7 @@ Perhatikan contoh ekspresi lambda di bawah ini:
 Predicate<String> predicate = (s) -> s.isBlank();
 ```
 
-Dengan menggunakan method ekspression kode lambda di atas dapat disederhanakan dengan method reference menggunakan karakter `::` contohnya di bawah ini:
+Dengan menggunakan ekspresi kode lambda di atas dapat disederhanakan dengan method reference menggunakan karakter `::` contohnya di bawah ini:
 
 ```java
 Predicate<String> predicate = String::isBlank;
@@ -21,7 +34,7 @@ Predicate<String> predicate = String::isBlank;
 
 ## Menggunakan Method Reference Static
 
-Disini kita akan mencoba menggunakan object lain sebagai type data dalam method reference pada ekspresi lambda. Disini saya membuat sebuah class String utils sederhana yang akan melakukan pengecekan apakah karakter String lowercase atau tidak dengan menggunakan static method `isLowerCase`, jika semua karakter string lowercase maka akan mengembalikan true jika ada salah satu yang tidak lowercase maka akan mengembalikan false.
+Di sini kita akan mencoba menggunakan object lain sebagai type data dalam method reference pada ekspresi lambda. Di sini saya membuat sebuah class String utils sederhana yang akan melakukan pengecekan apakah karakter String lowercase atau tidak dengan menggunakan static method `isLowerCase`, jika semua karakter string lowercase maka akan mengembalikan true jika ada salah satu yang tidak lowercase maka akan mengembalikan false.
 
 ```java
 class StringUtils {
@@ -47,10 +60,10 @@ Predicate<String> predicate1 = StringUtils::isLowerCase;
 ```
 
 :::info
-📝 __Catatan__: Pada method reference, seperti contoh di atas kita tidak perlu memasukan lagi parameter pada method `isLowerCase`, karena tipe data yang digunakan sudah sama dengan ekspresi `(s)` dengan `isLowerCase(s)`, sehingga tidak perlu didefinisikan lagi pada method reference. Tipe data harus sama antara `(s)` dan dan yang berada pada method rerence `isLowerCase(s)`.
+📝 __Catatan__: Pada method reference seperti contoh di atas, kita tidak perlu menuliskan parameter pada `isLowerCase`. Compiler meneruskan parameter dari functional interface ke method tersebut, sehingga tipe parameternya harus **cocok** (*kompatibel*), tidak harus sama persis.
 :::
 
-Dengan menggunakan method reference maka kode ekspresi lambda menjadi lebih efisien 👌.
+Dengan menggunakan method reference maka kode ekspresi lambda menjadi lebih ringkas 👌.
 
 ## Menggunakan Method Reference Non Static
 
@@ -110,9 +123,9 @@ MethodReferenceApp app = new MethodReferenceApp(); // membuat object terlebih da
 Predicate<String> predicate2 = app::isUpperCase;
 ```
 
-## Method Reference di Parameter
+## Instance Method dari Sebuah Tipe
 
-Contoh lain dalam menggunakan method reference, jika kita hanya memanggil method yang ada di parameternya.
+Pada jenis ini, **parameter pertama lambda menjadi object** yang method-nya dipanggil. Jenis ini sering disebut *unbound method reference*. Contoh lambda yang hanya memanggil method milik parameternya:
 
 Contoh:
 
@@ -148,8 +161,8 @@ public class DemoLambdaMethodReference {
         // method lambda-nya. Jadi singkatnya method reference menyederhanakan gaya lambda yang sudah ada
     	// menjadi lebih sederhana.
 
-        // Method reference digunakan apabila kita hanya butuh pengembalian value saja atau
-        // tidak perlu melakukan kondisi untuk pengembalian value.
+        // Method reference dipakai saat isi lambda hanya memanggil satu method
+        // atau constructor dengan argumen yang diteruskan apa adanya.
         //
         // Predicate<String> predicate = (s) -> s.isBlank();
         Predicate<String> predicate = String::isBlank;
@@ -175,7 +188,7 @@ public class DemoLambdaMethodReference {
         System.out.println(predicate2.test("ucup"));
         System.out.println(predicate2.test("UCUP"));
         
-        // 4. Method reference di parameter.
+        // 4. Method reference instance method dari sebuah tipe.
         // Function<String, String> toUpper = (String s) -> s.toUpperCase(); // contoh method reference di parameter (String s)
         Function<String, String> toUpper = String::toUpperCase;
         
@@ -211,3 +224,78 @@ class MethodReferenceApp {
     }
 }
 ```
+
+📌 Output:
+
+```text
+false
+true
+false
+false
+true
+false
+true
+YUDI
+```
+
+## Constructor Reference
+
+`NamaClass::new` merujuk pada constructor. Constructor yang dipilih mengikuti parameter functional interface-nya.
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+import java.util.function.IntFunction;
+import java.util.function.Supplier;
+
+public class Main {
+    record Buku(String judul, int tahun) {
+        Buku(String judul) {
+            this(judul, 2026);
+        }
+    }
+
+    public static void main(String[] args) {
+        Supplier<List<String>> buatList = ArrayList::new;   // () -> new ArrayList<>()
+        Function<String, Buku> satu = Buku::new;            // constructor 1 parameter
+        BiFunction<String, Integer, Buku> dua = Buku::new;  // constructor 2 parameter
+        IntFunction<String[]> buatArray = String[]::new;    // n -> new String[n]
+
+        List<String> data = buatList.get();
+        data.add("Java");
+
+        System.out.println(data);
+        System.out.println(satu.apply("Lambda"));
+        System.out.println(dua.apply("Generic", 2004));
+        System.out.println(buatArray.apply(3).length);
+    }
+}
+```
+
+📌 Output:
+
+```text
+[Java]
+Buku[judul=Lambda, tahun=2026]
+Buku[judul=Generic, tahun=2004]
+3
+```
+
+## `super::method`
+
+Di dalam subclass, `super::namaMethod` merujuk pada implementasi milik superclass.
+
+## Kapan Memakai Lambda?
+
+Gunakan lambda jika argumen perlu diubah, urutannya diganti, atau ada lebih dari satu operasi. Contoh `x -> hitung(x, 10)` tidak dapat ditulis sebagai method reference tanpa method tambahan.
+
+## Latihan
+
+1. Ubah `s -> Integer.parseInt(s)` menjadi method reference.
+2. Buat `Function<String, StringBuilder>` dengan constructor reference.
+
+## Ringkasan
+
+Method reference mempersingkat lambda yang hanya meneruskan argumen ke method atau constructor. Ada empat jenis: static, instance dari object, instance dari tipe, dan constructor.

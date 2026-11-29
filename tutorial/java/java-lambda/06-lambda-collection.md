@@ -1,13 +1,17 @@
 ---
-sidebar_position: 6
+sidebar_position: 8
 title: 'Lambda pada Collection'
 ---
+
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu memakai lambda untuk mengolah Collection dan Map.
+:::
 
 Saat fitur Lambda keluar di Java 8, ada banyak sekali default method yang ditambahkan ke Java Collection. Beberapa ada default method yang banyak memanfaatkan fitur Lambda. Di materi ini kita akan bahas beberapa method yang memanfaatkan Lambda.
 
 ## 1️⃣ `Iterable.forEach`
 
-Di dalam interface `Iterable` terdapat method `forEach` yang memiliki parameter `Consumer`, yang merupakan iterface function yang berasal dari package `java.util.function`, yang artinya kita dapat menggunakan ekspresi lambda terhadap method tersebut untuk menerima data.
+Di dalam interface `Iterable` terdapat method `forEach` yang memiliki parameter `Consumer`, yang merupakan interface function yang berasal dari package `java.util.function`, yang artinya kita dapat menggunakan ekspresi lambda terhadap method tersebut untuk menerima data.
 
 :::info
 📑 Baca: [Functional Interface Consumer](/java/java-lambda/functional-interface#consumer)
@@ -29,12 +33,12 @@ Contoh penggunaan Lambda pada Collection `forEach`:
 ```java
 List<String> names = List.of("Ayu", "Novi", "Eby");
 
-// predicate menggunakan for loop
+// menggunakan for loop
 for (var name : names) {
     System.out.println(name);
 }
 
-// predicate menggunakan anonymous class
+// Consumer menggunakan anonymous class
 names.forEach(new Consumer<String>() {
     @Override
     public void accept(String value) {
@@ -42,16 +46,16 @@ names.forEach(new Consumer<String>() {
     }
 });
 
-// predicate menggunakan lambda
+// Consumer menggunakan lambda
 names.forEach(value -> System.out.println(value));
 
-// predicate menggunakan lambda method reference
+// Consumer menggunakan method reference
 names.forEach(System.out::println);
 ```
 
 ## 2️⃣ `Collection.removeIf`
 
-Untuk menghapus elemen menggunakan lambda expression pada collection bisa meggunakan method `removeIf` yang ada pada class `Collection`, yang memiliki parameter `Predicate`, yang merupakan iterface function yang berasal dari package `java.util.function` yang akan mengembalikan nilai boolean.
+Untuk menghapus elemen menggunakan lambda expression pada collection bisa menggunakan method `removeIf` yang ada pada class `Collection`, yang memiliki parameter `Predicate`, yang merupakan interface function yang berasal dari package `java.util.function` yang akan mengembalikan nilai boolean.
 
 :::info
 📑 Baca: [Functional Interface Predicate](/java/java-lambda/functional-interface#predicate)
@@ -106,11 +110,14 @@ for (var n : names) {
    }
 }
 ```
+
+Exception ini **tidak selalu muncul**. Pada kondisi tertentu, misalnya saat menghapus elemen kedua dari belakang, perulangan berhenti tanpa error sehingga bug-nya tidak terlihat. Gunakan `removeIf` atau cara lain pada materi [Iterasi dan Modifikasi](/java/java-collection/iterasi-dan-modifikasi).
+
 :::
 
 ## 3️⃣ `Map.forEach`
 
-Di dalam interface `Map` juga terdapat method `forEach` yang memiliki parameter `BiConsumer`, yang merupakan iterface function yang berasal dari package `java.util.function`, yang artinya kita dapat menggunakan ekspresi lambda terhadap method tersebut untuk menerima data dengan Key dan Value.
+Di dalam interface `Map` juga terdapat method `forEach` yang memiliki parameter `BiConsumer`, yang merupakan interface function yang berasal dari package `java.util.function`, yang artinya kita dapat menggunakan ekspresi lambda terhadap method tersebut untuk menerima data dengan Key dan Value.
 
 Method `forEach` pada interface `Map`:
 
@@ -161,6 +168,77 @@ map.forEach(new BiConsumer<String, String>() {
 map.forEach((key, value) -> System.out.println("Key: " + key + ", Value: " + value));
 ```
 
+## 4️⃣ `List.replaceAll` dan `List.sort`
+
+```java
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) {
+        List<String> names = new ArrayList<>(List.of("sultan", "aan", "komang"));
+
+        names.replaceAll(String::toUpperCase);
+        System.out.println(names);
+
+        names.sort(Comparator.comparingInt(String::length));
+        System.out.println(names);
+    }
+}
+```
+
+📌 Output:
+
+```text
+[SULTAN, AAN, KOMANG]
+[AAN, SULTAN, KOMANG]
+```
+
+`replaceAll` menerima `UnaryOperator`, sedangkan `sort` menerima `Comparator`.
+
+## 5️⃣ `computeIfAbsent` dan `merge`
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+public class Main {
+    public static void main(String[] args) {
+        Map<String, Integer> jumlah = new TreeMap<>();
+        Map<Integer, List<String>> berdasarkanPanjang = new TreeMap<>();
+
+        for (String buah : List.of("apel", "jeruk", "apel", "kiwi")) {
+            jumlah.merge(buah, 1, Integer::sum);
+            berdasarkanPanjang
+                    .computeIfAbsent(buah.length(), k -> new ArrayList<>())
+                    .add(buah);
+        }
+
+        System.out.println(jumlah);
+        System.out.println(berdasarkanPanjang);
+    }
+}
+```
+
+📌 Output:
+
+```text
+{apel=2, jeruk=1, kiwi=1}
+{4=[apel, apel, kiwi], 5=[jeruk]}
+```
+
 ## Dan Masih Banyak Lagi
 
 Sebenarnya masih banyak ekspresi lambda yang terdapat dalam Java Collection, untuk lebih lanjut bisa melihat dokumentasi dari Java Collection.
+
+## Latihan
+
+1. Hapus semua angka negatif dari sebuah list dengan `removeIf`.
+2. Hitung frekuensi huruf dengan `merge`.
+
+## Ringkasan
+
+Banyak default method pada Collection dan Map menerima functional interface, sehingga pengolahan data menjadi ringkas.
