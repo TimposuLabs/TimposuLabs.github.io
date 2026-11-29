@@ -3,22 +3,26 @@ sidebar_position: 3
 title: 'Membuat Project Maven'
 ---
 
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu membuat project Maven dari archetype.
+:::
+
 Maven mendukung pembuatan berbagai macam project dengan mudah menggunakan archetype. Archetype adalah template project yang sudah tersedia. Kita bisa menggunakan yang sudah disediakan oleh maven, pihak ke 3 atau bahkan bisa membuat template archetype sendiri.
 
 ## Membuat Project
 
-Untuk membuat projct dengan mudah di Maven kita bisa menggunakan perintah `mvn archetype:generate` selanjutnya akan tersedia berbagai macam template project, kita menggunakan template `maven-archetype-quickstart` yang disediakan oleh maven:
+Untuk membuat project dengan mudah di Maven kita bisa menggunakan perintah `mvn archetype:generate` selanjutnya akan tersedia berbagai macam template project, kita menggunakan template `maven-archetype-quickstart` yang disediakan oleh maven:
 
 Step by step pembuatan project maven menggunakan template project dari maven:
 
 1. Generate project: `mvn archetype:generate`
-2. Pilih tempate project: `maven-archetype-quickstart`
+2. Pilih template project: `maven-archetype-quickstart`
 3. Pilih template yang dibuat oleh maven, `org.apache.maven.archetypes:maven-archetype-quickstart`
 4. Pilih template version contoh versi `1.5`.
-5. Masukan groupId contoh `com.timposulabs` (groupID adalah nama dari Group Project biasanya nama domain dari organisasi/instansi).
-6. Masukan artifactId contoh `belajar-apache-maven` (artifactId adalah nama project).
-7. Masukan versi project.
-8. Masukan package contoh `com.timposulabs.belajar`
+5. Masukkan groupId contoh `com.timposulabs` (groupID adalah nama dari Group Project biasanya nama domain dari organisasi/instansi).
+6. Masukkan artifactId contoh `belajar-apache-maven` (artifactId adalah nama project).
+7. Masukkan versi project.
+8. Masukkan package contoh `com.timposulabs.belajar`
 9. Verifikasi.
 
 Pastikan terlebih dahulu kita berada di direktori dimana kita akan membuat project.
@@ -96,3 +100,22 @@ Perintah pembuatan project di atas dapat dibuat menggunakan perintah dengan satu
 ```
 mvn archetype:generate -DarchetypeArtifactId=maven-archetype-quickstart -DgroupId=com.timposulabs -DartifactId=belajar-apache-maven -Dpackage=com.timposulabs.belajar -DarchetypeVersion=1.5 -DinteractiveMode=false
 ```
+
+:::warning Pengguna PowerShell
+Di PowerShell, argumen `-D` yang mengandung titik dapat **terpotong**, sehingga perintah di atas gagal dengan pesan *there is no POM in this directory*. Perintah tersebut dapat dipakai di Git Bash, Linux, atau macOS. Di PowerShell, apit setiap argumen `-D` dengan tanda kutip:
+:::
+
+```powershell
+mvn archetype:generate "-DarchetypeArtifactId=maven-archetype-quickstart" "-DgroupId=com.timposulabs" "-DartifactId=belajar-apache-maven" "-Dpackage=com.timposulabs.belajar" "-DarchetypeVersion=1.5" "-DinteractiveMode=false"
+```
+
+Masalah ini kami temukan pada PowerShell 7.6 dan Windows PowerShell. Bentuk yang diberi tanda kutip berhasil pada keduanya.
+
+## Latihan
+
+1. Buat project baru dengan `artifactId` berbeda.
+2. Apa kegunaan `groupId`, `artifactId`, dan `package`?
+
+## Ringkasan
+
+Archetype adalah template project. Gunakan mode interaktif atau satu baris perintah, dan perhatikan tanda kutip di PowerShell.

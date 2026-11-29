@@ -1,17 +1,21 @@
 ---
-sidebar_position: 10
+sidebar_position: 14
 title: 'Multi Module Project'
 ---
+
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu membagi project menjadi beberapa module dan mem-build-nya.
+:::
 
 Saat aplikasi kita sudah sangat besar, kadang ada baiknya kita buat aplikasi dalam bentuk modular. Misal kita pisahkan module model, controller, view, service, repository, dan lain-lain. Untungnya, Maven mendukung pembuatan project multi module.
 
 Untuk membuat module baru, di dalam project yang sudah ada, kita hanya tinggal membuat folder baru, lalu menambahkan setting `pom.xml` di folder tersebut. Module harus memiliki parent, dimana parent nya adalah project diatas folder tersebut. Selanjutnya, di parent nya pun, module harus di include.
 
-Contoh misalnya kita mempunyai sebuah project (parrent) yang akan dipecah menjadi beberapa module yakni `app` dan `data` (child).
+Contoh misalnya kita mempunyai sebuah project (parent) yang akan dipecah menjadi beberapa module yakni `app` dan `data` (child).
 
 ## 1️⃣ Membuat direktori module
 
-Tahap pertama adalah membuat direktori di project kita yaitu direktori `app` dan `data`, dan memimdahkan file code `Person.java` ke dalam module `data`, dan class main `App.java` ke dalam module `app`, sehingga strukturnya sebagai berikut:
+Tahap pertama adalah membuat direktori di project kita yaitu direktori `app` dan `data`, dan memindahkan file code `Person.java` ke dalam module `data`, dan class main `App.java` ke dalam module `app`, sehingga strukturnya sebagai berikut:
 
 ```
 belajar-apache-maven
@@ -35,8 +39,10 @@ belajar-apache-maven
 │   └── src
 │       └── main
 │           └── java
-│               └── com.timposulabs.belajar
-│                   └── Person.java
+│               └── com
+│                   └── timposulabs
+│                       └── belajar
+│                           └── Person.java
 └── pom.xml
 ```
 
@@ -61,7 +67,7 @@ Untuk konfigurasi `pom.xml` pada module `app` adalah sebagai berikut:
 </project>
 ```
 
-Yang perlu menjadi perhatian adalah pada tag `<parent>` sebagai project parrentnya dan `<artifactId>` sebagai nama modulenya.
+Yang perlu menjadi perhatian adalah pada tag `<parent>` sebagai project parentnya dan `<artifactId>` sebagai nama modulenya.
 
 ## 3️⃣ Konfigurasi `pom.xml` pada module `data`
 
@@ -84,9 +90,9 @@ Konfigurasinya sama seperti pada module `app` yang membedakan cuma pada nama mod
 </project>
 ```
 
-## 4️⃣ Konfigurasi `pom.xml` pada parrent
+## 4️⃣ Konfigurasi `pom.xml` pada parent
 
-Untuk parent yang perlu diubah pada `<packaging>` menjadi `pom` dan mendaftarkan dan menambahan nama modules pada tag `<modules>`:
+Untuk parent yang perlu diubah pada `<packaging>` menjadi `pom` dan mendaftarkan dan menambahkan nama modules pada tag `<modules>`:
 
 ```xml
 <groupId>com.timposulabs</groupId>
@@ -107,7 +113,7 @@ Untuk parent yang perlu diubah pada `<packaging>` menjadi `pom` dan mendaftarkan
 
 ## 5️⃣ Include Antar Module
 
-Jika ingin melakukan include module ke dalam module lainnya kita perlu memasukan dependency ke dalam `pom.xml` yang membutukan dependency tersebut, misalnya module `app` membutuhkan dependency `data` maka dalam `pom.xml` dalam `app` perlu ditambahkan dependencinya:
+Jika ingin melakukan include module ke dalam module lainnya kita perlu memasukkan dependency ke dalam `pom.xml` yang membutuhkan dependency tersebut, misalnya module `app` membutuhkan dependency `data` maka dalam `pom.xml` dalam `app` perlu ditambahkan dependency-nya:
 
 ```xml
 <dependencies>
@@ -124,7 +130,7 @@ Jika ingin melakukan include module ke dalam module lainnya kita perlu memasukan
 Melakukan build project dengan perintah:
 
 ```
-mvn clean package assembly:single
+mvn clean package
 ```
 
 Output:
@@ -143,4 +149,40 @@ Output:
 [INFO] ------------------------------------------------------------------------
 ```
 
-Untuk file jar hasil build yang dapat di running tergantung dengan module yang memiliki Main Class, dalam kasus di atas terdapat dalam direktori `app/target`.
+Module yang memiliki main class pada contoh ini adalah `app`, sehingga JAR-nya ada di `app/target`. Namun, JAR tersebut **tidak berisi** module `data`. Jika dijalankan sendirian, muncul `NoClassDefFoundError`. Sertakan kedua JAR di classpath.
+
+Windows (pemisah `;`):
+
+```powershell
+java -cp "app/target/app-1.0-SNAPSHOT.jar;data/target/data-1.0-SNAPSHOT.jar" com.timposulabs.belajar.App
+```
+
+Linux dan macOS (pemisah `:`):
+
+```bash
+java -cp "app/target/app-1.0-SNAPSHOT.jar:data/target/data-1.0-SNAPSHOT.jar" com.timposulabs.belajar.App
+```
+
+Jika `App` juga memakai library luar seperti Gson, library tersebut harus ikut ada di classpath. Alternatifnya, pasang [Assembly Plugin](./09-distribution-file.md) pada `pom.xml` milik module `app` saja.
+
+## 7️⃣ Build Sebagian Module
+
+| Opsi | Arti |
+| --- | --- |
+| `-pl app` | Hanya memproses module `app` |
+| `-am` | Sertakan juga module yang dibutuhkan (*also make*) |
+
+```bash
+mvn clean package -pl app -am
+```
+
+Jika module `data` belum pernah di-`install`, perintah dengan `-pl app` **tanpa** `-am` gagal dengan pesan `Could not resolve dependencies`.
+
+## Latihan
+
+1. Tambahkan module `service` di antara `app` dan `data`.
+2. Perhatikan urutan build pada log. Mengapa `data` dibangun sebelum `app`?
+
+## Ringkasan
+
+Parent ber-packaging `pom` mengelola module. Maven menentukan urutan build berdasarkan dependency antarmodule.

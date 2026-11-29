@@ -3,10 +3,17 @@ sidebar_position: 4
 title: 'Struktur Project Maven'
 ---
 
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu mengenali struktur standar project Maven dan isi dasar `pom.xml`.
+:::
+
 Secara default maven akan membuatkan kita struktur project seperti di bawah ini:
 
 ```
 belajar-apache-maven/
+├── .mvn
+│   ├── jvm.config
+│   └── maven.config
 ├── pom.xml
 └── src
     ├── main
@@ -24,7 +31,8 @@ belajar-apache-maven/
 ```
 
 * Direktori `src/main/java` berisi source code program java. Disinilah tempat kita menulis kode program utama kita.
-* Direktori `src/test/java` berisi source code program java untuk testing.
+* Direktori `src/test/java` berisi source code program Java untuk testing.
+* Folder `.mvn` dibuat oleh archetype versi 1.5 untuk konfigurasi Maven per project, misalnya opsi JVM (`jvm.config`) dan opsi perintah (`maven.config`).
 * File `pom.xml` adalah Project Object Model, atau POM, file XML yang berisi konfigurasi proyek yang digunakan dalam Maven.
 
 :::info
@@ -33,7 +41,7 @@ Untuk Standard Directory Layout maven selengkapnya bisa kunjungi: https://maven.
 
 ## Pom.xml
 
-File `pom.xml` atau POM, adalha file XML yang berisi konfigurasi proyek yang digunakan dalam Maven.
+File `pom.xml` atau POM, adalah file XML yang berisi konfigurasi proyek yang digunakan dalam Maven.
 
 Isi file `pom.xml`:
 
@@ -137,8 +145,13 @@ Minimum konfigurasi dalam file POM adalah sebagai berikut:
 * `project` root
 * `modelVersion` - should be set to 4.0.0
 * `groupId` - Id dari project group.
-* `artifactId` - Id dari arifact (project).
+* `artifactId` - Id dari artifact (project).
 * `version` - versi dari artifact dalam group tertentu.
+
+### Bagian Lain pada POM
+
+* **`dependencyManagement`** menetapkan versi dependency. Di sini, ia mengimpor `junit-bom`, sehingga versi dependency JUnit tidak perlu ditulis. Lihat [Dependency Lanjutan](./dependency-lanjutan.md).
+* **`pluginManagement`** mengunci versi plugin. Lihat [Plugin, Goal, dan Phase](./plugin-goal-phase.md).
 
 Berikut informasi beberapa tag dalam `pom.xml`
 
@@ -163,7 +176,7 @@ Berikut informasi beberapa tag dalam `pom.xml`
 </properties>
 ```
 
-* Tag depedencies berisi informasi depedency yang digunakan dalam project kita.
+* Tag dependencies berisi informasi dependency yang digunakan dalam project kita.
 
 ```xml
 <dependencies>
@@ -180,6 +193,16 @@ Berikut informasi beberapa tag dalam `pom.xml`
     </dependency>
 </dependencies>
 ```
+
+## Latihan
+
+1. Tambahkan folder `src/main/resources` ke project.
+2. Mengapa dependency JUnit pada POM tidak memiliki versi?
+
+## Ringkasan
+
+Maven memakai struktur standar. `pom.xml` berisi identitas project, properties, dependency, dan konfigurasi build.
+
 
 ## Baca Juga
 
