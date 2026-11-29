@@ -76,6 +76,7 @@ Selalu perbaiki kode:
 
 | Materi | Manfaat |
 | --- | --- |
+| [Java Standard Library](/java/java-standard-library) | Memakai API bawaan JDK: teks, tanggal, file, dan lainnya |
 | [Java Generic](/java/java-generic) | Kode yang aman untuk berbagai tipe |
 | [Java Collection](/java/java-collection) | Menyimpan dan mengolah kumpulan data |
 | [Java Lambda](/java/java-lambda) | Menulis perilaku secara ringkas |
