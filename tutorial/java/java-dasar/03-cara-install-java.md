@@ -1,7 +1,11 @@
 ---
-sidebar_position: 5
+sidebar_position: 4
 title: 'Cara Install Java'
 ---
+
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu memasang JDK dan memeriksa hasilnya.
+:::
 
 Untuk mengembangkan aplikasi Java, setidaknya kita membutuhkan compiler dan runtime Java. Seperti yang sudah diterangkan pada [artikel sebelumnya](/java/java-dasar/jdk-jre-jvm), kita membutuhkan dua paket aplikasi yaitu :
 
@@ -10,23 +14,23 @@ Untuk mengembangkan aplikasi Java, setidaknya kita membutuhkan compiler dan runt
 
 Tapi kita cukup menginstall JDK saja, karena di dalam paket JDK sudah terdapat JRE. Jadi, kita cukup mendownload JDK saja, untuk menginstall Java.
 
-Untuk mengistall JDK sebenarnya ada beberapa cara, bisa dengan cara instalasi manual dan instalasi melalui repositori. Pada tutorial ini kita akan menggunakan cara manual.
+Untuk menginstal JDK sebenarnya ada beberapa cara, bisa dengan cara instalasi manual dan instalasi melalui repositori. Pada tutorial ini kita akan menggunakan cara manual.
 
-## Download OpenJDK
+## Download JDK
 
-Pada seri tutorial ini distribusi JDK yang digunakan adalah OpenJDK karena OpenJDK adalah salah satu compiler dan runtime Java yang Free dan Opensoure, sehingga bebas untuk digunakan. OpenJDK dapat didownload di [https://jdk.java.net/](https://jdk.java.net/).
+Pada seri tutorial ini kita memakai **JDK 25**, yaitu versi LTS (*Long Term Support*). Distribusi yang disarankan adalah [Eclipse Temurin](https://adoptium.net/temurin/releases/), karena gratis, *open source*, dan menerima pembaruan.
 
 :::info
-Apabila teman-teman ingin menggunakan distribusi JDK lain misalnya [OracleJDK](https://www.oracle.com/java/technologies/downloads/), kalian tetap bisa mengikuti seri tutorial ini dan proses installasi JDK-nya hampir sama, jadi silahkan menyesuaikan. 
+Distribusi lain, misalnya [Oracle JDK](https://www.oracle.com/java/technologies/downloads/) atau [Amazon Corretto](https://aws.amazon.com/corretto/), juga dapat dipakai. Proses instalasinya mirip, jadi silakan menyesuaikan.
 :::
 
-![Download OpenJDK](/img/java/install-jdk-1.png "Download OpenJDK")
+Pada halaman unduhan, pilih versi **25**, paket **JDK**, lalu sesuaikan sistem operasi dan arsitektur komputer Anda.
 
-Pada tutorial ini versi JDK yang digunakan adalah versi JDK 17. Download JDK sesuai sistem operasi kalian.
+:::note
+Sebagian screenshot di halaman ini masih menampilkan JDK 17. Langkahnya sama, tetapi nomor versi dan nama folder di komputer Anda akan berbeda.
+:::
 
-![Download OpenJDK](/img/java/install-jdk-2.png "Download OpenJDK")
-
-JDK tersedia di sistem operasi Linux, Windows dan MacOS dan format filenya adalah archive (zip/tar.gz) jadi tinggal didownload dan diekstrak ke direktori / folder yang diinginkan. Isi direktori JDK setelah diekstrak kurang lebih seperti gambar di bawah ini (isi direktori setiap sistem operasi mungkin ada perbedaan, di bawah ini isi direktori JDK pada Linux).
+JDK tersedia untuk Linux, Windows, dan macOS. Pada tutorial ini kita memakai format arsip (`zip`/`tar.gz`), jadi cukup diunduh dan diekstrak ke direktori / folder yang diinginkan. Isi direktori JDK setelah diekstrak kurang lebih seperti gambar di bawah ini (isi direktori setiap sistem operasi mungkin ada perbedaan, di bawah ini isi direktori JDK pada Linux).
 
 ![Direktori JDK](/img/java/isi-jdk.png "Direktori JDK")
 
@@ -36,11 +40,11 @@ Agar lokasi JDK bisa diketahui sistem operasi, kita perlu mendaftarkan lokasi di
 
 ### Setting Path di Windows
 
-Untuk setting path, bisa dilakukan di pengaturan Environment Variables Windows, pada menu Search Windows Start ketik `Environment` lalu pilih `Edit the system environmet variables`. 
+Untuk setting path, bisa dilakukan di pengaturan Environment Variables Windows, pada menu Search Windows Start ketik `Environment` lalu pilih `Edit the system environment variables`. 
 
 ![Environment Variables](/img/general/environment-windows.jpg "Environment Variables")
 
-Selanjunya akan muncul window system properties, lanjut pilih Environment Variables.
+Selanjutnya akan muncul window system properties, lanjut pilih Environment Variables.
 
 ![Environment Variables](/img/general/environment-windows2.jpg "Environment Variables")
 
@@ -52,11 +56,20 @@ Klik **New** untuk menambah variable baru.
 
 ![Environment Variables](/img/general/environment-windows4.jpg "Environment Variables")
 
-Tambahkan lokasi folder OpenJDK yang sudah diekstrak, contoh lokasi ada di `C:\Program Files\Java\jdk-17\bin`, lalu klik **OK**. 
+Tambahkan lokasi folder OpenJDK yang sudah diekstrak, misalnya `C:\Program Files\Java\jdk-25\bin` (sesuaikan dengan nama folder Anda), lalu klik **OK**. 
 
 ![Environment Variables](/img/java/environment-windows-path.jpg "Environment Variables")
 
-Selanjutnya kita akan mencoba JDK dan JRE apakah sudah terinstal dengan baik dan benar di Windosws. Buka command prompt dengan cara ketik `cmd` pada menu start windows dan masukan perintah `java -version` dan `javac -version`.
+Selanjutnya, buat juga variabel **JAVA_HOME**. Banyak *tool* Java memakai variabel ini. Pada bagian System variables, klik **New**, lalu isi:
+
+| Isian | Nilai |
+| --- | --- |
+| Variable name | `JAVA_HOME` |
+| Variable value | `C:\Program Files\Java\jdk-25` (tanpa `\bin`) |
+
+Tutup lalu buka kembali Command Prompt agar perubahan terbaca.
+
+Selanjutnya kita akan mencoba JDK dan JRE apakah sudah terinstal dengan baik dan benar di Windows. Buka command prompt dengan cara ketik `cmd` pada menu start windows dan masukkan perintah `java -version` dan `javac -version`.
 
 Perintah `java -version` untuk melakukan pengecekan terhadap versi JRE yang ada. Jika versi Java keluar seperti gambar dibawah ini, maka JRE berhasil terinstall.
 
@@ -66,15 +79,15 @@ Perintah `javac -version` untuk melakukan pengecekan terhadap versi Java Compile
 
 ![Javac Version Windows](/img/java/javac-version-win.jpg "Javac Version Windows")
 
-Jika berhasil, kita sudah sudah siap membuat program Java di Windows.
+Jika berhasil, kita sudah siap membuat program Java di Windows.
 
 ### Setting Path di Linux
 
-Untuk setting path di Linux, kita perlu menambahkan kode dibawah ini ke dalam file `.bashrc` atau `.profile` atau `.zshrc` yang ada pada directory home system anda. Misalnya lokasi direktori JDK berada di `/opt/jdk-17.0.2/`.
+Untuk setting path di Linux, kita perlu menambahkan kode dibawah ini ke dalam file `.bashrc` atau `.profile` atau `.zshrc` yang ada pada directory home system anda. Misalnya lokasi direktori JDK berada di `/opt/jdk-25/`.
 
 1. Pindah ke home directory anda:
 
-```
+```bash
 cd $HOME
 ```
 
@@ -82,12 +95,12 @@ cd $HOME
 
 3. Tambahkan baris dibawah ini, ganti direktori JDK dengan lokasi direktori instalasi Java anda.
 
-```
-export JAVA_HOME=/opt/jdk-17.0.2
+```bash
+export JAVA_HOME=/opt/jdk-25
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-Selanjutnya kita akan mencoba JDK dan JRE apakah sudah terinstal dengan baik dan benar di Linux. Sebaiknya lakukan restart komputer anda dan buka terminal console dan masukan perintah `java -version` dan `javac -version`.
+Selanjutnya kita akan mencoba JDK dan JRE apakah sudah terinstal dengan baik dan benar di Linux. Buka terminal baru (atau jalankan `source` pada file yang diubah, misalnya `source ~/.bashrc`), lalu masukkan perintah `java -version` dan `javac -version`.
 
 Perintah `java -version` untuk melakukan pengecekan terhadap versi JRE yang ada. Jika versi Java keluar seperti gambar dibawah ini, maka JRE berhasil terinstall.
 
@@ -97,17 +110,20 @@ Perintah `javac -version` untuk melakukan pengecekan terhadap versi Java Compile
 
 ![Linux Javac](/img/java/linux-javac.png "Linux Javac Terminal")
 
-Jika berhasil, kita sudah sudah siap membuat program Java di Linux.
+Jika berhasil, kita sudah siap membuat program Java di Linux.
 
 ### Setting Path di MacOS
 
-Untuk setting path di MacOS hampir sama dengan di Linux, pertama kita simpan direktori jdk yang sudah di ekstrak ketempat yang kita inginkan, misalnya disimpan di `/Library/Java/JavaVirtualMachines/`, lalu kita perlu menambahkan kode dibawah ini ke dalam file `.bashrc` atau `.profile` atau `.zshrc`. 
+Di macOS, *shell* bawaan pada versi modern adalah **zsh**, jadi tambahkan konfigurasi ke file `~/.zshrc`. Misalnya folder JDK sudah dipindahkan ke `/Library/Java/JavaVirtualMachines/`:
 
 ```bash
-export PATH="/Library/Java/JavaVirtualMachines/jdk-17.0.2.jdk/Contents/Home/bin:$PATH"
+export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk-25.jdk/Contents/Home"
+export PATH="$JAVA_HOME/bin:$PATH"
 ```
 
-Selanjutnya kita akan mencoba JDK dan JRE apakah sudah terinstal dengan baik dan benar di MacOS. Buka terminal console dan masukan perintah `java -version` dan `javac -version`.
+Sesuaikan nama folder dengan versi yang Anda unduh. Setelah itu buka terminal baru atau jalankan `source ~/.zshrc`.
+
+Selanjutnya kita akan mencoba JDK dan JRE apakah sudah terinstal dengan baik dan benar di MacOS. Buka terminal console dan masukkan perintah `java -version` dan `javac -version`.
 
 Perintah `java -version` untuk melakukan pengecekan terhadap versi JRE yang ada. Jika versi Java keluar seperti gambar dibawah ini, maka JRE berhasil terinstall.
 
@@ -117,4 +133,9 @@ Perintah `javac -version` untuk melakukan pengecekan terhadap versi Java Compile
 
 ![Mac Javac](/img/java/mac-javac.png "Mac Javac Terminal")
 
-Jika berhasil, kita sudah sudah siap membuat program Java di MacOS.
+Jika berhasil, kita sudah siap membuat program Java di MacOS.
+
+## Latihan
+
+1. Jalankan `java -version` dan `javac -version`, lalu catat versinya.
+2. Tampilkan isi variabel `JAVA_HOME` di komputer Anda.

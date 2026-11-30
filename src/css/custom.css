@@ -1,10 +1,9 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
+@import 'katex/dist/katex.min.css';
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap');
 
-/* You can override the default Infima variables here. */
+/**
+ * Docusaurus default CSS - jangan modifikasi untuk homepage
+ */
 :root {
   --ifm-color-primary: #2e8555;
   --ifm-color-primary-dark: #29784c;
@@ -14,9 +13,27 @@
   --ifm-color-primary-lighter: #359962;
   --ifm-color-primary-lightest: #3cad6e;
   --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
+:root:not(:has(#homepage-root)) {
+  --ifm-font-family-base: 'Source Sans 3', sans-serif;
+  --ifm-heading-font-family: 'Manrope', sans-serif;
+}
+
+.blog-sidebar-more {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.35rem;
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.blog-sidebar-more:hover {
+  text-decoration: none;
+}
+
 [data-theme='dark'] {
   --ifm-color-primary: #25c2a0;
   --ifm-color-primary-dark: #21af90;
@@ -25,15 +42,31 @@
   --ifm-color-primary-light: #29d5b0;
   --ifm-color-primary-lighter: #32d8b4;
   --ifm-color-primary-lightest: #4fddbf;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
-.docusaurus-highlight-code-line {
-  background-color: rgba(0, 0, 0, 0.1);
-  display: block;
-  margin: 0 calc(-1 * var(--ifm-pre-padding));
-  padding: 0 var(--ifm-pre-padding);
-}
+@media (min-width: 997px) and (max-width: 1400px) {
+  .navbar__items:not(.navbar__items--right) > .navbar__items {
+    display: none;
+  }
 
-[data-theme='dark'] .docusaurus-highlight-code-line {
-  background-color: rgba(0, 0, 0, 0.3);
+  .navbar__toggle {
+    display: flex !important;
+  }
+
+  .navbar__items--right {
+    display: none;
+  }
+
+  .navbarSearchContainer {
+    display: none;
+  }
+
+  .navbar-sidebar {
+    z-index: 2;
+  }
+
+  .navbar-sidebar__backdrop {
+    z-index: 1;
+  }
 }

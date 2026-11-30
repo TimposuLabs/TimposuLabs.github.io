@@ -3,7 +3,6 @@
 
 const lightCodeTheme = require('prism-react-renderer').themes.github;
 const darkCodeTheme = require('prism-react-renderer').themes.dracula;
-
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'TimposuLabs',
@@ -12,11 +11,13 @@ const config = {
   baseUrl: '/',
   onBrokenLinks: 'throw',
   markdown: {
+    mermaid: true,
     // @ts-ignore
     hooks: {
       onBrokenMarkdownLinks: 'warn', // or 'throw', 'ignore', or a custom function
     },
   },
+  themes: ['@docusaurus/theme-mermaid'],
   favicon: 'img/timposulabs.png',
   organizationName: 'TimposuLabs', // Usually your GitHub org/user name.
   projectName: 'TimposuLabs.github.io', // Usually your repo name.
@@ -31,6 +32,7 @@ const config = {
       crossorigin: 'anonymous',
     }
   ],
+  clientModules: ['./src/clientModules/gtag.js'],
 
   presets: [
     [
@@ -62,12 +64,18 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      image: 'img/timposulabs-home.png',
       // // algolia search
       // algolia: {
       //   apiKey: "86bb44d643cacc23505267e5049716b9",
       //   indexName: "TimposuLabs",
       //   appId: "EA5OG72GYH",
       // },
+      colorMode: {
+        defaultMode: 'light',
+        disableSwitch: false,
+        respectPrefersColorScheme: false,
+      },
       navbar: {
         title: 'TimposuLabs',
         logo: {
@@ -102,11 +110,15 @@ const config = {
           // },
           {
             position: 'left',
-            label: 'Tutorial',
+            label: 'Programming',
             items: [
               {
                 to: '/java/',
                 label: 'Java',
+              },
+              {
+                to: '/python/',
+                label: 'Python',
               },
               {
                 to: '/kotlin/',
@@ -116,30 +128,88 @@ const config = {
                 to: '/nodejs/',
                 label: 'Node.js',
               },
+            ],
+          },
+          {
+            position: 'left',
+            label: 'Java',
+            items: [
+              {
+                to: '/java/',
+                label: 'Java',
+              },
               {
                 to: '/spring/',
                 label: 'Spring',
               },
-              // {
-              //   to: '#',
-              //   label: 'Python',
-              // }
             ],
           },
-          // {
-          //   position: 'left',
-          //   label: 'Linux Server',
-          //   items: [
-          //     {
-          //       to: '#',
-          //       label: 'Fedora 35',                
-          //     },
-          //     {
-          //       to: '#',
-          //       label: 'Ubuntu Server 20.04',
-          //     },
-          //   ],
-          // },
+          {
+            position: 'left',
+            label: 'Javascript',
+            items: [
+              {
+                to: '/nodejs/',
+                label: 'Node.js',
+              },
+              {
+                to: '/nodejs/express',
+                label: 'Express.js',
+              },
+              {
+                to: '/react/',
+                label: 'React',
+              },
+            ],
+          },
+          {
+            position: 'left',
+            label: 'DevOps',
+            items: [
+              {
+                to: '/docker/',
+                label: 'Docker',
+              },
+            ],
+          },
+          {
+            position: 'left',
+            label: 'Machine Learning',
+            items: [
+              {
+                to: '/machine-learning/',
+                label: 'Machine Learning',
+              },
+              {
+                to: '/python/',
+                label: 'Python',
+              },
+              {
+                to: '/pandas/',
+                label: 'Pandas',
+              },
+              {
+                to: '/numpy/',
+                label: 'NumPy',
+              },
+              {
+                to: '/matplotlib/',
+                label: 'Matplotlib',
+              },
+              {
+                to: '/scikit-learn/',
+                label: 'Scikit-learn',
+              },
+              {
+                to: '/supervised/',
+                label: 'Supervised Learning',
+              },
+              {
+                to: '/deeplearning/',
+                label: 'Deep Learning',
+              },
+            ],
+          },
           {to: '/blog', label: 'Blog', position: 'left'},
           {
             href: 'https://saweria.co/TimposuLabs',
@@ -173,7 +243,7 @@ const config = {
                 to: '/contact',
               },
               {
-                label: 'Archive',
+                label: 'Blog Archive',
                 to: '/blog/archive',
               },
               {
@@ -226,11 +296,21 @@ const config = {
       prism: {
         theme: lightCodeTheme,
         darkTheme: darkCodeTheme,
-        additionalLanguages: ['java', 'properties'],
+        additionalLanguages: ['java', 'properties', 'ruby', 'python', 'kotlin', 'javascript', 'typescript', 'bash', 'docker', 'yaml', 'json', 'ini'],
       },
     }),
 
   plugins: [
+    async function myPlugin() {
+      return {
+        name: 'tailwind-plugin',
+        configurePostCss(opts) {
+          opts.plugins.push(require('tailwindcss'));
+          opts.plugins.push(require('autoprefixer'));
+          return opts;
+        },
+      };
+    },
     [
       '@docusaurus/plugin-content-docs',
       {
@@ -282,11 +362,98 @@ const config = {
     [
       '@docusaurus/plugin-content-docs',
       {
+          id: 'docker',
+          path: 'tutorial/docker/',
+          routeBasePath: 'docker',
+          sidebarPath: require.resolve('./sidebars.js'),
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+          id: 'react',
+          path: 'tutorial/react/',
+          routeBasePath: 'react',
+          sidebarPath: require.resolve('./sidebars.js'),
+      },
+    ],   
+    [
+      '@docusaurus/plugin-content-docs',
+      {
           id: 'python',
           path: 'tutorial/python',
           routeBasePath: 'python',
           sidebarPath: require.resolve('./sidebars.js'),
           // editUrl: 'https://github.com/TimposuLabs/TimposuLabs.github.io/tree/main/',
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+          id: 'machine-learning',
+          path: 'tutorial/machine-learning',
+          routeBasePath: 'machine-learning',
+          sidebarPath: require.resolve('./sidebars.js'),
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+          id: 'pandas',
+          path: 'tutorial/pandas',
+          routeBasePath: 'pandas',
+          sidebarPath: require.resolve('./sidebars.js'),
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+          id: 'numpy',
+          path: 'tutorial/numpy',
+          routeBasePath: 'numpy',
+          sidebarPath: require.resolve('./sidebars.js'),
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+          id: 'matplotlib',
+          path: 'tutorial/matplotlib',
+          routeBasePath: 'matplotlib',
+          sidebarPath: require.resolve('./sidebars.js'),
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+          id: 'scikit-learn',
+          path: 'tutorial/scikit-learn',
+          routeBasePath: 'scikit-learn',
+          sidebarPath: require.resolve('./sidebars.js'),
+          remarkPlugins: [require('remark-math').default],
+          rehypePlugins: [require('rehype-katex').default],
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+          id: 'supervised',
+          path: 'tutorial/supervised',
+          routeBasePath: 'supervised',
+          sidebarPath: require.resolve('./sidebars.js'),
+          remarkPlugins: [require('remark-math').default],
+          rehypePlugins: [require('rehype-katex').default],
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+          id: 'deeplearning',
+          path: 'tutorial/deeplearning',
+          routeBasePath: 'deeplearning',
+          sidebarPath: require.resolve('./sidebars.js'),
+          remarkPlugins: [require('remark-math').default],
+          rehypePlugins: [require('rehype-katex').default],
       },
     ],
     // search local plugin
