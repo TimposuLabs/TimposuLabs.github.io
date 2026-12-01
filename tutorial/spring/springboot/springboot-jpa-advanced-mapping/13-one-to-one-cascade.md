@@ -1,5 +1,6 @@
 ---
 sidebar_position: 13
+slug: /springboot/springboot-jpa-hibernate/one-to-one-cascade
 title: 'One-to-One Cascade'
 ---
 

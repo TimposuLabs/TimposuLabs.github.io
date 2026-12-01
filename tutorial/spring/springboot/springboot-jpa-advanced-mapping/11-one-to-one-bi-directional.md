@@ -1,5 +1,6 @@
 ---
 sidebar_position: 11
+slug: /springboot/springboot-jpa-hibernate/one-to-one-bi-directional
 title: 'One-to-One Bi-Directional'
 ---
 

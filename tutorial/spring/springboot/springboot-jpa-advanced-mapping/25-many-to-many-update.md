@@ -1,5 +1,6 @@
 ---
 sidebar_position: 25
+slug: /springboot/springboot-jpa-hibernate/many-to-many-update
 title: 'Many-to-Many Update'
 ---
 

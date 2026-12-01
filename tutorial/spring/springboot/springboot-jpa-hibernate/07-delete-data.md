@@ -171,3 +171,7 @@ Dihapus semua: 5
 :::info
 **Source Code**: https://github.com/TimposuLabs/belajar-springboot-jpa-hibernate-basic/tree/main/06-belajar-hibernate-delete-data
 :::
+
+## 🎉 Selanjutnya
+
+Operasi CRUD untuk satu entity sudah dikuasai. Lanjutkan ke [Spring Boot REST CRUD API](/spring/springboot/springboot-rest-crud) untuk membuat API. Pemetaan relasi antartabel dibahas di [JPA/Hibernate Advanced Mapping](/spring/springboot/springboot-jpa-advanced-mapping).

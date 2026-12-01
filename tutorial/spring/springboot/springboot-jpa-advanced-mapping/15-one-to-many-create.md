@@ -1,5 +1,6 @@
 ---
 sidebar_position: 15
+slug: /springboot/springboot-jpa-hibernate/one-to-many-create
 title: 'One-to-Many Create'
 ---
 

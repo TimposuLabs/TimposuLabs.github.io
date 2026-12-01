@@ -1,5 +1,6 @@
 ---
 sidebar_position: 16
+slug: /springboot/springboot-jpa-hibernate/eager-lazy
 title: 'Fetch Type: Eager vs Lazy'
 ---
 

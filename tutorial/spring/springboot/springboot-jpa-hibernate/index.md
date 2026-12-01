@@ -2,7 +2,9 @@
 sidebar_position: 3
 ---
 
-# Spring Boot JPA/Hibernate
+# Spring Boot JPA/Hibernate CRUD
+
+Seri ini membahas **dasar JPA/Hibernate** untuk satu entity: membuat project, memetakan entity, lalu operasi *Create*, *Read*, *Update*, dan *Delete* dengan `EntityManager`. Relasi antartabel dibahas di seri [JPA/Hibernate Advanced Mapping](/spring/springboot/springboot-jpa-advanced-mapping), sedangkan contoh Spring Data JPA ada di materi [Spring Data JPA](/spring/springboot/springboot-rest-crud/spring-data-jpa).
 
 ## 🫤 Apa itu Spring Boot JPA & Hibernate?
 

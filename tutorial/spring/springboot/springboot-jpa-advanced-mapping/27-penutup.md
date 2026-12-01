@@ -1,5 +1,6 @@
 ---
 sidebar_position: 27
+slug: /springboot/springboot-jpa-hibernate/penutup
 title: 'Penutup'
 ---
 

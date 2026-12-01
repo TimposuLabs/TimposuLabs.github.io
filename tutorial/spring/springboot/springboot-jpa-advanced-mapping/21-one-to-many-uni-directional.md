@@ -1,5 +1,6 @@
 ---
 sidebar_position: 21
+slug: /springboot/springboot-jpa-hibernate/one-to-many-uni-directional
 title: 'One-to-Many Uni-Directional'
 ---
 

@@ -1,5 +1,6 @@
 ---
 sidebar_position: 26
+slug: /springboot/springboot-jpa-hibernate/many-to-many-delete
 title: 'Many-to-Many Delete'
 ---
 

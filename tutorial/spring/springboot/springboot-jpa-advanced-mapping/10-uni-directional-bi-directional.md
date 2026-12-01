@@ -1,5 +1,6 @@
 ---
 sidebar_position: 10
+slug: /springboot/springboot-jpa-hibernate/uni-directional-bi-directional
 title: 'Uni-Directional vs Bi-Directional'
 ---
 

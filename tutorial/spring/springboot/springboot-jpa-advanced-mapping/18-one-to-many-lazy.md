@@ -1,5 +1,6 @@
 ---
 sidebar_position: 18
+slug: /springboot/springboot-jpa-hibernate/one-to-many-lazy
 title: 'One-to-Many Lazy Fetch'
 ---
 

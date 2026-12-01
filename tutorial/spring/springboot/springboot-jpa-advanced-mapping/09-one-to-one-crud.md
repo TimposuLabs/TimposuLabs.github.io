@@ -1,5 +1,6 @@
 ---
 sidebar_position: 9
+slug: /springboot/springboot-jpa-hibernate/one-to-one-crud
 title: 'One-to-One CRUD'
 ---
 

@@ -1,5 +1,6 @@
 ---
 sidebar_position: 22
+slug: /springboot/springboot-jpa-hibernate/many-to-many
 title: 'Many-to-Many Mapping'
 ---
 

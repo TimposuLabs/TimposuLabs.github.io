@@ -1,5 +1,6 @@
 ---
 sidebar_position: 17
+slug: /springboot/springboot-jpa-hibernate/one-to-many-eager
 title: 'One-to-Many Eager Fetch'
 ---
 

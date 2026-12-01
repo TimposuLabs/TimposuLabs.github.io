@@ -1,5 +1,6 @@
 ---
 sidebar_position: 8
+slug: /springboot/springboot-jpa-hibernate/one-to-one
 title: 'One-to-One Mapping'
 ---
 

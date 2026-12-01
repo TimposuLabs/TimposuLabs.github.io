@@ -1,5 +1,6 @@
 ---
 sidebar_position: 14
+slug: /springboot/springboot-jpa-hibernate/one-to-many
 title: 'One-to-Many Mapping'
 ---
 

@@ -1,5 +1,6 @@
 ---
 sidebar_position: 12
+slug: /springboot/springboot-jpa-hibernate/cascading
 title: 'Cascading'
 ---
 

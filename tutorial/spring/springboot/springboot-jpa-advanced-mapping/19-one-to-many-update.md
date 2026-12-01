@@ -1,5 +1,6 @@
 ---
 sidebar_position: 19
+slug: /springboot/springboot-jpa-hibernate/one-to-many-update
 title: 'One-to-Many Update'
 ---
 
