@@ -5,13 +5,15 @@ title: 'Mapping Entity'
 
 ## 🌐 Mapping / Pemetaan Entity (Object-Relational Mapping)
 
-Dalam **JPA** (Jakarta Persistence API), sebuah kelas Java biasa (POJO) diubah menjadi komponen database menggunakan **Annotation/Anotasi**. 
+Dalam **JPA** (Jakarta Persistence API), sebuah kelas Java biasa (POJO) dipetakan ke tabel database menggunakan **Annotation/Anotasi**. Kelas seperti ini disebut **entity**.
 
 ![Hibernate](/img/hibernate/jpa-mapping-entity.png)
 
-Berikut adalah bedah materi sebelumnya berdasarkan kelas `Student`:
+Buat `Student.java` di package `com.timposulabs.belajar.entity`:
 
 ```java
+package com.timposulabs.belajar.entity;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -25,6 +27,7 @@ public class Student {
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "id")
 	private Long id;
 	
 	@Column(name = "first_name")
@@ -87,61 +90,141 @@ public class Student {
 ## 1️⃣ Annotation/Anotasi Tingkat Kelas (Class Level)
 
 * `@Entity`
-    * **Fungsi**: Memberitahu JPA bahwa kelas ini adalah sebuah Entity yang harus dipetakan ke tabel database.
-    * **Penting**: Tanpa anotasi ini, Hibernate akan mengabaikan kelas ini saat melakukan pemindaian (scanning) database.
+    * **Fungsi**: Memberitahu JPA bahwa kelas ini adalah entity.
+    * **Penting**: Tanpa anotasi ini, kelas tidak dikenali sebagai entity.
 * `@Table(name = "student")`
-    * **Fungsi**: Menentukan nama tabel spesifik di database.
-    * **Penjelasan**: Jika Anda tidak menuliskan `@Table`, Hibernate secara default akan membuat tabel dengan nama yang sama dengan kelas (`Student`). Dengan menambahkan `name = "student"`, kita memastikan tabel di database bernama huruf kecil "`student`".
+    * **Fungsi**: Menentukan nama tabel.
+    * **Penjelasan**: Anotasi ini opsional. Tanpanya, nama tabel ditentukan dari nama class mengikuti aturan penamaan yang berlaku.
 
 ## 2️⃣ Annotation/Anotasi Tingkat Properti (Field Level)
 
 * `@Id`
-    * **Fungsi**: Menandai field tersebut sebagai **Primary Key** (Kunci Utama) tabel.
-    * **Kaitan**: Setiap Entity wajib memiliki satu field yang ditandai sebagai `@Id`.
+    * **Fungsi**: Menandai field sebagai **Primary Key**. Nilainya unik dan tidak boleh `NULL`.
+    * **Kaitan**: Setiap entity wajib memiliki *identifier*.
 * `@GeneratedValue(strategy = GenerationType.IDENTITY)`
-    * **Fungsi**: Mengatur strategi pembuatan ID otomatis.
-    * **Penjelasan**: `IDENTITY` sangat umum digunakan untuk MySQL. Database akan mengisi kolom `id` secara otomatis (Auto Increment) setiap kali ada data baru masuk.
+    * **Fungsi**: Mengatur cara nilai ID dibuat.
+    * **Penjelasan**: Dengan `IDENTITY`, database yang mengisi `id` memakai `AUTO_INCREMENT`. Kode kita tidak perlu menghitungnya.
 * `@Column(name = "first_name")`
-    * **Fungsi**: Memetakan variabel Java ke kolom database dengan nama tertentu.
-    * **Kasus**: Di Java kita menggunakan standar *CamelCase* (`firstName`), namun di database biasanya menggunakan *snake_case* (`first_name`). Anotasi ini berfungsi sebagai jembatan perbedaan penamaan tersebut.
+    * **Fungsi**: Memetakan field Java ke kolom tertentu.
+    * **Kasus**: Java memakai *camelCase* (`firstName`), sedangkan kolom database memakai *snake_case* (`first_name`).
+
+:::tip
+`@Column` dan `@Table` memang opsional, tetapi menuliskan namanya secara eksplisit lebih aman. Tanpa itu, mengganti nama field saat *refactoring* bisa membuat pemetaan tidak lagi cocok dengan kolom yang sudah ada.
+:::
 
 :::info
-Selain `GenerationType.IDENTITY` terdapat beberapa `GenerationType` jenis lain. Berikut tabel perbandingannya:
+Selain `GenerationType.IDENTITY` terdapat beberapa jenis lain. Berikut tabel perbandingannya:
 
 | Jenis Strategi	| Cara Kerja	| Database yang Cocok	| Kelebihan |	Kekurangan |
 | --- | --- | --- | --- | --- |
-| `IDENTITY`	| Database menggunakan fitur *auto-increment* untuk membuat ID setelah data dimasukkan.	| MySQL, MariaDB, SQL Server, DB2. |	Sangat sederhana dan umum digunakan.	| Tidak mendukung *batch insert* secara efisien karena ID baru diketahui setelah kueri dijalankan. |
-| `SEQUENCE` |	Menggunakan objek *sequence* database untuk mengambil nilai ID sebelum data dimasukkan.	| PostgreSQL, Oracle, SQL Server. |	Sangat cepat untuk operasi *batch* (memasukkan banyak data sekaligus).	| Membutuhkan objek tambahan (*sequence*) di dalam database. |
-| `TABLE`	| Menggunakan tabel database khusus untuk menyimpan dan mensimulasikan nilai ID.	| Semua Database (Universal). |	Bisa digunakan di database mana pun yang tidak punya fitur ID otomatis. |	Performa paling lambat karena ada operasi baca-tulis tambahan pada tabel ID. |
-| `AUTO` |	Hibernate memilihkan strategi terbaik secara otomatis berdasarkan dialek database. |	Semua Database.  |	Praktis karena Hibernate yang menentukan pilihan terbaik. |	Perilakunya bisa berubah-ubah jika Anda mengganti jenis database. |
-| `UUID`	| Membuat kode unik 128-bit secara otomatis di level aplikasi atau database. |	**Microservices**, Sistem Terdistribusi.	| ID sangat unik secara global dan tidak bisa ditebak (aman untuk URL).	| Ukuran data lebih besar (String/UUID) dibanding angka (Long/BigInt). |
+| `IDENTITY`	| Memakai kolom *auto-increment*, ID dibuat saat data dimasukkan.	| MySQL, MariaDB, SQL Server, DB2, PostgreSQL. |	Sederhana dan umum digunakan.	| Hibernate tidak bisa melakukan *batch insert* karena ID baru diketahui setelah `INSERT`. |
+| `SEQUENCE` |	Mengambil nilai dari objek *sequence* sebelum data dimasukkan.	| PostgreSQL, Oracle, SQL Server, MariaDB. |	Mendukung *batch insert*.	| Membutuhkan *sequence*. MySQL tidak memilikinya. |
+| `TABLE`	| Memakai tabel khusus untuk mensimulasikan *sequence*.	| Umumnya semua database relasional. |	Tidak bergantung pada fitur khusus database. |	Cenderung paling lambat karena ada akses tambahan ke tabel. |
+| `AUTO` |	Hibernate memilih strategi. |	Bergantung pada dialek dan tipe ID. |	Praktis. |	Pilihannya bisa berbeda saat database atau versi Hibernate berganti. |
+| `UUID`	| Membuat nilai unik 128-bit.	| Cocok untuk sistem terdistribusi.	| Unik tanpa koordinasi terpusat.	| Ukuran lebih besar daripada angka. |
 
-*Catatan: `GenerationType.UUID` adalah standar yang semakin sering digunakan untuk aplikasi skala besar.*
+Untuk memulai, `IDENTITY` pada MySQL sudah cukup. Jika aturan ID perusahaan tidak bisa dipenuhi strategi bawaan, Hibernate juga menyediakan cara membuat generator sendiri.
+
+*ID yang sulit ditebak **bukan pengganti** pemeriksaan hak akses.*
 :::
 
 ## 3️⃣ Pentingnya Constructor dan Getter/Setter
 
-* **No-Argument Constructor** (`public Student() {}`): Hibernate membutuhkan constructor kosong untuk membuat instance objek melalui teknik *reflection* sebelum mengisi datanya dari database. **Wajib ada**.
-* **Parameterized Constructor**: Digunakan oleh developer untuk mempermudah pembuatan objek baru tanpa harus memanggil setter satu per satu (misal: `new Student("Budi", "Sanjaya", "budi@mail.com")`).
-* **Getter & Setter**: Digunakan oleh JPA untuk membaca dan menulis nilai ke dalam variabel private kelas tersebut.
-
-## 👁️ Visualisasi Hasil Pemetaan
-
-Jika aplikasi dijalankan (dengan konfigurasi `spring.jpa.hibernate.ddl-auto=update`), Hibernate akan secara otomatis menjalankan perintah SQL berikut ke database Anda:
-
-```sql
-CREATE TABLE student (
-    id BIGINT NOT NULL AUTO_INCREMENT,
-    first_name VARCHAR(255),
-    last_name VARCHAR(255),
-    email VARCHAR(255),
-    PRIMARY KEY (id)
-);
-```
+* **No-Argument Constructor** (`public Student() {}`): **Wajib ada**, dengan akses `public` atau `protected`. Hibernate memakainya saat membuat objek dari data database. Java hanya memberikannya otomatis jika kelas **tidak punya constructor lain**.
+* **Parameterized Constructor**: Mempermudah membuat objek baru, misal `new Student("Budi", "Sanjaya", "budi@mail.com")`. `id` tidak disertakan karena diisi database.
+* **Getter & Setter**: Dipakai kode kita untuk membaca dan mengubah nilai. Karena `@Id` diletakkan di **field**, Hibernate mengakses field secara langsung.
 
 :::tip
-Banyak programmer Java mulai menggunakan **[Lombok](https://projectlombok.org/)** untuk menggantikan penulisan manual `Getter`, `Setter`, dan `Constructor` agar kode lebih bersih (clean code). **Namun**, memahami struktur manual seperti di atas adalah dasar yang wajib dikuasai sebelum menggunakan library bantuan.
+Banyak programmer Java memakai **[Lombok](https://projectlombok.org/)** untuk mengurangi penulisan `Getter`, `Setter`, dan `Constructor`. **Namun**, memahami struktur manual seperti di atas adalah dasar yang perlu dikuasai terlebih dahulu.
 :::
+
+## 🏗️ Membuat Tabel dari Kode Java
+
+Pada bab sebelumnya, tabel dibuat dengan script SQL. Hibernate juga bisa membuat tabel dari anotasi entity, lewat properti `spring.jpa.hibernate.ddl-auto`.
+
+| Nilai | Yang dilakukan saat aplikasi berjalan | Data lama |
+| --- | --- | --- |
+| `none` | Tidak mengubah struktur | Aman |
+| `validate` | Memeriksa kecocokan entity dengan tabel, tanpa mengubah | Aman |
+| `update` | Menambahkan yang belum ada, misalnya kolom baru | Dipertahankan, tetapi struktur berubah |
+| `create` | **Menghapus** tabel entity, lalu membuatnya lagi | **Hilang** |
+| `create-drop` | Seperti `create`, lalu **menghapus** tabel saat aplikasi berhenti | **Hilang** |
+
+:::note
+Jika properti ini tidak ditulis, untuk MySQL nilainya `none`. Untuk database *embedded* seperti H2, bawaannya bisa `create-drop`.
+:::
+
+### Percobaan
+
+**`create`**: tambahkan `spring.jpa.hibernate.ddl-auto=create`, lalu jalankan. Karena `show-sql` aktif, terlihat SQL yang dijalankan:
+
+```
+Hibernate: drop table if exists student
+Hibernate: create table student (id bigint not null auto_increment, email varchar(255), first_name varchar(255), last_name varchar(255), primary key (id)) engine=InnoDB
+Hello World
+```
+
+Setiap aplikasi dijalankan, isi tabel hilang.
+
+**`update`**: hapus kolom `email` lewat `ALTER TABLE student DROP COLUMN email;`, ganti nilai properti menjadi `update`, lalu jalankan:
+
+```
+Hibernate: alter table student add column email varchar(255)
+```
+
+Kolom dibuat kembali, dan baris yang sudah ada tetap tersimpan. Namun **isi kolom lama tidak kembali**: nilainya `NULL`.
+
+**`validate`**: hapus lagi kolom `email`, lalu jalankan dengan `validate`. Aplikasi gagal start:
+
+```
+Schema validation: missing column [email] in table [student]
+```
+
+Tambahkan kembali kolomnya sebelum lanjut:
+
+```sql
+ALTER TABLE student ADD COLUMN email VARCHAR(255);
+```
+
+:::danger
+Jangan memakai `create`, `create-drop`, atau `update` pada database **produksi**. Dua yang pertama menghapus data. `update` mengubah struktur tanpa proses tinjauan, dan bisa berdampak pada aplikasi lain yang memakai database yang sama.
+
+Untuk aplikasi sungguhan, kelola struktur lewat **script SQL** yang disimpan di Git, atau alat migrasi seperti **Flyway** dan **Liquibase**.
+:::
+
+Pembuatan tabel otomatis berguna untuk latihan, project kecil milik sendiri, dan [integration test dengan database di memori](/spring/springboot-unit-test/database-integration-testing/konfigurasi-h2).
+
+:::info
+Bab relasi (mulai One-to-One) memakai `spring.jpa.hibernate.ddl-auto=update` agar tabel baru dibuat otomatis **di database latihan**. Untuk bab dasar ini, hapus kembali properti tersebut.
+:::
+
+## 🔢 Mengatur AUTO_INCREMENT di MySQL
+
+Perintah berikut dijalankan di klien database, bukan dari Java.
+
+**Memulai dari angka tertentu:**
+
+```sql
+ALTER TABLE student AUTO_INCREMENT = 3000;
+```
+
+Data berikutnya mendapat `id` `3000`, lalu `3001`, dan seterusnya.
+
+:::note
+Nilainya tidak bisa diturunkan di bawah ID yang masih ada. Pada percobaan, ketika tabel sudah memiliki `id` 3000, perintah `AUTO_INCREMENT = 1` tidak membuat ID kembali ke 1. Data berikutnya mendapat `3001`.
+:::
+
+**Mengosongkan tabel dan mengulang dari 1:**
+
+```sql
+TRUNCATE TABLE student;
+```
+
+:::danger
+`TRUNCATE` **menghapus seluruh data** di tabel dan tidak bisa dibatalkan dengan `ROLLBACK`. Pakai hanya pada database latihan. MySQL juga menolaknya jika tabel tersebut dirujuk *foreign key* tabel lain.
+:::
+
+ID tidak dijamin berurutan tanpa celah, misalnya setelah ada data yang dihapus. Jangan menjadikan ID sebagai nomor urut bisnis.
 
 :::info
 **Source Code**: https://github.com/TimposuLabs/belajar-springboot-jpa-hibernate-basic/tree/main/01-belajar-hibernate

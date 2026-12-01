@@ -3,204 +3,169 @@ sidebar_position: 7
 title: 'Delete Data'
 ---
 
-Menghapus (DELETE) data dalam JPA/Hibernate berarti menghapus sebuah entitas/entity dari database sehingga baris datanya hilang secara permanen.
+Menghapus (**Delete**) berarti menghilangkan baris data dari database.
 
-Untuk menghapus data, ada beberapa cara utama untuk melakukannya:
+## A. Menghapus dengan `remove()`
 
-## A. Menghapus Menggunakan `entityManager.remove()`
-
-Ini adalah cara yang paling umum jika kita sudah memiliki objek entity di tangan (status `Managed`).
-
-**Langkah-langkah:**
-
-1. Cari data terlebih dahulu berdasarkan ID.
-2. Panggil method `remove()`.
+`remove` membutuhkan objek yang **managed**. Karena itu, cari datanya lebih dulu dalam transaksi yang sama:
 
 ```java
-Transactional
-public void deleteStudentById(Long id) {
-    // 1. Cari data (Objek harus dalam status Managed agar bisa dihapus)
-    Student student = entityManager.find(Student.class, id);
-
-    // 2. Jika data ada, hapus
-    if (student != null) {
-        entityManager.remove(student);
-        System.out.println("Data dengan ID " + id + " berhasil dihapus.");
-    }
+@Transactional
+public boolean delete(Long id) {
+	Student student = entityManager.find(Student.class, id);
+	if (student == null) {
+		return false;
+	}
+	entityManager.remove(student);
+	return true;
 }
 ```
 
-## B. Menghapus Menggunakan JPQL (Bulk Delete)
+Pemeriksaan `null` penting. Tanpanya, menghapus `id` yang tidak ada menghasilkan error:
 
-Gunakan cara ini jika Anda ingin menghapus data berdasarkan kriteria tertentu (misal: hapus semua mahasiswa yang emailnya mengandung "@spam.com") atau ingin menghapus data dengan cepat tanpa perlu melakukan `SELECT` terlebih dahulu.
+```
+InvalidDataAccessApiUsageException: Entity may not be null
+```
+
+## B. Bulk Delete dengan JPQL
+
+Untuk menghapus berdasarkan kriteria tanpa memuat datanya lebih dulu:
 
 ```java
 @Transactional
 public int deleteByEmailDomain(String domain) {
-    // Menggunakan JPQL: "DELETE FROM Student s WHERE ..."
-    String jpql = "DELETE FROM Student s WHERE s.email LIKE :emailDomain";
-    
-    int rowsDeleted = entityManager.createQuery(jpql)
-            .setParameter("emailDomain", "%" + domain)
-            .executeUpdate(); // Wajib menggunakan executeUpdate()
-            
-    return rowsDeleted;
+	return entityManager.createQuery(
+					"DELETE FROM Student s WHERE s.email LIKE :pola")
+			.setParameter("pola", "%@" + domain)
+			.executeUpdate();
+}
+
+@Transactional
+public int deleteAll() {
+	return entityManager.createQuery("DELETE FROM Student s").executeUpdate();
 }
 ```
 
-## ✍️ Konsep Penting dalam Penghapusan Data
+Nama method `executeUpdate` dipakai untuk **perubahan data secara umum**, termasuk `DELETE`. Nilai kembaliannya adalah jumlah baris yang terhapus.
 
-### A. Soft Delete vs Hard Delete
+:::danger
+`DELETE` tanpa `WHERE`, seperti `deleteAll`, menghapus **seluruh isi tabel**.
+:::
 
-* **Hard Delete (Materi di atas)**: Data benar-benar hilang dari tabel database.
-* **Soft Delete** : Data tidak dihapus, melainkan ditandai dengan kolom dalam tabel, misalnya `is_deleted = true`. Cara ini lebih aman untuk audit data. Anda bisa menggunakan anotasi `@SQLDelete` milik Hibernate untuk mengubah perintah `DELETE` menjadi `UPDATE`.
+:::warning
+Sama seperti bulk update, bulk delete **melewati persistence context**. *Cascade* dari JPA dan callback entity juga tidak dijalankan.
+:::
 
-### B. Cascade Delete
+## ✍️ Konsep Penting
 
-Jika entitas `Student` memiliki relasi dengan entitas `Course`, Anda bisa mengatur agar saat `Student` dihapus, data course-nya juga ikut terhapus secara otomatis dengan menambahkan `cascade = CascadeType.REMOVE` pada anotasi relasi.
+### Soft Delete vs Hard Delete
 
-### C. Pentingnya `@Transactional`
+* **Hard Delete** (seperti di bab ini): baris benar-benar hilang dari tabel.
+* **Soft Delete**: baris ditandai, misalnya `is_deleted = true`, lalu disaring saat dibaca. Berguna jika riwayat data perlu dipertahankan. Hibernate menyediakan anotasi untuk membantu cara ini.
 
-Operasi penghapusan wajib menggunakan `@Transactional`. Tanpa transaksi yang aktif, Hibernate akan melempar error `TransactionRequiredException` karena database tidak mengizinkan penghapusan data tanpa pengawasan transaksi.
+### Cascade Delete
+
+Jika entity memiliki relasi, penghapusan bisa diteruskan ke entity terkait. Ini dibahas pada materi [Cascading](/spring/springboot/springboot-jpa-hibernate/cascading).
+
+### Pentingnya `@Transactional`
+
+Operasi yang mengubah data harus berada dalam transaksi. Tanpanya, JPA menolak operasi tersebut.
 
 ## 🔥 Ringkasan
 
-| Method	| Kapan Digunakan?	| Performa |
+| Cara | Kapan dipakai | Catatan |
 | --- | --- | --- |
-| `remove(entity)`	| Saat Anda sudah memegang objeknya.	| Sedang (melakukan `SELECT` lalu `DELETE`). |
-| `JPQL Delete`	| Menghapus banyak data sekaligus atau kriteria khusus. |	Sangat Cepat (Langsung menjalankan 1 perintah SQL). |
+| `remove(entity)` | Menghapus data tertentu, termasuk yang punya *cascade* | Data dimuat lebih dulu (`SELECT` lalu `DELETE`) |
+| JPQL `DELETE` | Menghapus banyak data berdasarkan kriteria | Langsung ke database, tanpa *cascade* JPA |
 
 ---
 
-Berikut kita akan implementasikan delete data dari project tutorial sebelumnya.
-
 ## 1️⃣ Repository / DAO
 
-* Menambahkan method baru pada interface DAO dengan menambahkan method `delete`:
+Tambahkan pada interface:
 
 ```java
-public interface StudentDAO {
+boolean delete(Long id);
 
-   	void save(Student student);
-	
-	Student findById(Long id);
-	
-	List<Student> findAll();
-	
-	List<Student> findByLastName(String lastName);
+int deleteByEmailDomain(String domain);
 
-	void update(Student student);
-
-	void delete(Long id);
-}
+int deleteAll();
 ```
 
-* Implementasi DAO:
+Lalu salin ketiga method pada bagian A dan B ke `StudentDAOImpl`, dengan menambahkan `@Override`.
+
+## 2️⃣ Menghapus Berdasarkan ID
 
 ```java
-@Repository
-public class StudentDAOImpl implements StudentDAO {
-
-	private EntityManager entityManager;
-	
-	public StudentDAOImpl(EntityManager entityManager) {
-		this.entityManager = entityManager;
-	}
-
-	@Override
-	@Transactional
-	public void save(Student student) {
-		entityManager.persist(student);
-	}
-
-	@Override
-	@Transactional(readOnly = true)
-	public Student findById(Long id) {
-		return entityManager.find(Student.class, id);
-	}
-		
-	@Override
-	@Transactional(readOnly = true)
-	public List<Student> findAll() {		
-		TypedQuery<Student> query = entityManager.createQuery("FROM Student ORDER BY lastName asc", Student.class);		
-		return query.getResultList();
-	}
-	
-	@Override
-	@Transactional(readOnly = true)
-	public List<Student> findByLastName(String lastName) {
-		TypedQuery<Student> query = entityManager.createQuery("FROM Student WHERE lastName=:theLastName", Student.class);
-		query.setParameter("theLastName", lastName);
-		return query.getResultList();
-	}
-	
-	@Override
-	@Transactional
-	public void update(Student student) {
-		entityManager.merge(student);
-	}
-
-	@Override
-	@Transactional
-	public void delete(Long id) {
-		Student student = entityManager.find(Student.class, id);
-		entityManager.remove(student);
-	}
-}
-```
-
-## 2️⃣ Main Class
-
-* Selanjutnya pada main class kita akan menjalankan proses delete data:
-
-```java
-@SpringBootApplication
-public class Application {
-
-	public static void main(String[] args) {
-		SpringApplication.run(Application.class, args);
-	}
-
-	// Method ini akan mencetak di command line
-	@Bean
-	public CommandLineRunner commandLineRunner(StudentDAO studentDAO) {
-		return runner -> {
-
+@Bean
+public CommandLineRunner commandLineRunner(StudentDAO studentDAO) {
+	return runner -> {
 		deleteStudent(studentDAO);
-			
-		};
-	}
-	
-	private void deleteStudent(StudentDAO studentDAO) {
-		Long id = 8L; // sesuiakan dengan id student yang ingin di hapus
-		System.out.println("Delete Student with id: " + id);
-		studentDAO.delete(id);
-	}
+	};
+}
+
+private void deleteStudent(StudentDAO studentDAO) {
+	Long id = 6L; // sesuaikan dengan id yang ingin dihapus
+	System.out.println("Delete Student with id: " + id);
+	System.out.println("Terhapus: " + studentDAO.delete(id));
+	System.out.println("Hapus lagi: " + studentDAO.delete(id));
 }
 ```
 
-* Jika sukses maka outputnya sebagai berikut:
+Hasilnya:
 
 ```
 Delete Student with id: 6
 Hibernate: select s1_0.id,s1_0.email,s1_0.first_name,s1_0.last_name from student s1_0 where s1_0.id=?
 Hibernate: delete from student where id=?
+Terhapus: true
+Hibernate: select s1_0.id,s1_0.email,s1_0.first_name,s1_0.last_name from student s1_0 where s1_0.id=?
+Hapus lagi: false
 ```
 
-* Cek database apakah data sudah terhapus:
+Cek database:
 
 ```
 mysql> select * from student;
-+----+-------------------+------------+-----------+
-| id | email             | first_name | last_name |
-+----+-------------------+------------+-----------+
-|  1 | ucup@gmail.com    | Ucup       | Topekox   |
-|  2 | adep@gmail.com    | Ade        | Agustian  |
-|  3 | azwar@gmail.com   | Azwar      | Anas      |
-|  4 | munir@gmail.com   | Abdul      | Munir     |
-|  5 | cantika@gmail.com | Made       | Cantika   |
-+----+-------------------+------------+-----------+
-5 rows in set (0.00 sec)
++----+------------+-----------+-------------------+
+| id | first_name | last_name | email             |
++----+------------+-----------+-------------------+
+|  1 | Ucup       | Topekox   | ucup@gmail.com    |
+|  2 | Ade        | Agustian  | adep@gmail.com    |
+|  3 | Azwar      | Anas      | azwar@gmail.com   |
+|  4 | Abdul      | Munir     | munir@gmail.com   |
+|  5 | Made       | Cantika   | cantika@gmail.com |
++----+------------+-----------+-------------------+
+```
+
+## 3️⃣ Bulk Delete
+
+```java
+private void bulkDelete(StudentDAO studentDAO) {
+	studentDAO.save(new Student("Uji", "Spam", "uji@spam.com"));
+	System.out.println("Dihapus (spam.com): " + studentDAO.deleteByEmailDomain("spam.com"));
+}
+```
+
+Ganti pemanggilan di `commandLineRunner` menjadi `bulkDelete(studentDAO)`:
+
+```
+Hibernate: insert into student (email,first_name,last_name) values (?,?,?)
+Hibernate: delete s1_0 from student s1_0 where s1_0.email like ? escape ''
+Dihapus (spam.com): 1
+```
+
+Untuk mencoba `deleteAll`, panggil di database latihan:
+
+```java
+System.out.println("Dihapus semua: " + studentDAO.deleteAll());
+```
+
+Dengan lima data di atas, hasilnya:
+
+```
+Hibernate: delete s1_0 from student s1_0
+Dihapus semua: 5
 ```
 
 :::info

@@ -61,14 +61,70 @@ private Teacher teacher;
 
 Seringkali programmer bingung antara keduanya:
 
-* `CascadeType.REMOVE`: Jika Parent dihapus, Child dihapus. Tapi jika Anda hanya memutus hubungan (misal: `class12.setTeacher(null)`), Child **tetap ada** di database (menjadi data "yatim"/orphan).
-* `orphanRemoval = true`: Jika Anda memutus hubungan (`setTeacher(null)`), Hibernate akan **langsung menghapus** Child tersebut dari database karena dianggap sudah tidak punya pemilik.
+| Yang dilakukan | `CascadeType.REMOVE` | `orphanRemoval = true` |
+| --- | --- | --- |
+| Parent dihapus | Child ikut dihapus | Child ikut dihapus |
+| Hubungan diputus, Parent tetap ada | Child **tetap ada** | Child **dihapus** |
 
-Contoh penggunaan `orphanRemoval = true`:
+:::warning
+**Siapa yang disebut Child?** Yang dihapus adalah entity **yang ditunjuk oleh field** tempat `orphanRemoval = true` ditulis. Letak `@JoinColumn` (foreign key) tidak menentukannya.
+
+| Ditulis pada | Perintah pemutus hubungan | Yang **dihapus** |
+| --- | --- | --- |
+| `Teacher.classes` | `teacher.setClasses(null)` | `Classes` |
+| `Classes.teacher` | `classes.setTeacher(null)` | **`Teacher`** |
+:::
+
+### ✅ Penempatan yang Sesuai untuk Studi Kasus Ini
+
+Jika data `Classes` memang tidak boleh ada tanpa wali kelasnya, tulis `orphanRemoval = true` di **`Teacher`**, pada field yang menunjuk ke `Classes`:
 
 ```java
-// Menggunakan orphanRemoval = true
+// Teacher.java
+@OneToOne(mappedBy = "teacher", cascade = CascadeType.ALL, orphanRemoval = true)
+private Classes classes;
+```
+
+`Classes.teacher` tidak boleh membawa `CascadeType.REMOVE` atau `orphanRemoval`, agar menghapus kelas tidak ikut menghapus guru:
+
+```java
+// Classes.java
+@OneToOne(cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH})
+@JoinColumn(name = "teacher_id")
+private Teacher teacher;
+```
+
+Memutus hubungan dilakukan di dalam transaksi:
+
+```java
+teacher.setClasses(null); // baris classes dihapus, baris teacher tetap ada
+```
+
+Dengan pemetaan di atas, `classes.setTeacher(null)` **tidak menghapus apa pun**. Perintah itu hanya mengubah `teacher_id` menjadi `NULL`.
+
+:::note
+Pada `Teacher.classes` yang memakai `mappedBy`, mengosongkan field **tanpa** `orphanRemoval` tidak mengubah database, karena foreign key dikelola oleh `Classes.teacher`. Dengan `orphanRemoval = true`, baris `Classes` dihapus. Agar objek di memori tetap konsisten, kosongkan juga referensi di sisi satunya jika objek tersebut masih dipakai.
+:::
+
+### ❌ Contoh yang Berbahaya
+
+```java
+// Classes.java
 @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
 @JoinColumn(name = "teacher_id")
 private Teacher teacher;
 ```
+
+Kode ini valid, tetapi tidak cocok untuk data master seperti guru:
+
+* `classes.setTeacher(null)` **menghapus data `Teacher`**. Data `Classes` tetap ada dengan `teacher_id` bernilai `NULL`.
+* `entityManager.remove(classes)` juga **menghapus data `Teacher`**.
+* Menghapus `CascadeType.REMOVE` dari daftar `cascade` tidak mencegahnya selama `orphanRemoval = true` masih ada.
+
+:::danger
+Gunakan `orphanRemoval = true` hanya jika Child **sepenuhnya milik** satu Parent dan tidak bermakna tanpanya. Jangan memakainya pada field yang menunjuk ke data master atau data yang dipakai bersama.
+:::
+
+:::info
+Perilaku pada bagian ini dicoba dengan Spring Boot 4.0.1 dan database H2 menggunakan relasi One-to-One `Classes` dan `Teacher`. Penghapusan dilakukan Hibernate saat perubahan disinkronkan ke database, misalnya ketika transaksi di-*commit*.
+:::

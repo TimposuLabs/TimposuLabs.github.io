@@ -3,60 +3,69 @@ sidebar_position: 5
 title: 'JPQL'
 ---
 
-**JPQL (Java Persistence Query Language)** adalah bahasa query berorientasi objek yang digunakan untuk melakukan operasi pada database dalam ekosistem Java Persistence API (JPA) dan Hibernate.
-
-Meskipun terlihat sangat mirip dengan SQL (Structured Query Language), JPQL memiliki perbedaan mendasar dalam cara kerjanya. Berikut adalah poin-poin penting untuk memahaminya:
+`find` hanya bisa mencari berdasarkan primary key. Untuk mengambil banyak data atau memakai kriteria lain, gunakan **JPQL (Jakarta Persistence Query Language)**.
 
 ## 1️⃣ Berorientasi Objek, Bukan Tabel
 
-Perbedaan utama JPQL dengan SQL adalah apa yang "diajak bicara":
+Bentuk JPQL mirip SQL, tetapi yang disebut adalah **nama entity** dan **nama field Java**, bukan nama tabel dan kolom.
 
-* **SQL**: Berinteraksi langsung dengan tabel dan kolom di database.
-* **JPQL**: Berinteraksi dengan **Class Entity** dan atribut/field di Java.
+| | Contoh |
+| --- | --- |
+| **SQL** | `SELECT * FROM student WHERE first_name = 'Budi'` |
+| **JPQL** | `SELECT s FROM Student s WHERE s.firstName = 'Budi'` |
 
-Contoh Perbandingan:
+`Student` adalah nama entity, dan `firstName` adalah field di class tersebut. `s` adalah **alias**. Namanya bebas.
 
-* **SQL**: `SELECT * FROM tbl_student WHERE first_name = 'Budi'`;
-* **JPQL**: `SELECT s FROM Student s WHERE s.firstName = 'Budi'`;
-*(Perhatikan bahwa `Student` merujuk pada nama Class Java, dan `firstName` merujuk pada variabel di kelas tersebut).*
+* Kata kunci seperti `SELECT` dan `FROM` tidak membedakan huruf besar dan kecil.
+* Nama entity dan field **membedakannya**: `Student` tidak sama dengan `student`.
 
-## 2️⃣ Fitur Utama JPQL
+## 2️⃣ Cara Kerja di Belakang Layar
 
-* **Database Independent**: Anda menulis satu kueri JPQL, dan Hibernate akan otomatis menerjemahkannya ke dialek database apa pun yang Anda gunakan (MySQL, PostgreSQL, Oracle, dll).
-* **Case Sensitive** (untuk Nama Kelas): JPQL tidak peduli jika kata kunci seperti `SELECT atau FROM` ditulis huruf kecil, tetapi **sangat peduli** pada nama kelas dan atribut. `Student` tidak sama dengan `student`.
-* **Mendukung Relasi Objek**: JPQL sangat kuat dalam menangani hubungan antar objek (seperti `JOIN`) karena dapat memahami mapping `@OneToMany` atau `@ManyToOne`.
+1. Aplikasi memberikan query JPQL ke `EntityManager`.
+2. Hibernate menerjemahkannya menjadi SQL sesuai database.
+3. Database menjalankan SQL tersebut.
+4. Hibernate mengubah hasilnya menjadi objek entity.
 
-## 3️⃣ Cara Kerja di Belakang Layar
+## 3️⃣ Contoh Query
 
-Saat Anda menjalankan kueri JPQL, prosesnya adalah:
+| Kebutuhan | JPQL |
+| --- | --- |
+| Semua data | `SELECT s FROM Student s` |
+| Satu kondisi | `SELECT s FROM Student s WHERE s.lastName = 'Rusli'` |
+| Gabungan kondisi | `SELECT s FROM Student s WHERE s.lastName = 'Rusli' OR s.firstName = 'Ade'` |
+| Pola teks | `SELECT s FROM Student s WHERE s.email LIKE '%@gmail.com'` |
+| Urutan menaik (bawaan) | `SELECT s FROM Student s ORDER BY s.lastName ASC` |
+| Urutan menurun | `SELECT s FROM Student s ORDER BY s.lastName DESC` |
 
-1. **Aplikasi** mengirim queri JPQL ke **EntityManager**.
-2. **Hibernate/JPA Provider** menerjemahkan JPQL tersebut menjadi **SQL Murni** berdasarkan database yang terhubung.
-3. **Database** mengeksekusi SQL tersebut dan mengembalikan hasilnya.
-4. **Hibernate** mengubah hasil (baris database) kembali menjadi **Object Java (Entity)**.
+Pada `LIKE`, tanda `%` mewakili nol atau lebih karakter.
 
-## 4️⃣ Contoh Penulisan JPQL Modern
+:::info
+Hibernate juga menerima bentuk singkat seperti `FROM Student`, tanpa `SELECT`. Bentuk itu adalah kelonggaran dari **HQL** (*Hibernate Query Language*). Untuk JPQL yang portabel, tulis klausa `SELECT`.
+:::
 
-Penulisan JPQL sering kali disingkat untuk kemudahan:
+## 4️⃣ Parameter Bernama
 
-* **Mengambil semua data**:
-	* `FROM Student` (Secara otomatis dianggap `SELECT s FROM Student s`).
+Nilai dari pengguna **jangan disambung** ke teks query. Gunakan parameter bernama, yaitu nama yang diawali titik dua:
 
-* **Pencarian dengan parameter (Aman dari SQL Injection)**:
-	* `SELECT s FROM Student s WHERE s.email = :emailParameter`
+```java
+query = entityManager.createQuery(
+		"SELECT s FROM Student s WHERE s.lastName = :lastName", Student.class);
+query.setParameter("lastName", lastName);
+```
 
-* **Update data massal**:
-	* `UPDATE Student s SET s.lastName = 'Sanjaya' WHERE s.id = 1`
+:::danger
+Jangan menulis seperti ini:
 
-JPQL adalah "bahasa jembatan" yang memungkinkan Anda tetap berpikir sebagai programmer Java (berbasis objek) tanpa harus terlalu pusing dengan detail sintaksis database yang berbeda-beda.
+```java
+"SELECT s FROM Student s WHERE s.lastName = '" + lastName + "'"
+```
 
----
-
-Pada [tutorial sebelumnya](/spring/springboot/springboot-jpa-hibernate/read-data) kita akan menggunakan `EntityManager` untuk mengambil satu baris data jika Anda sudah tahu ID-nya. Jika ingin mengambil semua data atau data dengan kriteria tertentu, kita bisa menggunakan **JPQL (Java Persistence Query Language)**. JPQL mirip SQL, tetapi ia mereferensikan **Nama Class/Entity**, bukan nama tabel database
+Cara ini membuka celah **injection**, karena isi variabel dianggap bagian dari query.
+:::
 
 ## 🛢️ Repository / DAO
 
-* Menambahkan method baru pada interface DAO dengan menambahkan method `findAll` dan `findByLastName`:
+* Menambahkan tiga method pada interface:
 
 ```java
 public interface StudentDAO {
@@ -68,120 +77,90 @@ public interface StudentDAO {
 	List<Student> findAll();
 	
 	List<Student> findByLastName(String lastName);
+
+	List<Student> findByEmailDomain(String domain);
 }
 ```
 
-* Implementasi DAO:
+* Implementasinya. Tambahkan import `java.util.List` dan `jakarta.persistence.TypedQuery`:
 
 ```java
-import java.util.List;
+@Override
+@Transactional(readOnly = true)
+public List<Student> findAll() {
+	TypedQuery<Student> query = entityManager.createQuery(
+			"SELECT s FROM Student s ORDER BY s.lastName ASC", Student.class);
+	return query.getResultList();
+}
 
-import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
+@Override
+@Transactional(readOnly = true)
+public List<Student> findByLastName(String lastName) {
+	TypedQuery<Student> query = entityManager.createQuery(
+			"SELECT s FROM Student s WHERE s.lastName = :lastName", Student.class);
+	query.setParameter("lastName", lastName);
+	return query.getResultList();
+}
 
-import com.timposulabs.belajar.entity.Student;
-
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.TypedQuery;
-
-@Repository
-public class StudentDAOImpl implements StudentDAO {
-
-	private EntityManager entityManager;
-	
-	public StudentDAOImpl(EntityManager entityManager) {
-		this.entityManager = entityManager;
-	}
-
-	@Override
-	@Transactional
-	public void save(Student student) {
-		entityManager.persist(student);
-	}
-
-	@Override
-	@Transactional(readOnly = true)
-	public Student findById(Long id) {
-		return entityManager.find(Student.class, id);
-	}
-		
-	@Override
-	@Transactional(readOnly = true)
-	public List<Student> findAll() {		
-		TypedQuery<Student> query = entityManager.createQuery("FROM Student ORDER BY lastName asc", Student.class);	// jika query berupa update data (CREATE, UPDATE, DELETE) tambhakan method 'executeUpdate()'
-		return query.getResultList();
-	}
-	
-	@Override
-	@Transactional(readOnly = true)
-	public List<Student> findByLastName(String lastName) {
-		TypedQuery<Student> query = entityManager.createQuery("FROM Student WHERE lastName=:theLastName", Student.class);
-		query.setParameter("theLastName", lastName);
-		return query.getResultList();
-	}
+@Override
+@Transactional(readOnly = true)
+public List<Student> findByEmailDomain(String domain) {
+	return entityManager.createQuery(
+					"SELECT s FROM Student s WHERE s.email LIKE :pola", Student.class)
+			.setParameter("pola", "%@" + domain)
+			.getResultList();
 }
 ```
+
+* `createQuery(..., Student.class)` menghasilkan `TypedQuery<Student>`, sehingga tidak perlu *casting*.
+* `getResultList()` mengembalikan list kosong jika tidak ada data yang cocok.
+* Pada `LIKE`, tanda `%` disambungkan ke **nilai parameter**, bukan ke teks query.
+
+:::note
+Parameter mencegah injection, tetapi karakter `%` dan `_` di dalam nilai tetap dianggap *wildcard* oleh `LIKE`. Jika nilainya berasal dari pengguna, pertimbangkan untuk memvalidasinya.
+:::
 
 ## ▶️ Main Class
 
-* Selanjutnya pada main class kita akan menjalankan proses read data:
-
 ```java
-@SpringBootApplication
-public class Application {
+@Bean
+public CommandLineRunner commandLineRunner(StudentDAO studentDAO) {
+	return runner -> {
+		queryStudent(studentDAO);
+	};
+}
 
-	public static void main(String[] args) {
-		SpringApplication.run(Application.class, args);
-	}
+private void queryStudent(StudentDAO studentDAO) {
+	System.out.println("Semua student:");
+	studentDAO.findAll().forEach(System.out::println);
 
-	// Method ini akan mencetak di command line
-	@Bean
-	public CommandLineRunner commandLineRunner(StudentDAO studentDAO) {
-		return runner -> {
+	System.out.println("Last name Topekox:");
+	studentDAO.findByLastName("Topekox").forEach(System.out::println);
 
-			findAllQuery(studentDAO);
-			
-			findStudentByLastName(studentDAO);
-			
-		};
-	}
-	
-	private void findAllQuery(StudentDAO studentDAO) {
-		List<Student> studentList = studentDAO.findAll();
-		
-		for (var student : studentList) {
-			System.out.println(student);
-		}
-	}
-
-	private void findStudentByLastName(StudentDAO studentDAO) {
-		List<Student> studentList = studentDAO.findByLastName("Topekox");
-		
-		for (var student : studentList) {
-			System.out.println(student);
-		}		
-	}
+	System.out.println("Email gmail.com: " + studentDAO.findByEmailDomain("gmail.com").size() + " student");
 }
 ```
 
-* Jika sukses maka outputnya sebagai berikut:
+Hasilnya:
 
 ```
+Semua student:
 Hibernate: select s1_0.id,s1_0.email,s1_0.first_name,s1_0.last_name from student s1_0 order by s1_0.last_name
-Menampilkan semua data student: 
 Student [id=2, firstName=Ade, lastName=Agustian, email=adep@gmail.com]
 Student [id=3, firstName=Azwar, lastName=Anas, email=azwar@gmail.com]
 Student [id=5, firstName=Made, lastName=Cantika, email=cantika@gmail.com]
 Student [id=4, firstName=Abdul, lastName=Munir, email=munir@gmail.com]
 Student [id=6, firstName=Inaya, lastName=Rusli, email=inay@gmail.com]
 Student [id=1, firstName=Ucup, lastName=Topekox, email=ucup@gmail.com]
+Last name Topekox:
 Hibernate: select s1_0.id,s1_0.email,s1_0.first_name,s1_0.last_name from student s1_0 where s1_0.last_name=?
-Menampilkan semua data student dengan by Lastname:
 Student [id=1, firstName=Ucup, lastName=Topekox, email=ucup@gmail.com]
+Hibernate: select s1_0.id,s1_0.email,s1_0.first_name,s1_0.last_name from student s1_0 where s1_0.email like ? escape ''
+Email gmail.com: 6 student
 ```
 
 :::tip
-**Baca Juga**: https://docs.oracle.com/cd/E17904_01/apirefs.1111/e13946/ejb3_langref.html
+**Baca Juga**: [Spesifikasi Jakarta Persistence](https://jakarta.ee/specifications/persistence/)
 :::
 
 :::info

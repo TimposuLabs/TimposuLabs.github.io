@@ -3,184 +3,167 @@ sidebar_position: 6
 title: 'Update Data'
 ---
 
-Dalam Hibernate, melakukan pembaruan (update) data sedikit berbeda dengan SQL biasa. Hibernate menggunakan konsep **Dirty Checking**, di mana ia secara otomatis mendeteksi perubahan pada objek yang sedang "dikelola" (managed) dan menyimpannya ke database saat transaksi selesai.
+Ada beberapa cara memperbarui data di JPA. Memahami **status objek** membantu memilih cara yang tepat.
 
-### A. Mekanisme Update: Cara "Managed Entity"
+| Status | Artinya |
+| --- | --- |
+| *Managed* | Objek sedang dipantau oleh persistence context |
+| *Detached* | Objek berasal dari database, tetapi tidak lagi dipantau |
 
-Langkah-langkah:
+Objek yang dikembalikan `findById` di bab ini menjadi *detached* setelah transaksi DAO selesai.
 
-1. Ambil data dari database (objek menjadi status *managed*).
-2. Ubah nilai pada objek menggunakan `setter`.
-3. Selesaikan transaksi (Hibernate otomatis menjalankan SQL `UPDATE`)
+## A. Dirty Checking pada Objek Managed
 
-### B. Update dengan EntityManager (Pendekatan DAO)
-
-Jika menggunakan EntityManager secara manual (seperti contoh DAO sebelumnya), kita menggunakan method `merge()`.
+Perubahan pada objek *managed* **otomatis disimpan** saat transaksi di-commit. Mekanisme ini disebut **dirty checking**.
 
 ```java
-@Override
 @Transactional
-public void update(Student student) {
-    // Membawa objek kembali ke status 'managed' dan memperbarui database
-    entityManager.merge(student);
+public void gantiEmail(Long id, String email) {
+	Student student = entityManager.find(Student.class, id);
+	student.setEmail(email);
 }
 ```
 
-### C. Update Manual dengan JPQL
+Tidak ada pemanggilan `update` atau `merge`. Saat method ini dijalankan, SQL yang muncul:
 
-Gunakan cara ini jika Anda ingin mengubah data tanpa harus mengambilnya ke memori Java terlebih dahulu (lebih efisien untuk update banyak data sekaligus / rekomendasi jika ingin **Bulk Update**).
+```
+Hibernate: select s1_0.id,s1_0.email,s1_0.first_name,s1_0.last_name from student s1_0 where s1_0.id=?
+Hibernate: update student set email=?,first_name=?,last_name=? where id=?
+```
+
+Kuncinya, pengambilan data dan perubahan terjadi **dalam satu transaksi**. Method di atas hanya ilustrasi. Jika `id` tidak ada, `student` bernilai `null`.
+
+## B. `merge()` untuk Objek Detached
+
+`merge` **menyalin** isi objek ke sebuah objek *managed*, lalu mengembalikan objek *managed* tersebut.
 
 ```java
-@Override
+@Transactional
+public Student update(Student student) {
+	return entityManager.merge(student);
+}
+```
+
+:::warning
+Objek yang Anda kirim **tidak berubah menjadi managed**. Yang dipantau adalah objek **hasil `merge`**. Perubahan berikutnya pada objek lama tidak ikut tersimpan.
+:::
+
+:::warning
+`merge` menyalin seluruh state. Jika objek dibuat dari input yang tidak lengkap, field yang kosong bisa **menimpa data** dengan `null`. Selain itu, `merge` pada objek ber-`id` `null` akan **membuat data baru**.
+:::
+
+## C. Bulk Update dengan JPQL
+
+Untuk mengubah data **tanpa memuatnya** lebih dulu, termasuk banyak baris sekaligus:
+
+```java
 @Transactional
 public int updateEmailById(Long id, String newEmail) {
-	// 1. Definisikan JPQL
-	String jpql = "UPDATE Student s SET s.email = :emailBaru WHERE s.id = :idStudent";
-
-	// 2. Buat TypedQuery
-	// Meskipun ini operasi update, kita definisikan return type-nya sebagai Student (atau Integer)
-	TypedQuery<Integer> query = (TypedQuery<Integer>) entityManager.createQuery(jpql);
-
-	// 3. Set Parameter (Mencegah SQL Injection)
-	query.setParameter("emailBaru", newEmail);
-	query.setParameter("idStudent", id);
-
-	// 4. Eksekusi Update
-	// Output: jumlah baris yang berhasil diubah
-	int rowsUpdated = query.executeUpdate();
-
-	return rowsUpdated;
+	return entityManager.createQuery(
+					"UPDATE Student s SET s.email = :email WHERE s.id = :id")
+			.setParameter("email", newEmail)
+			.setParameter("id", id)
+			.executeUpdate();
 }
 ```
 
----
+* `executeUpdate()` mengembalikan **jumlah baris** yang diubah.
+* Query ini tidak mengembalikan entity, sehingga tidak memakai `TypedQuery`.
 
-Berikut kita akan implementasikan update data dari project tutorial sebelumnya.
+:::warning
+Bulk update **melewati persistence context**. Dalam percobaan, objek yang sudah dimuat di transaksi yang sama tetap berisi nilai lama, bahkan ketika diambil lagi dengan `find`. Nilai baru baru terlihat setelah `entityManager.refresh(student)`. Callback entity juga tidak dijalankan oleh bulk update.
+:::
+
+:::danger
+`UPDATE` tanpa `WHERE` mengubah **semua baris**.
+:::
 
 ## 1️⃣ Repository / DAO
 
-* Menambahkan method baru pada interface DAO dengan menambahkan method `update`:
+Tambahkan pada interface:
 
 ```java
-public interface StudentDAO {
+Student update(Student student);
 
-   	void save(Student student);
-	
-	Student findById(Long id);
-	
-	List<Student> findAll();
-	
-	List<Student> findByLastName(String lastName);
-
-	void update(Student student);
-}
+int updateEmailById(Long id, String newEmail);
 ```
 
-* Implementasi DAO:
+Lalu salin implementasi `update` (bagian B) dan `updateEmailById` (bagian C) ke `StudentDAOImpl`, dengan menambahkan `@Override`.
+
+## 2️⃣ Main Class: `merge`
 
 ```java
-@Repository
-public class StudentDAOImpl implements StudentDAO {
-
-	private EntityManager entityManager;
-	
-	public StudentDAOImpl(EntityManager entityManager) {
-		this.entityManager = entityManager;
-	}
-
-	@Override
-	@Transactional
-	public void save(Student student) {
-		entityManager.persist(student);
-	}
-
-	@Override
-	@Transactional(readOnly = true)
-	public Student findById(Long id) {
-		return entityManager.find(Student.class, id);
-	}
-		
-	@Override
-	@Transactional(readOnly = true)
-	public List<Student> findAll() {		
-		TypedQuery<Student> query = entityManager.createQuery("FROM Student ORDER BY lastName asc", Student.class);		
-		return query.getResultList();
-	}
-	
-	@Override
-	@Transactional(readOnly = true)
-	public List<Student> findByLastName(String lastName) {
-		TypedQuery<Student> query = entityManager.createQuery("FROM Student WHERE lastName=:theLastName", Student.class);
-		query.setParameter("theLastName", lastName);
-		return query.getResultList();
-	}
-	
-	@Override
-	@Transactional
-	public void update(Student student) {
-		entityManager.merge(student);
-	}
-}
-```
-
-## 2️⃣ Main Class
-
-* Selanjutnya pada main class kita akan menjalankan proses update data:
-
-```java
-@SpringBootApplication
-public class Application {
-
-	public static void main(String[] args) {
-		SpringApplication.run(Application.class, args);
-	}
-
-	// Method ini akan mencetak di command line
-	@Bean
-	public CommandLineRunner commandLineRunner(StudentDAO studentDAO) {
-		return runner -> {
-
+@Bean
+public CommandLineRunner commandLineRunner(StudentDAO studentDAO) {
+	return runner -> {
 		updateStudent(studentDAO);
-			
-		};
-	}
-	
-	private void updateStudent(StudentDAO studentDAO) {
-		Long id = 6L; // sesuiakan dengan id student yang ingin di ubah
-		System.out.println("Get student with id = " + id);
-		Student student = studentDAO.findById(id);	
-		
-		System.out.println("Update Student...");
-		student.setEmail("aco@gmail.com");
-		
-		studentDAO.update(student);
-		System.out.println("Updated student= " + student);
-	}
+	};
+}
+
+private void updateStudent(StudentDAO studentDAO) {
+	Long id = 6L; // sesuaikan dengan id yang ingin diubah
+	Student student = studentDAO.findById(id);
+
+	System.out.println("Update Student...");
+	student.setEmail("aco@gmail.com");
+
+	Student hasil = studentDAO.update(student);
+	System.out.println("Updated student = " + hasil);
+	System.out.println("Objek yang sama? " + (hasil == student));
 }
 ```
 
-* Jika sukses maka outputnya sebagai berikut:
+Hasilnya:
 
 ```
-Get student with id = 6
 Hibernate: select s1_0.id,s1_0.email,s1_0.first_name,s1_0.last_name from student s1_0 where s1_0.id=?
 Update Student...
 Hibernate: select s1_0.id,s1_0.email,s1_0.first_name,s1_0.last_name from student s1_0 where s1_0.id=?
 Hibernate: update student set email=?,first_name=?,last_name=? where id=?
-Updated student= Student [id=6, firstName=Inaya, lastName=Rusli, email=aco@gmail.com]
+Updated student = Student [id=6, firstName=Inaya, lastName=Rusli, email=aco@gmail.com]
+Objek yang sama? false
 ```
 
-* Cek database apakah data sudah terupdate:
+`SELECT` kedua berasal dari `merge`, yang memuat objek *managed* sebelum menyalin perubahan.
+
+## 3️⃣ Main Class: Bulk Update
+
+```java
+private void bulkUpdate(StudentDAO studentDAO) {
+	System.out.println("Baris diubah: " + studentDAO.updateEmailById(6L, "inaya@gmail.com"));
+	System.out.println("Id tidak ada: " + studentDAO.updateEmailById(999L, "x@gmail.com"));
+}
+```
+
+Ganti pemanggilan di `commandLineRunner` menjadi `bulkUpdate(studentDAO)`:
 
 ```
-mysql> select * from student where id=6;
-+----+---------------+------------+-----------+
-| id | email         | first_name | last_name |
-+----+---------------+------------+-----------+
-|  6 | aco@gmail.com | Inaya      | Rusli     |
-+----+---------------+------------+-----------+
-1 row in set (0.00 sec)
+Hibernate: update student s1_0 set email=? where s1_0.id=?
+Baris diubah: 1
+Hibernate: update student s1_0 set email=? where s1_0.id=?
+Id tidak ada: 0
 ```
+
+Tidak ada `SELECT`. Hasil `0` berarti tidak ada baris yang cocok, dan itu **bukan error**.
+
+Cek database:
+
+```
+mysql> select * from student where id = 6;
++----+------------+-----------+-----------------+
+| id | first_name | last_name | email           |
++----+------------+-----------+-----------------+
+|  6 | Inaya      | Rusli     | inaya@gmail.com |
++----+------------+-----------+-----------------+
+```
+
+## ⚖️ Pilih yang Mana?
+
+| Kondisi | Cara |
+| --- | --- |
+| Data diambil dan diubah dalam satu transaksi | Dirty checking |
+| Punya objek *detached* yang datanya lengkap | `merge` |
+| Mengubah banyak baris dengan aturan yang sama | Bulk update |
 
 :::info
 **Source Code**: https://github.com/TimposuLabs/belajar-springboot-jpa-hibernate-basic/tree/main/05-belajar-hibernate-update-data
