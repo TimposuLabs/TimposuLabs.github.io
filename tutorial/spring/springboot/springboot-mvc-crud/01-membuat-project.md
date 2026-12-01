@@ -12,7 +12,7 @@ Tutorial ini menggunakan teknologi:
 * JDK 17 atau yang lebih baru.
 * Maven 3.
 * Database MySQL 8.
-* Spring Boot 3.
+* Spring Boot 4.
 
 ## 1️⃣ Inisialisasi Proyek (Melalui Spring Initializr)
 
@@ -40,7 +40,7 @@ Berikut dependency dalam `pom.xml`:
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.5.9</version>
+		<version>4.0.1</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.timposulabs</groupId>
@@ -71,7 +71,7 @@ Berikut dependency dalam `pom.xml`:
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-web</artifactId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>com.mysql</groupId>
