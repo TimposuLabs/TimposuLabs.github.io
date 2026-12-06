@@ -3,7 +3,11 @@ sidebar_position: 11
 title: 'Java Generic Bounded Type'
 ---
 
-Dalam kasus tertentu, kadang kita ingin membatasi type data apa saja yang boleh digunakan dalam generic parameter type. Kita bisa menambahkan constraint di generic parameter type, dengan mendifiniskan type data yang diperbolehkan, maka secara otomatis type data yang digunakan adalah type data yang telah didefinisikan atau class turunannya. Secara default constraint type yang digunakan dalam generic parameter type adalah Object, sehingga semua type data bisa digunakan.
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu membatasi type parameter dengan satu atau beberapa bound.
+:::
+
+Dalam kasus tertentu, kadang kita ingin membatasi type data apa saja yang boleh digunakan dalam generic parameter type. Kita bisa menambahkan constraint di generic parameter type, dengan mendefinisikan type data yang diperbolehkan, maka secara otomatis type data yang digunakan adalah type data yang telah didefinisikan atau class turunannya. Secara default constraint type yang digunakan dalam generic parameter type adalah Object, sehingga semua type data bisa digunakan.
 
 ```java
 class NumberData<T extends Number> {
@@ -40,7 +44,7 @@ public class DemoBoundedTypeParameter {
 		NumberData<Number> numberData = new NumberData<Number>(2025);
 		NumberData<Integer> intData = new NumberData<Integer>(2);
 		NumberData<Long> longData = new NumberData<Long>(1L);
-//		NumberData<String> strData = new NumberData<String>("Halo Bro!!!"); // ERROR: karena String buka turunan class Number
+//		NumberData<String> strData = new NumberData<String>("Halo Bro!!!"); // ERROR: karena String bukan turunan class Number
 		
 		System.out.println(numberData.getData());
 		System.out.println(intData.getData());
@@ -82,9 +86,9 @@ static class NumberData<T extends Number> {
 }
 ```
 
-## Multiple Parameter Bounded Type
+## Multiple Bounds
 
-Kita dapat memasukan beberapa parameter bounded type dengan menggunakan key `&` , berguna apabila kita ingin kondisi dimana kita ingin menggunakan beberapa parameter type. __Tetapi__ parameter kedua dan seterusnya hanya boleh bertipe interface, karena di dalam Java sebuah class tidak dapat memiliki parent lebih dari 1 class.
+Satu type parameter dapat memiliki beberapa batas dengan menggunakan key `&`. Ini berguna apabila tipe yang diterima harus memenuhi beberapa syarat sekaligus. __Tetapi__ batas kedua dan seterusnya hanya boleh bertipe interface, karena di dalam Java sebuah class tidak dapat memiliki parent lebih dari 1 class. Jika ada batas berupa class, class tersebut harus ditulis **pertama**.
 
 Contoh:
 
@@ -157,3 +161,76 @@ Output:
 Hello from : Cat
 Hello from : Dog
 ```
+
+## Recursive Bound
+
+Batas sebuah type parameter dapat merujuk pada **dirinya sendiri**. Pola yang umum adalah:
+
+```java
+<T extends Comparable<? super T>>
+```
+
+Artinya, `T` harus dapat dibandingkan dengan `T` **atau dengan supertipenya**. Bagian `? super T` mengikuti prinsip [PECS](./pecs.md), karena `Comparable` menerima nilai untuk dibandingkan.
+
+Pada contoh berikut, `Mobil` tidak mengimplementasikan `Comparable<Mobil>`, tetapi mewarisi `Comparable<Kendaraan>`.
+
+```java
+import java.util.List;
+
+public class Main {
+    static class Kendaraan implements Comparable<Kendaraan> {
+        final String nama;
+        final int harga;
+
+        Kendaraan(String nama, int harga) {
+            this.nama = nama;
+            this.harga = harga;
+        }
+
+        @Override
+        public int compareTo(Kendaraan lain) {
+            return Integer.compare(harga, lain.harga);
+        }
+    }
+
+    static class Mobil extends Kendaraan {
+        Mobil(String nama, int harga) {
+            super(nama, harga);
+        }
+    }
+
+    static <T extends Comparable<? super T>> T termahal(List<T> data) {
+        T hasil = data.get(0);
+        for (T item : data) {
+            if (item.compareTo(hasil) > 0) {
+                hasil = item;
+            }
+        }
+        return hasil;
+    }
+
+    public static void main(String[] args) {
+        List<Mobil> mobil = List.of(new Mobil("A", 150), new Mobil("B", 300), new Mobil("C", 200));
+
+        Mobil hasil = termahal(mobil);
+        System.out.println(hasil.nama);
+    }
+}
+```
+
+📌 Output:
+
+```text
+B
+```
+
+Jika batasnya hanya `<T extends Comparable<T>>`, pemanggilan `termahal(mobil)` di atas akan ditolak compiler.
+
+## Latihan
+
+1. Tambahkan method `rataRata` pada `NumberData` yang menerima `NumberData<?>` lain.
+2. Buat generic method yang hanya menerima tipe turunan `Number` **dan** `Comparable`.
+
+## Ringkasan
+
+Bounded type membatasi tipe yang diterima sekaligus membuka akses ke method milik batasnya. Beberapa batas digabung dengan `&`, dan class harus ditulis paling depan.

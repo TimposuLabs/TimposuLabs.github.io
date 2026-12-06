@@ -1,9 +1,13 @@
 ---
-sidebar_position: 12
+sidebar_position: 14
 title: 'Java Map'
 ---
 
-`Map` adalah struktur data collection yang berisikan mapping antara __key__ dan __value__. 
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu menyimpan data key-value dan memilih implementasi `Map`.
+:::
+
+`Map` adalah struktur data bagian dari Collections Framework yang berisikan pemetaan antara __key__ dan __value__. `Map` bukan turunan interface `Collection`.
 Key harus bersifat unik, tidak boleh duplikat, dan satu key cuma boleh mapping ke satu value. `Map` sebenarnya mirip dengan Array, cuma bedanya kalo di Array, key adalah index (integer), sedangkan di Map, key nya bebas kita tentukan sesuai keinginan kita `Map<K, V>`.
 
 ```java
@@ -37,10 +41,20 @@ public class DemoHashMap {
 }
 ```
 
+📌 Output:
+
+```text
+Didin
+Rustam
+Abdullah
+Thomas
+```
+
+
 ## LinkedHashMap
 
- `LinkedHashMap` adalah implementasi `Map` dengan menggunakan Double Linked List. Pada `LinkedHashMap` data akan disimpan berurutan dalam Linked List sesuai urutan waktu kita menyimpan data. Namun perlu diperhatikan, proses get data di `LinkedHashMap` akan semakin lambat,
- karena harus melakukan iterasi data linked list terlebih dahulu. Gunakan `LinkedHashMap` jika memang kita lebih mementingkan iterasi/urutan data Map nya.
+ Pencarian dengan `get` **tetap menggunakan hash table**, sama seperti `HashMap`, dengan waktu rata-rata O(1). Linked list hanya dipakai untuk menjaga urutan iterasi. Konsekuensinya adalah tambahan memori dan sedikit pekerjaan untuk memelihara urutan.
+ Gunakan `LinkedHashMap` jika urutan data `Map` penting.
 
  ```java
 import java.util.LinkedHashMap;
@@ -68,49 +82,57 @@ public class DemoLinkedHashMap {
 }
 ```
 
+📌 Output:
+
+```text
+id
+jp
+in
+zw
+```
+
+
 
 ## IdentityHashMap
 
-`IdentityHashMap` adalah implementasi `Map` sama seperti `HashMap` Yang membedakan adalah cara pengecekan kesamaan datanya, tidak menggunakan function `equals`, melainkan menggunakan operator `==` (reference equality), artinya data dianggap sama, jika memang lokasi di memory tersebut sama.
+`IdentityHashMap` mirip dengan `HashMap`. Yang membedakan adalah cara memeriksa kesamaan **key**: bukan dengan `equals()`, melainkan dengan operator `==` (*reference equality*). Value juga dibandingkan dengan `==`, misalnya pada `containsValue`. Class ini ditujukan untuk kebutuhan khusus, karena sengaja menyimpang dari kontrak umum `Map`.
 
 Contoh:
 
 ```java
+import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.Map;
 
-public class DemoIdentityHashMap {
-	
-	public static void main(String[] args) {
-		
-		Map<String, String> person = new IdentityHashMap<String, String>();
-		
-		String firstName = "Ucup";
-		String midleName = "si";
-		String lastName = "Timposu";
-		
-		String name1 = "Ucup si Timposu";
-		String name2 = firstName + " " + midleName + " " + lastName;
-		
-		// Perbedaan menggunakan equals dan reference equality
-		System.out.println(name1.equals(name2)); // true
-		System.out.println(name1 == name2); // false => merujuk ke reference yang berbeda
-		
-		person.put("person1", name1);
-		person.put("person2", name2);
-		
-		System.out.println(person.size());
-	}
+public class Main {
+    public static void main(String[] args) {
+        String key1 = "person";
+        String key2 = new String("person"); // isi sama, object berbeda
 
+        System.out.println(key1.equals(key2));
+        System.out.println(key1 == key2);
+
+        Map<String, String> hashMap = new HashMap<>();
+        hashMap.put(key1, "Ucup");
+        hashMap.put(key2, "Ade");
+
+        Map<String, String> identityMap = new IdentityHashMap<>();
+        identityMap.put(key1, "Ucup");
+        identityMap.put(key2, "Ade");
+
+        System.out.println("HashMap        : " + hashMap.size());
+        System.out.println("IdentityHashMap: " + identityMap.size());
+    }
 }
 ```
 
-Output:
+📌 Output:
 
-```
+```text
 true
 false
-2
+HashMap        : 1
+IdentityHashMap: 2
 ```
 
 ## WeakHashMap
@@ -133,13 +155,25 @@ public class DemoWeakHashMap {
 			values.put(i, i);
 		}
 
-		System.gc(); // menjalankan gerbage collection java
+		System.gc(); // menjalankan garbage collection java
 		
-		System.out.println(values.size()); // values tidak sampai 1.000.000 karena sebagian di hapus WeekHashMap
+		System.out.println(values.size()); // values tidak sampai 1.000.000 karena sebagian di hapus WeakHashMap
 	}
 
 }
 ```
+
+📌 Contoh output (nilainya akan berbeda di komputer Anda):
+
+```text
+821641
+```
+
+
+:::note
+`System.gc()` hanya **meminta** *garbage collection*, sehingga jumlah yang tersisa tidak dapat dipastikan. Dalam percobaan kami, hasilnya pernah **127** dan pernah sekitar **820.000**. Entry baru dapat dihapus jika key-nya tidak lagi dirujuk secara kuat dari tempat lain. `WeakHashMap` bukan cache serbaguna: waktu penghapusannya tidak dapat kita atur, dan value yang merujuk kembali ke key-nya akan mencegah entry dihapus.
+:::
+
 
 ## EnumMap
 
@@ -168,3 +202,53 @@ public class DemoEnumMap {
 	}
 }
 ```
+
+📌 Output:
+
+```text
+Ade
+Vivin
+Eben
+```
+
+## Operasi yang Sering Dipakai
+
+```java
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class Main {
+    public static void main(String[] args) {
+        Map<String, Integer> stok = new LinkedHashMap<>();
+        stok.put("pena", 10);
+
+        System.out.println(stok.get("buku"));
+        System.out.println(stok.getOrDefault("buku", 0));
+        System.out.println(stok.containsKey("pena"));
+
+        stok.merge("pena", 5, Integer::sum);  // sudah ada: dijumlahkan
+        stok.merge("buku", 3, Integer::sum);  // belum ada: disimpan
+        System.out.println(stok);
+    }
+}
+```
+
+📌 Output:
+
+```text
+null
+0
+true
+{pena=15, buku=3}
+```
+
+`get` mengembalikan `null` jika key tidak ada, atau jika value-nya memang `null`. Gunakan `containsKey` untuk membedakannya.
+
+## Latihan
+
+1. Hitung frekuensi huruf pada sebuah kata menggunakan `merge`.
+2. Ganti `LinkedHashMap` dengan `TreeMap` pada contoh stok.
+
+## Ringkasan
+
+`Map` memetakan key unik ke value. `HashMap` untuk kebutuhan umum, `LinkedHashMap` untuk menjaga urutan, dan `EnumMap` untuk key enum.

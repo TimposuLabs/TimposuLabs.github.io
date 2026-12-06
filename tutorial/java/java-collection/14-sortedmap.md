@@ -1,9 +1,13 @@
 ---
-sidebar_position: 14
+sidebar_position: 16
 title: 'Java SortedMap'
 ---
 
-`SortedMap` adalah implementasi Map dengan data key diurutkan sesuai dengan `Comparable` key atau bisa menggunakan `Comparator`. `SortedMap` cocok untuk kasus yang posisi key pada Map harus berurut.
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu menjaga key `Map` tetap terurut.
+:::
+
+`SortedMap` adalah interface turunan `Map` yang menjaga **key** tetap terurut, sesuai `Comparable` milik key atau `Comparator`. Implementasi yang umum adalah `TreeMap`.
 
 Contoh:
 
@@ -39,6 +43,16 @@ public class DemoSortedMap {
 	
 }
 ```
+
+📌 Output:
+
+```text
+vn
+th
+my
+cn
+```
+
  
  ## Immutable SortedMap
 
@@ -51,3 +65,12 @@ SortedMap<String, String> immutableSortedMap = Collections.unmodifiableSortedMap
 // Membuat empty SortedMap
 SortedMap<String, String> emptySortedMap = Collections.emptySortedMap();
  ```
+
+## Latihan
+
+1. Gunakan `firstKey`, `lastKey`, `headMap`, dan `tailMap`.
+2. Ganti comparator contoh dengan `Comparator.reverseOrder()`.
+
+## Ringkasan
+
+`SortedMap` mengurutkan berdasarkan key, dan dua key yang hasil perbandingannya `0` dianggap sama.

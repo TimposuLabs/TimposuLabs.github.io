@@ -3,6 +3,10 @@ sidebar_position: 2
 title: 'Membuat Lambda'
 ---
 
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu membuat lambda pertama dari sebuah functional interface.
+:::
+
 Setelah kita mengenal apa itu Lambda, pada tutorial kali ini kita akan membuat Lambda pertama kita. 
 
 ## 1. Membuat Interface Function
@@ -75,3 +79,28 @@ public class DemoLambda {
     }
 }
 ```
+
+📌 Output:
+
+```text
+Halo Bro!!!
+Halo Bro dari Lambda!!!
+```
+
+## Bagian-bagian Lambda
+
+```text
+()          ->     { return "Halo"; }
+parameter   panah  isi
+```
+
+Tipe lambda ditentukan oleh **konteksnya** (*target type*). Lambda `() -> "Halo"` dapat menjadi `SimpleAction` atau `Supplier<String>`, tergantung tipe variabel yang menerimanya.
+
+## Latihan
+
+1. Buat interface `Hitung` dengan method `int jalankan()`, lalu implementasikan dengan lambda.
+2. Ubah `SimpleAction` agar methodnya bertipe `void`.
+
+## Ringkasan
+
+Buat functional interface, lalu implementasikan method-nya dengan lambda.

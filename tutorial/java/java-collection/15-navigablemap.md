@@ -1,9 +1,13 @@
 ---
-sidebar_position: 15
+sidebar_position: 17
 title: 'Java NavigableMap'
 ---
 
-`NavigableMap` adalah turunan dari `SortedMap`, namun `NagivableMap` memiliki kemampuan navigasi berdasarkan operasi kurang dari, lebih dari dan sejenisnya. misal, kita ingin mengambil data yang lebih dari key x atau kurang dari key y, ini bisa dilakukan di `NavigableMap`.
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu mencari key terdekat dengan `NavigableMap`.
+:::
+
+`NavigableMap` adalah turunan dari `SortedMap`, namun `NavigableMap` memiliki kemampuan navigasi berdasarkan operasi kurang dari, lebih dari dan sejenisnya. misal, kita ingin mengambil data yang lebih dari key x atau kurang dari key y, ini bisa dilakukan di `NavigableMap`.
 
 `NavigableMap` memiliki implementasi class `TreeMap`.
 
@@ -49,6 +53,26 @@ public class DemoNavigableMap {
 }
 ```
 
+📌 Output:
+
+```text
+in
+tn
+ug
+zw
+
+tn
+ug
+ug
+in
+
+zw
+ug
+tn
+in
+```
+
+
 ## Immutable NavigableMap
 
 Untuk membuat `NavigableMap` menjadi immutable dapat menggunakan class `Collections`.
@@ -60,5 +84,14 @@ NavigableMap<String, String> immutableNavigableMap = Collections.unmodifiableNav
 //		immutableNavigableMap.put("rs", "Russia"); // Error
 
 // Membuat empty NavigableMap
-NavigableMap<String, String> emptySortedMap = Collections.emptyNavigableMap();
+NavigableMap<String, String> emptyNavigableMap = Collections.emptyNavigableMap();
 ```
+
+## Latihan
+
+1. Buat tabel nilai huruf dengan batas bawah sebagai key, lalu cari nilainya dengan `floorEntry`.
+2. Gunakan `pollFirstEntry`.
+
+## Ringkasan
+
+`NavigableMap` menyediakan pencarian key terdekat dan tampilan dengan urutan terbalik.

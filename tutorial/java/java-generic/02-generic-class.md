@@ -1,7 +1,11 @@
 ---
-sidebar_position: 5
+sidebar_position: 3
 title: 'Java Generic Class'
 ---
+
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu membuat class generic dengan satu atau beberapa type parameter, serta memahami type erasure.
+:::
 
 Pada materi kali ini kita akan membuat class generic yang bisa digunakan berkali-kali (reusable) dengan menambahkan parameter `<T>` pada deklarasi class, yang nantinya parameter `T` akan menjadi type data yang digunakan di dalam class tersebut.
 
@@ -41,7 +45,7 @@ public class DemoClassGenericMain {
 }
 ```
 
-Dengan menggunakan generic, maka kita dapat menggonta-ganti type data yang akan digunakan pada class generic yang sama, dan compiler akan memberikan error ketika value yang dimasukan tidak sesuai dengan type data yang digunakan. Seperti pada contoh di atas kita bisa memasukan ke dalam constructor baik itu type String atau Integer.
+Dengan menggunakan generic, maka kita dapat menggonta-ganti type data yang akan digunakan pada class generic yang sama, dan compiler akan memberikan error ketika value yang dimasukan tidak sesuai dengan type data yang digunakan. Seperti pada contoh di atas kita bisa memasukkan ke dalam constructor baik itu type String atau Integer.
 
 Output:
 
@@ -101,7 +105,7 @@ public class DemoMultipleParameter {
 }
 ```
 
-Pada contoh di atas kita menggunakan multiple parameter dalam Java Generic yaitu parameter dengan nama `<K, V>`, yang dapat di-reusable type datanya..
+Pada contoh di atas kita menggunakan multiple parameter dalam Java Generic yaitu parameter dengan nama `<K, V>`, yang dapat di-reusable type datanya.
 
 Output:
 
@@ -114,13 +118,52 @@ The second data is: true
 
 ## Type Erasure
 
-Dalam menggunakan generic type, ada proses yang bernama _Type Erasure_ . _Type Erasure_ adalah proses pengecekan generic pada saat proses compile, tetapi tidak melakukan pengecekan pada saat runtime. Jadi pada saat proses compile, compiler akan merubah kode generic menjadi type Object, sehingga informasi generic yang kita buat akan akan hilang ketika kode yang dibuat telah menjadi binary atau ketika proses runtime. 
+Dalam menggunakan generic type, ada proses yang bernama _Type Erasure_. Compiler memeriksa tipe generic **saat compile**, lalu menghapus type parameter dari kode hasil compile:
+
+* type parameter diganti dengan **batas pertamanya** (*leftmost bound*);
+* jika tidak memiliki batas, penggantinya adalah `Object`;
+* compiler menyisipkan **casting** di tempat yang membutuhkannya.
+
+| Kode sumber | Tipe field setelah erasure |
+| --- | --- |
+| `class Box<T> { T value; }` | `Object` |
+| `class Box<T extends Number> { T value; }` | `Number` |
+
+Akibatnya, saat runtime sebuah object tidak menyimpan type argument-nya. Object dari `DemoClassGeneric<String>` dan `DemoClassGeneric<Integer>` memiliki class yang sama. Informasi generic pada **deklarasi** class, field, dan method masih disimpan di file `.class` sebagai metadata.
+
+Kita dapat membuktikannya:
+
+```java
+public class Main {
+    static class Bebas<T> {
+        T value;
+    }
+
+    static class Angka<T extends Number> {
+        T value;
+    }
+
+    public static void main(String[] args) throws NoSuchFieldException {
+        System.out.println(Bebas.class.getDeclaredField("value").getType().getSimpleName());
+        System.out.println(Angka.class.getDeclaredField("value").getType().getSimpleName());
+        System.out.println(new Angka<Integer>().getClass() == new Angka<Long>().getClass());
+    }
+}
+```
+
+📌 Output:
+
+```text
+Object
+Number
+true
+```
 
 ![Type Erasure](/img/java/TypeErasureInGenerics.jpg "Type Erasure")
 
 _source: https://ramj2ee.blogspot.com/2017/05/java-tutorial-generics-in-java-java_97.html_
 
-Dari penjelasan di atas informasi generic akan hilang ketika sudah dilakukan compile atau sudah menjadi binary code, maka perlu berhati-hati dalam menggunakan tipe data generic agar tidak terjadi runtime error. 
+Karena pemeriksaan tipe dilakukan oleh compiler, kita perlu berhati-hati jika melewati pemeriksaan tersebut, misalnya dengan memakai class generic **tanpa** type argument (disebut [raw type](./batasan-dan-raw-type.md)).
 
 Contoh:
 
@@ -131,7 +174,7 @@ DemoClassGeneric<Integer> genInt = (DemoClassGeneric<Integer>) genString;
 Integer intData = genInt.getValue(); 
 ```
 
-Pada contoh di atas kita tidak mendefinisikan data type generic seperti pada contoh sebelumnya `DemoClassGeneric<String> genString = new DemoClassGeneric<String>("Halo bro!!!");` , pada saat kode di compile maka tidak akan menemukan error, tetapi ketika di run, program akan error. 
+Pada contoh di atas kita tidak mendefinisikan data type generic seperti pada contoh sebelumnya `DemoClassGeneric<String> genString = new DemoClassGeneric<String>("Halo bro!!!");`. Saat di-compile tidak ada error, hanya **peringatan** (*unchecked warning*), tetapi ketika dijalankan, program akan error.
 
 Output:
 
@@ -139,4 +182,13 @@ Output:
 Exception in thread "main" java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')
 ```
 
-Jadi diperlukan kehati-hatian dalam menggunakan generic type.
+Jadi diperlukan kehati-hatian dalam menggunakan generic type, dan peringatan dari compiler sebaiknya tidak diabaikan.
+
+## Latihan
+
+1. Buat class `Kotak<T>` yang memiliki method `isEmpty()`.
+2. Buat class `Pasangan<K, V>` dengan getter untuk kedua nilainya.
+
+## Ringkasan
+
+Class generic dibuat dengan type parameter seperti `<T>` atau `<K, V>`. Type argument diperiksa saat compile, lalu dihapus melalui type erasure.

@@ -1,7 +1,11 @@
 ---
-sidebar_position: 9
+sidebar_position: 13
 title: 'Distribution File'
 ---
+
+:::info Tujuan Belajar
+Setelah materi ini, Anda diharapkan mampu menjelaskan cara membuat JAR yang menyertakan dependency.
+:::
 
 Secara default, maven mendukung pembuatan distribution file menggunakan lifecycle package. Hanya saja, hasil distribution file nya berupa file jar yang berisikan binary code dari project kita. Dependency lainnya tidak dimasukkan, sehingga tidak bisa langsung dijalankan.
 
@@ -13,70 +17,115 @@ Salah satu plugin yang bisa kita gunakan untuk membuat distribution file beserta
 https://maven.apache.org/plugins/maven-assembly-plugin/usage.html
 :::
 
-Tidak hanya Assembly Plugin, sebenarnya masih banyak plugin lain yang bisa kita gunakan untuk membuat distribution file di Maven. Untuk membuat distribution file, kita bisa menggunakan perintah `mvn package assembly:single`.
+Assembly Plugin dapat dipanggil langsung dengan `mvn package assembly:single`, atau **diikat ke phase `package`** agar berjalan otomatis. Pada materi ini kita memakai cara kedua.
 
 ## Menggunakan Assembly Plugin
 
-Untuk melakukan konfigurasi kita perlu edit file `pom.xml`:
+Untuk melakukan konfigurasi, kita perlu mengedit file `pom.xml`.
 
 ### 1️⃣ Pasang Konfigurasi
 
-Pasang konfigurasi plugin dalam tag `<plugins>`
+Tambahkan bagian `<plugins>` di dalam `<build>`, sejajar dengan `<pluginManagement>`.
 
 ```xml
-<project>
-	[...]
-	<build>
-	[...]
-	<plugins>
-		<plugin>
-		<!-- NOTE: We don't need a groupId specification because the group is
-				org.apache.maven.plugins ...which is assumed by default.
-			-->
-		<artifactId>maven-assembly-plugin</artifactId>
-		<version>3.7.1</version>
-		<configuration>
-			<descriptorRefs>
-			<descriptorRef>jar-with-dependencies</descriptorRef>
-			</descriptorRefs>
-		</configuration>
-		[...]
-</project>
+<build>
+  <!-- pluginManagement yang sudah ada tetap di sini -->
+
+  <plugins>
+    <plugin>
+      <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-assembly-plugin</artifactId>
+      <version>3.7.1</version>
+      <configuration>
+        <descriptorRefs>
+          <descriptorRef>jar-with-dependencies</descriptorRef>
+        </descriptorRefs>
+      </configuration>
+    </plugin>
+  </plugins>
+</build>
 ```
 
-### 2️⃣ Tentukan Main Class
+### 2️⃣ Tentukan Main Class dan Execution
 
-Secara default Maven dan Assembly Plugin ketika di Build tidak mengetahui Main Class project kita kita perlu mendefinisikannya ke dalam tag `<configuration>`:
+Assembly Plugin tidak mengetahui main class project, jadi kita mendefinisikannya di dalam `<configuration>`. Bagian `<executions>` mengikat goal `single` ke phase `package`.
+
+Berikut konfigurasi **lengkapnya**:
 
 ```xml
-<project>
-	[...]
-	<build>
-	[...]
-	<plugins>
-		<plugin>
-		<artifactId>maven-assembly-plugin</artifactId>
-		<version>3.7.1</version>
-		<configuration>
-			[...]
-			<archive>
-			<manifest>
-				<mainClass>com.timposulabs.belajar.App</mainClass>
-			</manifest>
-			</archive>
-		</configuration>
-		[...]
-		</plugin>
-		[...]
-</project>
+<build>
+  <!-- pluginManagement yang sudah ada tetap di sini -->
+
+  <plugins>
+    <plugin>
+      <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-assembly-plugin</artifactId>
+      <version>3.7.1</version>
+      <configuration>
+        <descriptorRefs>
+          <descriptorRef>jar-with-dependencies</descriptorRef>
+        </descriptorRefs>
+        <archive>
+          <manifest>
+            <mainClass>com.timposulabs.belajar.App</mainClass>
+          </manifest>
+        </archive>
+      </configuration>
+      <executions>
+        <execution>
+          <id>buat-jar-lengkap</id>
+          <phase>package</phase>
+          <goals>
+            <goal>single</goal>
+          </goals>
+        </execution>
+      </executions>
+    </plugin>
+  </plugins>
+</build>
 ```
 
 ### 3️⃣ Build Project
 
-Melakukan build project dengan perintah:
-
-```
-mvn clean package assembly:single
+```bash
+mvn clean package
 ```
 
-Hasil build terdapat dalam direktori `target/`, yang 2 file berekstensi `*.jar`, dimana yang memiliki nama file ` <nama-project>jar-with-dependencies.jar`, adalah hasil build yang sudah include dengan dependencinya.
+:::caution
+Karena goal `single` sudah diikat ke phase `package`, tidak perlu menambahkan `assembly:single` pada perintah.
+:::
+
+Di direktori `target/` akan terdapat dua file `*.jar`:
+
+| File | Isi |
+| --- | --- |
+| `belajar-apache-maven-1.0-SNAPSHOT.jar` | Hanya kode project |
+| `belajar-apache-maven-1.0-SNAPSHOT-jar-with-dependencies.jar` | Kode project beserta dependency runtime |
+
+Jalankan versi lengkapnya:
+
+```bash
+java -jar target/belajar-apache-maven-1.0-SNAPSHOT-jar-with-dependencies.jar
+```
+
+## Alternatif: Shade Plugin
+
+**Maven Shade Plugin** juga membuat JAR yang menyertakan dependency. Plugin ini memiliki kemampuan tambahan, seperti menggabungkan file resource dan mengganti nama package (*relocation*). Pelajari di [dokumentasi Shade Plugin](https://maven.apache.org/plugins/maven-shade-plugin/).
+
+:::note Belum diuji
+Build dengan Assembly Plugin dan Shade Plugin belum dapat diuji ulang saat materi diperbarui, karena sebagian komponennya tidak tersedia secara offline. Bentuk XML pada halaman ini sudah diperiksa, tetapi hasil build-nya belum.
+:::
+
+## Latihan
+
+1. Build project dengan Assembly Plugin, lalu bandingkan ukuran kedua JAR.
+2. Apa keuntungan mengikat goal ke phase?
+
+## Ringkasan
+
+JAR biasa tidak berisi dependency. Assembly atau Shade Plugin dapat membuat JAR yang menyertakannya.
+
+
+## Baca Juga
+
+* https://maven.apache.org/plugins/maven-assembly-plugin/usage.html
