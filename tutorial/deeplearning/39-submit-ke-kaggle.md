@@ -48,6 +48,16 @@ Nama kolomnya adalah `id`, ditambah semua nama ras:
 ["id"] + list(unique_breeds)
 ```
 
+Output:
+
+```text
+['id',
+ 'affenpinscher',
+ 'afghan_hound',
+ 'african_hunting_dog',
+ ...]
+```
+
 `unique_breeds` adalah **array NumPy**, jadi diubah menjadi **list** dengan `list()` sebelum digabungkan.
 
 ```python
@@ -130,6 +140,15 @@ sample = pd.read_csv("drive/MyDrive/Dog Vision/sample_submission.csv")
 print("Kolom sama        :", list(preds_df.columns) == list(sample.columns))
 print("Himpunan id sama  :", set(preds_df["id"]) == set(sample["id"]))
 print("Jumlah per baris  :", preds_df[list(unique_breeds)].sum(axis=1).head().tolist())
+```
+
+Contoh output:
+
+```text
+(10357, 121)
+Kolom sama        : True
+Himpunan id sama  : True
+Jumlah per baris  : [1.0..., 1.0..., 1.0..., 1.0..., 1.0...]
 ```
 
 Kedua perbandingan seharusnya menghasilkan `True`, dan jumlah probabilitas per baris mendekati **1**.

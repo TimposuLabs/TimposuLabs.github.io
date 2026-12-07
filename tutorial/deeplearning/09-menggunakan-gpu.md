@@ -48,6 +48,13 @@ print("Versi TensorFlow:", tf.__version__)
 print("Versi TensorFlow Hub:", hub.__version__)
 ```
 
+Contoh output:
+
+```text
+Versi TensorFlow: 2.x.x
+Versi TensorFlow Hub: 0.x.x
+```
+
 Tools lain akan di-import saat dibutuhkan. Dua library ini diletakkan di bagian atas karena merupakan **tools utama** project ini.
 
 :::note
@@ -68,6 +75,12 @@ if gpu:
     print("GPU tersedia ✅")
 else:
     print("GPU tidak tersedia 😞")
+```
+
+Contoh output:
+
+```text
+GPU tersedia ✅
 ```
 
 ### Penjelasan Kode

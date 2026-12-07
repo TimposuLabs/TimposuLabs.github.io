@@ -135,6 +135,14 @@ print("Shape gambar:", gambar.shape)
 print("Tipe label  :", type(label))
 ```
 
+Contoh output:
+
+```text
+Tipe gambar : <class 'tensorflow.python.framework.ops.EagerTensor'>
+Shape gambar: (224, 224, 3)
+Tipe label  : <class 'numpy.ndarray'>
+```
+
 Hasilnya:
 
 - **Gambar** sudah berupa **tensor**, karena diproses oleh `process_image()`.
@@ -144,6 +152,13 @@ Label bisa diubah menjadi tensor dengan `tf.constant()`:
 
 ```python
 (process_image(X[42]), tf.constant(y[42]))
+```
+
+Contoh output:
+
+```text
+(<tf.Tensor: shape=(224, 224, 3), dtype=float32, numpy=array(..., dtype=float32)>,
+ <tf.Tensor: shape=(120,), dtype=bool, numpy=array(...)>)
 ```
 
 Sekarang kita memiliki pasangan **(gambar, label)** dalam bentuk tensor.

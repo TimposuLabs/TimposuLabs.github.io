@@ -63,6 +63,12 @@ filenames = [fname for fname in labels_csv["id"]]
 filenames[:10]
 ```
 
+Contoh output:
+
+```text
+['<id-1>', '<id-2>', '<id-3>', ..., '<id-10>']
+```
+
 Hasilnya baru berupa **id**, belum path lengkap.
 
 :::tip
@@ -81,6 +87,15 @@ filenames = [
 ]
 
 filenames[:10]
+```
+
+Contoh output:
+
+```text
+['drive/MyDrive/Dog Vision/train/<id-1>.jpg',
+ 'drive/MyDrive/Dog Vision/train/<id-2>.jpg',
+ ...
+ 'drive/MyDrive/Dog Vision/train/<id-10>.jpg']
 ```
 
 | Bagian Path | Contoh |
@@ -113,6 +128,12 @@ else:
     print("Jumlah path tidak sesuai dengan jumlah file. Periksa folder tujuan.")
 ```
 
+Output:
+
+```text
+Jumlah path sesuai dengan jumlah file. Lanjutkan!
+```
+
 :::caution
 - `import os` harus dijalankan **sebelum** `os` digunakan. Jika belum, akan muncul `NameError: name 'os' is not defined`.
 - Pastikan path mengarah ke **folder yang benar**. Folder lain bisa saja juga memiliki subfolder bernama `train`.
@@ -128,6 +149,13 @@ nama_dari_label = set(labels_csv["id"] + ".jpg")
 
 print("Tidak ada di folder:", len(nama_dari_label - nama_di_folder))
 print("Tidak ada di label :", len(nama_di_folder - nama_dari_label))
+```
+
+Output:
+
+```text
+Tidak ada di folder: 0
+Tidak ada di label : 0
 ```
 
 Jika data lengkap, kedua hasilnya adalah **0**.
@@ -163,6 +191,12 @@ Lalu cocokkan dengan labelnya:
 
 ```python
 labels_csv["breed"][9000]
+```
+
+Contoh output:
+
+```text
+'tibetan_mastiff'
 ```
 
 Pada contoh ini, gambar tersebut adalah **Tibetan Mastiff**.

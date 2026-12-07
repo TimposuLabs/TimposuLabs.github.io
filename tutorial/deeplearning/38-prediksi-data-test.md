@@ -65,6 +65,13 @@ test_filenames = [test_path + fname for fname in sorted(os.listdir(test_path))]
 test_filenames[:10]
 ```
 
+Contoh output:
+
+```text
+['drive/MyDrive/Dog Vision/test/<id>.jpg',
+ ...]
+```
+
 `os.listdir()` mengambil **semua nama file** di folder, lalu **list comprehension** menggabungkan `test_path` dengan setiap nama. Path bisa disalin lewat **Copy path** di panel Files.
 
 :::caution Mengapa memakai `sorted()`?
@@ -110,6 +117,12 @@ Hasilnya adalah batch dataset **tanpa label**, dengan shape gambar `(None, 224, 
 ```python
 # Prediksi data test dengan model penuh yang sudah dimuat
 test_predictions = loaded_full_model.predict(test_data, verbose=1)
+```
+
+Contoh output:
+
+```text
+324/324 [==============================] - ...s ...
 ```
 
 :::caution Prosesnya lama
@@ -167,6 +180,13 @@ Jika memakai file prediksi **buatan orang lain**, pastikan **urutan barisnya sam
 
 ```python
 test_predictions[:10]
+```
+
+Contoh output:
+
+```text
+array([[..., ..., ..., ...],
+       ...])
 ```
 
 ```python

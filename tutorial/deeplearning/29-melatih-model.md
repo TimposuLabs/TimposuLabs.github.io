@@ -56,6 +56,12 @@ Sebelum training, periksa sekali lagi. Tanpa GPU, training gambar akan **sangat 
 print("GPU", "tersedia ✅" if tf.config.list_physical_devices("GPU") else "tidak tersedia ❌")
 ```
 
+Contoh output:
+
+```text
+GPU tersedia ✅
+```
+
 ## Membuat Fungsi `train_model()`
 
 Rencana fungsinya:
@@ -110,6 +116,16 @@ Versi fungsi ini masih bisa disempurnakan. Langkah pertama adalah membuatnya **b
 
 ```python
 model = train_model()
+```
+
+Contoh output:
+
+```text
+Epoch 1/100
+25/25 [==============================] - ...s - loss: ... - accuracy: ... - val_loss: ... - val_accuracy: ...
+...
+Epoch 18/100
+25/25 [==============================] - ...s - loss: ... - accuracy: 1.0000 - val_loss: ... - val_accuracy: ...
 ```
 
 ## Membaca Output Training

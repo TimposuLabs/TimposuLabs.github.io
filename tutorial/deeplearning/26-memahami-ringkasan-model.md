@@ -123,6 +123,13 @@ print("Trainable    :", hitung(model.trainable_weights))
 print("Non-trainable:", hitung(model.non_trainable_weights))
 ```
 
+Output:
+
+```text
+Trainable    : 120240
+Non-trainable: 5432713
+```
+
 Hasil yang diharapkan adalah **120.240** dan **5.432.713**.
 
 ## Langkah Selanjutnya

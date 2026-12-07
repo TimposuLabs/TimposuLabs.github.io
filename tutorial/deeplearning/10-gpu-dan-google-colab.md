@@ -79,6 +79,14 @@ print(f"GPU       : {waktu_gpu:.2f} detik")
 print(f"Percepatan: {waktu_cpu / waktu_gpu:.1f}x")
 ```
 
+Contoh output:
+
+```text
+CPU       : 3.40 detik
+GPU       : 0.11 detik
+Percepatan: 30.9x
+```
+
 :::caution
 Jalankan kode ini hanya jika **GPU sudah aktif**.
 :::

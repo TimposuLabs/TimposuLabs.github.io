@@ -51,6 +51,16 @@ Jalankan perintah berikut di sebuah cell:
 !unzip "drive/MyDrive/Dog Vision/dog-breed-identification.zip" -d "drive/MyDrive/Dog Vision/"
 ```
 
+Contoh output:
+
+```text
+Archive:  drive/MyDrive/Dog Vision/dog-breed-identification.zip
+  inflating: drive/MyDrive/Dog Vision/labels.csv
+  inflating: drive/MyDrive/Dog Vision/sample_submission.csv
+  inflating: drive/MyDrive/Dog Vision/test/<id>.jpg
+  ...
+```
+
 Jalankan cell dengan menekan `Shift + Enter`, atau klik tombol **▶ (Run)**.
 
 ### Penjelasan Perintah
@@ -125,6 +135,13 @@ gambar_train = os.listdir(f"{folder}/train")
 
 print("ID unik di labels.csv :", labels["id"].nunique())
 print("Gambar di folder train:", len(gambar_train))
+```
+
+Output:
+
+```text
+ID unik di labels.csv : 10222
+Gambar di folder train: 10222
 ```
 
 Kedua angka tersebut seharusnya menunjukkan **10.222**. Jika jumlah gambar lebih sedikit, pastikan unggahan dan ekstraksi sudah selesai. Google Drive juga mungkin memerlukan waktu untuk menampilkan semua file.

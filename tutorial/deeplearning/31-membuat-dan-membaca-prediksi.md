@@ -39,6 +39,12 @@ Membuat prediksi mirip dengan cara di **Scikit-Learn**: panggil fungsi `predict(
 predictions = model.predict(val_data, verbose=1)
 ```
 
+Contoh output:
+
+```text
+7/7 [==============================] - 0s 187ms/step
+```
+
 | Bagian | Arti |
 | --- | --- |
 | `val_data` | **Data batch** validasi, berisi gambar dan label |
@@ -81,6 +87,12 @@ predictions[0]
 len(predictions[0])  # 120
 ```
 
+Output:
+
+```text
+120
+```
+
 Sebagian besar angkanya **sangat kecil**. Setiap angka adalah **probabilitas prediksi** untuk satu ras: seberapa besar kemungkinan, menurut model, gambar tersebut termasuk ras itu.
 
 :::tip
@@ -95,6 +107,12 @@ Layer terakhir memakai **softmax**, sehingga setiap nilai berada di antara **0 d
 np.sum(predictions[0]), np.sum(predictions[1])
 ```
 
+Contoh output:
+
+```text
+(1.0, 0.99999994)
+```
+
 Hasilnya **sangat dekat dengan 1**, tetapi bisa sedikit kurang atau sedikit lebih.
 
 ### Presisi Angka Desimal
@@ -103,6 +121,12 @@ Komputer menyimpan angka desimal (*floating point*) dengan **presisi terbatas**,
 
 ```python
 0.1 + 0.2  # 0.30000000000000004
+```
+
+Output:
+
+```text
+0.30000000000000004
 ```
 
 :::caution
@@ -135,6 +159,16 @@ print(f"Nilai maksimum (probabilitas prediksi): {np.max(predictions[index])}")
 print(f"Jumlah: {np.sum(predictions[index])}")
 print(f"Indeks nilai maksimum: {np.argmax(predictions[index])}")
 print(f"Label prediksi: {unique_breeds[np.argmax(predictions[index])]}")
+```
+
+Contoh output:
+
+```text
+[... ... ... ... ...]
+Nilai maksimum (probabilitas prediksi): 0.216...
+Jumlah: 1.0
+Indeks nilai maksimum: 17
+Label prediksi: border_terrier
 ```
 
 | Kode | Hasil |

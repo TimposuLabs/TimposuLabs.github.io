@@ -145,6 +145,13 @@ print("Input shape :", INPUT_SHAPE)
 print("Output shape:", OUTPUT_SHAPE)
 ```
 
+Output:
+
+```text
+Input shape : [None, 224, 224, 3]
+Output shape: 120
+```
+
 `MODEL_URL` akan ditambahkan setelah model dipilih.
 
 ## Checklist

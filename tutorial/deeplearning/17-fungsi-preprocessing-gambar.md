@@ -48,6 +48,12 @@ tensor = tf.io.read_file(filenames[26])
 tensor
 ```
 
+Contoh output:
+
+```text
+<tf.Tensor: shape=(), dtype=string, numpy=b'\xff\xd8\xff\xe0\x00\x10JFIF...'>
+```
+
 Hasilnya adalah tensor bertipe **`string`** dengan `shape=()`. Isinya deretan karakter yang sulit dibaca, yaitu **byte mentah** file JPEG. Pada tahap ini, isinya **belum** berupa nilai piksel.
 
 ### Langkah 2: Decode JPEG
@@ -55,6 +61,14 @@ Hasilnya adalah tensor bertipe **`string`** dengan `shape=()`. Isinya deretan ka
 ```python
 tensor = tf.image.decode_jpeg(tensor, channels=3)
 tensor
+```
+
+Contoh output:
+
+```text
+<tf.Tensor: shape=(tinggi, lebar, 3), dtype=uint8, numpy=
+array([[[ R,  G,  B],
+        ...]], dtype=uint8)>
 ```
 
 | Argumen | Arti |
@@ -71,6 +85,14 @@ TensorFlow juga menyediakan decoder untuk format lain, misalnya `tf.image.decode
 ```python
 tensor = tf.image.convert_image_dtype(tensor, tf.float32)
 tensor
+```
+
+Contoh output:
+
+```text
+<tf.Tensor: shape=(tinggi, lebar, 3), dtype=float32, numpy=
+array([[[0.xx, 0.xx, 0.xx],
+        ...]], dtype=float32)>
 ```
 
 Fungsi ini mengubah tipe data menjadi `float32` sekaligus **menskalakan nilai** dari **0–255** menjadi **0–1**. **Shape** gambarnya tetap sama.
@@ -144,6 +166,15 @@ print("Shape    :", hasil.shape)
 print("Tipe data:", hasil.dtype)
 print("Minimum  :", tf.reduce_min(hasil).numpy())
 print("Maksimum :", tf.reduce_max(hasil).numpy())
+```
+
+Contoh output:
+
+```text
+Shape    : (224, 224, 3)
+Tipe data: <dtype: 'float32'>
+Minimum  : 0.0
+Maksimum : 1.0
 ```
 
 Hasil yang diharapkan: shape `(224, 224, 3)`, tipe `float32`, dan seluruh nilainya berada di antara **0 dan 1**.

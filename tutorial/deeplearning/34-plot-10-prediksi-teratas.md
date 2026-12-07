@@ -43,10 +43,22 @@ Jika bingung, **tulis dan jalankan** satu per satu sebelum dijadikan fungsi.
 predictions[0].argsort()
 ```
 
+Contoh output:
+
+```text
+array([..., ..., ..., 17])
+```
+
 Karena urutannya naik, **10 indeks terakhir** adalah indeks dari **10 nilai tertinggi**:
 
 ```python
 predictions[0].argsort()[-10:]
+```
+
+Contoh output:
+
+```text
+array([..., ..., ..., ..., ..., ..., ..., ..., ..., 17])
 ```
 
 ### Membalik Urutannya
@@ -55,6 +67,12 @@ Kita ingin urutan dari **terbesar ke terkecil**. Gunakan `[::-1]`:
 
 ```python
 predictions[0].argsort()[-10:][::-1]
+```
+
+Contoh output:
+
+```text
+array([17, ..., ..., ..., ..., ..., ..., ..., ..., ...])
 ```
 
 | Irisan | Arti |
@@ -79,6 +97,12 @@ top_indexes = predictions[0].argsort()[-10:][::-1]
 predictions[0][top_indexes]  # 10 nilai tertinggi
 ```
 
+Contoh output:
+
+```text
+array([0.216..., ..., ..., ..., ..., ..., ..., ..., ..., ...], dtype=float32)
+```
+
 Nilai pertama sama dengan `predictions[0].max()`.
 
 ### Mengambil Nama Rasnya
@@ -87,6 +111,12 @@ Indeks yang sama bisa dipakai pada `unique_breeds`:
 
 ```python
 unique_breeds[top_indexes]  # 10 nama ras
+```
+
+Contoh output:
+
+```text
+array(['border_terrier', ..., ...], dtype=object)
 ```
 
 :::tip
@@ -203,6 +233,14 @@ def top_k_accuracy(prediction_probabilities, labels, k=5):
 
 for k in [1, 5, 10]:
     print(f"Top-{k} accuracy: {top_k_accuracy(predictions, val_labels, k):.1%}")
+```
+
+Contoh output:
+
+```text
+Top-1 accuracy: ...%
+Top-5 accuracy: ...%
+Top-10 accuracy: ...%
 ```
 
 ## Langkah Selanjutnya

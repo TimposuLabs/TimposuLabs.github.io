@@ -78,6 +78,12 @@ indeks = y[0].argmax()     # posisi nilai True
 unique_breeds[indeks]      # nama ras
 ```
 
+Contoh output:
+
+```text
+'<nama_ras>'
+```
+
 :::tip
 Jika ada bagian fungsi yang membingungkan, **pisahkan** bagian tersebut dan jalankan sendiri di cell lain. Itu cara yang baik untuk memahami kode.
 :::

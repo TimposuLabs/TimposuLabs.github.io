@@ -47,6 +47,12 @@ from google.colab import drive
 drive.mount('/content/drive')
 ```
 
+Contoh output:
+
+```text
+Mounted at /content/drive
+```
+
 :::caution
 Setelah Drive di-mount, kode di dalam notebook dapat **membaca dan mengubah file** di Google Drive Anda. Berikan izin hanya pada notebook yang Anda percaya, dan periksa kodenya sebelum dijalankan.
 :::

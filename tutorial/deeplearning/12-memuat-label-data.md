@@ -47,6 +47,8 @@ Jadi, langkah pertama adalah mengubah gambar menjadi tensor
 | 2 | Matriks | tabel angka |
 | 3 atau lebih | Tensor berdimensi tinggi | gambar berwarna (tinggi × lebar × channel warna) |
 
+![Skalar, vektor, matriks, dan tensor tiga dimensi](/img/deeplearning/dimensi-tensor.svg)
+
 Nama **TensorFlow** menggambarkan gagasan ini: data diubah menjadi tensor, lalu **mengalir** (*flow*) melalui rangkaian proses.
 
 ### Shortcut Colab yang Berguna
@@ -71,6 +73,22 @@ labels_csv = pd.read_csv("drive/MyDrive/Dog Vision/labels.csv")
 
 print(labels_csv.describe())
 print(labels_csv.head())
+```
+
+Contoh output:
+
+```text
+                 id               breed
+count         10222               10222
+unique        10222                 120
+top             ...                 ...
+freq              1                 ...
+                 id               breed
+0               ...         boston_bull
+1               ...                 ...
+2               ...            pekinese
+3               ...                 ...
+4               ...                 ...
 ```
 
 :::note
@@ -119,6 +137,16 @@ Hitung jumlah gambar per ras dengan `value_counts()`:
 labels_csv["breed"].value_counts()
 ```
 
+Contoh output:
+
+```text
+breed
+scottish_deerhound    ...
+...
+eskimo_dog            ...
+Name: count, Length: 120, dtype: int64
+```
+
 ### Memvisualisasikan Distribusi
 
 ```python
@@ -138,6 +166,15 @@ print("Median   :", jumlah_per_ras.median())
 print("Rata-rata:", round(jumlah_per_ras.mean(), 1))
 print("Minimum  :", jumlah_per_ras.min())
 print("Maksimum :", jumlah_per_ras.max())
+```
+
+Contoh output:
+
+```text
+Median   : 82.0
+Rata-rata: 85.2
+Minimum  : ...
+Maksimum : ...
 ```
 
 | Ukuran | Nilai |

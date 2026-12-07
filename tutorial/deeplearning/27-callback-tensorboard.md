@@ -164,6 +164,12 @@ tensorboard_callback = create_tensorboard_callback()
 print(tensorboard_callback.log_dir)
 ```
 
+Contoh output:
+
+```text
+drive/MyDrive/Dog Vision/logs/<tanggal-waktu>
+```
+
 Callback ini nantinya diberikan ke `fit()` lewat argumen `callbacks`. Gambaran singkatnya:
 
 ```python

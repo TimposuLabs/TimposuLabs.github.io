@@ -44,6 +44,13 @@ print("Ditangani model  :", yakin.sum())
 print("Diperiksa manusia:", (~yakin).sum())
 ```
 
+Contoh output:
+
+```text
+Ditangani model  : ...
+Diperiksa manusia: ...
+```
+
 :::note
 Prediksi di atas ambang **tetap bisa salah**. Sebelum memakai strategi ini, periksa dulu **seberapa akurat** prediksi yang berada di atas ambang tersebut.
 :::
@@ -81,10 +88,22 @@ pred_label = get_pred_label(predictions[0])
 pred_label
 ```
 
+Contoh output:
+
+```text
+'border_terrier'
+```
+
 Pada contoh ini, hasilnya **Border Terrier**. Coba juga indeks lain:
 
 ```python
 get_pred_label(predictions[81])
+```
+
+Contoh output:
+
+```text
+'<nama_ras>'
 ```
 
 ## Mengapa Data Validasi Perlu Di-*unbatch*?
@@ -175,6 +194,12 @@ val_images[0], val_labels[0]
 get_pred_label(val_labels[0])
 ```
 
+Contoh output:
+
+```text
+'cairn'
+```
+
 Fungsi ini juga bekerja pada label boolean, karena `np.argmax()` menemukan posisi **`True`**.
 
 :::caution
@@ -188,6 +213,13 @@ index = 0
 
 print("Label asli    :", get_pred_label(val_labels[index]))
 print("Label prediksi:", get_pred_label(predictions[index]))
+```
+
+Contoh output:
+
+```text
+Label asli    : cairn
+Label prediksi: border_terrier
 ```
 
 Pada contoh ini, gambar pertama diprediksi sebagai **Border Terrier**, sedangkan label aslinya **Cairn** (Cairn Terrier). Jadi, prediksi tersebut **salah**. Ini sejalan dengan confidence-nya yang rendah, hanya sekitar 21,6%.
@@ -208,6 +240,12 @@ label_prediksi = [get_pred_label(p) for p in predictions]
 
 akurasi = np.mean(np.array(label_asli) == np.array(label_prediksi))
 print(f"Akurasi validasi: {akurasi:.1%}")
+```
+
+Contoh output:
+
+```text
+Akurasi validasi: ...%
 ```
 
 :::note

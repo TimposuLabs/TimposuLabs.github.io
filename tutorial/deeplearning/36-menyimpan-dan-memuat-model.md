@@ -35,6 +35,14 @@ salah = pasangan[(asli != tebakan) & (pasangan > 0)]
 salah.sort_values(ascending=False).head(10)
 ```
 
+Contoh output:
+
+```text
+<label_asli>  <label_prediksi>    <jumlah>
+...
+dtype: int64
+```
+
 Baris menunjukkan **label asli**, dan kolom menunjukkan **prediksi**. Karena data validasi hanya 200 gambar, jumlah tiap pasangan akan kecil.
 
 </details>
@@ -144,6 +152,12 @@ Contoh kode lama sering memakai `tf.keras.models.load_model`. Karena model kita 
 model_path = save_model(model, suffix="1000-images-mobilenetv2-Adam")
 ```
 
+Contoh output:
+
+```text
+Menyimpan model ke: drive/MyDrive/Dog Vision/models/<tanggal-waktu>-1000-images-mobilenetv2-Adam.h5...
+```
+
 Suffix bebas diisi. Yang penting **informatif**, sehingga saat membuka folder `models`, Anda atau rekan Anda tidak hanya melihat deretan waktu dan bisa tahu **model yang mana**.
 
 Jika muncul error **`Unable to create file`**, periksa kemungkinan **salah ketik pada path**. Setelah path benar, file `.h5` muncul di folder `models`.
@@ -175,9 +189,23 @@ Bandingkan performa model **sebelum disimpan** dan **setelah dimuat** dengan `ev
 model.evaluate(val_data)
 ```
 
+Contoh output:
+
+```text
+7/7 [==============================] - ...s - loss: 1.2607 - accuracy: ...
+[1.2607..., ...]
+```
+
 ```python
 # Model yang dimuat
 loaded_1000_image_model.evaluate(val_data)
+```
+
+Contoh output:
+
+```text
+7/7 [==============================] - ...s - loss: 1.2607 - accuracy: ...
+[1.2607..., ...]
 ```
 
 `evaluate()` menghitung **loss** dan **metrik** model pada dataset yang diberikan.

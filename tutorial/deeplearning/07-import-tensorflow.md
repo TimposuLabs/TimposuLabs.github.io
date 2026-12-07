@@ -121,6 +121,12 @@ import os
 gambar = [f for f in os.listdir("drive/MyDrive/Dog Vision/train") if f.endswith(".jpg")]
 print(len(gambar))
 ```
+
+Output:
+
+```text
+10222
+```
 :::
 
 ## Menggunakan Judul sebagai Navigasi
@@ -145,6 +151,12 @@ Sesuai workflow, data gambar perlu diubah menjadi **tensor** menggunakan **Tenso
 import tensorflow as tf
 
 print("Versi TensorFlow:", tf.__version__)
+```
+
+Contoh output:
+
+```text
+Versi TensorFlow: 2.x.x
 ```
 
 Perhatikan `__version__` menggunakan **dua garis bawah** di depan dan **dua** di belakang.
@@ -173,6 +185,12 @@ Kita juga akan menggunakan **TensorFlow Hub** untuk memilih model *pre-trained*:
 import tensorflow_hub as hub
 
 print("Versi TensorFlow Hub:", hub.__version__)
+```
+
+Contoh output:
+
+```text
+Versi TensorFlow Hub: 0.x.x
 ```
 
 :::caution

@@ -14,6 +14,13 @@ Data kita sekarang sudah lebih mudah diakses:
 boolean_labels[:2]
 ```
 
+Contoh output:
+
+```text
+[array([False False False ... False False False]),
+ array([False False False ... False False False])]
+```
+
 Namun, data dari Kaggle hanya terdiri atas **training** dan **test**. Kita belum punya **validation set**, jadi kita akan membuatnya sendiri.
 
 ```markdown
@@ -120,6 +127,12 @@ X_train, X_val, y_train, y_val = train_test_split(
 len(X_train), len(y_train), len(X_val), len(y_val)
 ```
 
+Output:
+
+```text
+(800, 800, 200, 200)
+```
+
 | Argumen | Arti |
 | --- | --- |
 | `X[:NUM_IMAGES]` | Mengambil sejumlah `NUM_IMAGES` **path** pertama |
@@ -133,6 +146,8 @@ Dengan `NUM_IMAGES = 1000`, hasilnya:
 | --- | --- |
 | `X_train` dan `y_train` | **800** |
 | `X_val` dan `y_val` | **200** |
+
+![Dari 10.222 gambar diambil 1.000, lalu dibagi menjadi 800 data training dan 200 data validasi](/img/deeplearning/pembagian-data.svg)
 
 :::info
 Kita bekerja dengan **path file**, bukan gambarnya, karena jauh lebih **ringan dan cepat**. Gambar baru akan dimuat pada tahap berikutnya.
@@ -158,6 +173,15 @@ Lihat sedikit contohnya saja, karena setiap label berisi 120 nilai:
 X_train[:5], y_train[:2]
 ```
 
+Contoh output:
+
+```text
+(['drive/MyDrive/Dog Vision/train/<id>.jpg',
+  ...],
+ [array([False False False ... False False False]),
+  array([False False False ... False False False])])
+```
+
 Pastikan:
 
 - `X_train` berisi **path file**,
@@ -170,6 +194,13 @@ import numpy as np
 
 print("Ras di training  :", np.array(y_train).any(axis=0).sum())
 print("Ras di validation:", np.array(y_val).any(axis=0).sum())
+```
+
+Contoh output:
+
+```text
+Ras di training  : ...
+Ras di validation: ...
 ```
 
 ## Langkah Selanjutnya

@@ -21,6 +21,13 @@ len(X), len(y)  # (10222, 10222)
 X[:10]
 ```
 
+Contoh output:
+
+```text
+['drive/MyDrive/Dog Vision/train/<id>.jpg',
+ ...]
+```
+
 Bandingkan dengan data yang dipakai sebelumnya:
 
 ```python
@@ -99,6 +106,15 @@ full_model.fit(x=full_data,
                           full_model_early_stopping])
 ```
 
+Contoh output:
+
+```text
+Epoch 1/100
+320/320 [==============================] - 4730s ... - loss: ... - accuracy: ...
+Epoch 2/100
+...
+```
+
 Perbedaannya dengan training sebelumnya hanya **datanya lebih banyak** dan **tanpa `validation_data`**.
 
 :::caution Training ini lama
@@ -122,6 +138,12 @@ Bayangkan melatih model selama **satu minggu**, lalu ternyata ada yang **salah**
 ```python
 full_model_path = save_model(full_model,
                              suffix="full-image-set-mobilenetv2-Adam")
+```
+
+Contoh output:
+
+```text
+Menyimpan model ke: drive/MyDrive/Dog Vision/models/<tanggal-waktu>-full-image-set-mobilenetv2-Adam.h5...
 ```
 
 :::caution

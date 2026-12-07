@@ -55,6 +55,14 @@ custom_image_paths = [custom_path + fname
 custom_image_paths
 ```
 
+Contoh output:
+
+```text
+['drive/MyDrive/Dog Vision/my-dog-photos/<foto-1>.jpg',
+ 'drive/MyDrive/Dog Vision/my-dog-photos/<foto-2>.jpg',
+ 'drive/MyDrive/Dog Vision/my-dog-photos/<foto-3>.jpg']
+```
+
 ### Jika Hasilnya List Kosong
 
 Penyebab yang paling sederhana: **foto belum diunggah** ke folder tersebut. 😄
@@ -83,6 +91,12 @@ custom_preds = loaded_full_model.predict(custom_data)
 custom_preds.shape
 ```
 
+Contoh output:
+
+```text
+(3, 120)
+```
+
 :::info Tebak dulu
 Berapa shape hasilnya untuk tiga foto?
 :::
@@ -97,6 +111,12 @@ custom_pred_labels = [get_pred_label(custom_preds[i])
                       for i in range(len(custom_preds))]
 
 custom_pred_labels
+```
+
+Contoh output:
+
+```text
+['lakeland_terrier', 'golden_retriever', 'labrador_retriever']
 ```
 
 ## Langkah 5: Mengambil Gambar dari Batch
@@ -170,6 +190,14 @@ for path, pred in zip(custom_image_paths, custom_preds):
     top3 = pred.argsort()[-3:][::-1]
     hasil = ", ".join(f"{unique_breeds[i]} {pred[i]:.0%}" for i in top3)
     print(f"{os.path.basename(path)}: {hasil}")
+```
+
+Contoh output:
+
+```text
+<foto-1>.jpg: lakeland_terrier ...%, <ras> ...%, <ras> ...%
+<foto-2>.jpg: golden_retriever ...%, <ras> ...%, <ras> ...%
+<foto-3>.jpg: labrador_retriever ...%, <ras> ...%, <ras> ...%
 ```
 
 :::tip Bagikan hasilnya

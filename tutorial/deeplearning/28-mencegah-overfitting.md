@@ -94,6 +94,8 @@ Angka berikut hanya **contoh khayalan**, dengan `patience=3`:
 | 5 | 0,62 | Tidak (hanya menyamai) | 2 |
 | 6 | 0,60 | Tidak | **3, training berhenti** |
 
+![Grafik val_accuracy terbaik di epoch 3 dan training berhenti di epoch 6](/img/deeplearning/early-stopping.svg)
+
 Perbandingannya dilakukan terhadap **nilai terbaik** sejauh ini, bukan hanya terhadap epoch sebelumnya.
 
 ### Mengembalikan Bobot Terbaik
