@@ -37,6 +37,12 @@ Kita memilih **100**, karena sudah ada **early stopping**. Angka ini adalah **ba
 
 ### Apa yang Terjadi dalam Training?
 
+![Neural network saat training: foto masuk ke layer, menghasilkan tebakan, dihitung loss-nya, lalu Adam memperbarui bobot](/img/deeplearning/training-neural-network.svg)
+
+Gambar ini **disederhanakan**, dan angkanya hanya ilustrasi. Pada model kita, bobot yang diperbarui hanya milik layer **Dense**, sedangkan bobot MobileNet V2 **dibekukan**.
+
+Alur yang sama dalam bentuk ringkas:
+
 ```mermaid
 flowchart LR
     A[Ambil batch<br/>gambar] --> B[Model menebak<br/>label]
@@ -118,21 +124,128 @@ Versi fungsi ini masih bisa disempurnakan. Langkah pertama adalah membuatnya **b
 model = train_model()
 ```
 
-Contoh output:
+Contoh output (angka ilustrasi):
 
 ```text
 Epoch 1/100
-25/25 [==============================] - ...s - loss: ... - accuracy: ... - val_loss: ... - val_accuracy: ...
+25/25 [==============================] - 300s 12s/step - loss: 4.5000 - accuracy: 0.1000 - val_loss: 3.4000 - val_accuracy: 0.2600
 ...
 Epoch 18/100
-25/25 [==============================] - ...s - loss: ... - accuracy: 1.0000 - val_loss: ... - val_accuracy: ...
+25/25 [==============================] - 5s 200ms/step - loss: 0.0100 - accuracy: 1.0000 - val_loss: 1.2600 - val_accuracy: 0.6300
 ```
 
 ## Membaca Output Training
 
+Satu epoch ditampilkan dalam dua baris. Mari bedah baris untuk **epoch ke-18** pada ilustrasi di atas:
+
+| Bagian | Cara Membacanya |
+| --- | --- |
+| `Epoch 18/100` | Sedang berada di epoch ke-18, dari **maksimum** 100 |
+| `25/25` | 25 dari 25 **step** (batch) sudah selesai. Angka 25 berasal dari 800 gambar training ÷ 32 gambar per batch |
+| `[=====...]` | **Progress bar**. Penuh berarti epoch sudah selesai |
+| `5s` | Epoch ini selesai dalam 5 **detik** |
+| `200ms/step` | Rata-rata waktu per step: 200 **milidetik** atau 0,2 detik |
+| `loss: 0.0100` | Kesalahan pada data training sangat kecil |
+| `accuracy: 1.0000` | 100% tebakan pada data training benar |
+| `val_loss: 1.2600` | Kesalahan pada data validasi, jauh lebih besar |
+| `val_accuracy: 0.6300` | 63% tebakan pada data validasi benar |
+
+### Memahami Angka Accuracy
+
+Accuracy ditulis dalam rentang **0 sampai 1**. Kalikan dengan 100 untuk mendapatkan persen.
+
+| Nilai | Artinya | Pada 200 Gambar Validasi |
+| --- | --- | --- |
+| `0.2600` | 26% benar | 52 gambar benar |
+| `0.6300` | 63% benar | 126 gambar benar |
+| `1.0000` | 100% benar | 200 gambar benar |
+
+Dengan **120 ras**, menebak secara acak hanya benar sekitar **0,8%** (1 dari 120). Jadi, akurasi 63% sudah jauh lebih baik daripada tebakan acak.
+
+### Memahami Angka Loss
+
+**Loss** bukan persentase, sehingga nilainya **bisa lebih dari 1**. Loss mengukur seberapa jauh probabilitas dari model terhadap jawaban yang benar. **Semakin kecil semakin baik**, dan 0 berarti sempurna.
+
+Pada klasifikasi seperti ini (*categorical crossentropy*), loss satu gambar dihitung dari probabilitas yang diberikan model kepada **ras yang benar**:
+
+| Probabilitas untuk Ras yang Benar | Loss |
+| --- | --- |
+| 0,99 (sangat yakin dan benar) | sekitar 0,01 |
+| 0,50 | sekitar 0,69 |
+| 0,10 | sekitar 2,30 |
+| 1/120 (setara tebakan acak) | sekitar 4,79 |
+
+### Mengapa 1/120 Menghasilkan Loss 4,79?
+
+Bayangkan loss sebagai **nilai hukuman**. Model dihukum berdasarkan seberapa **tidak yakin** ia pada jawaban yang benar.
+
+Misalnya model diberi foto seekor **Beagle**:
+
+| Kata Model | Hukuman (Loss) |
+| --- | --- |
+| "Saya 100% yakin ini Beagle" | **0**, tidak dihukum |
+| "Mungkin Beagle, 50%" | **0,69**, hukuman kecil |
+| "Beagle cuma 10%" | **2,30**, hukuman sedang |
+| "Entahlah, semua ras sama saja" | **4,79**, hukuman besar |
+
+Pada baris terakhir, model **tidak tahu apa-apa**. Keyakinan 100% dibagi rata ke 120 ras:
+
+```text
+100% ÷ 120 ras = 0,83% untuk setiap ras
+```
+
+Jadi Beagle, jawaban yang benar, hanya mendapat **0,83%**. Keyakinan sekecil itu diubah menjadi hukuman sebesar **4,79**.
+
+Perlu diingat, **1/120 dan 4,79 adalah dua hal yang berbeda**:
+
+- **1/120** adalah **keyakinan** model (probabilitas).
+- **4,79** adalah **hukuman** untuk keyakinan tersebut (loss).
+
+```mermaid
+flowchart LR
+    A[Keyakinan pada<br/>jawaban benar<br/>1/120] -->|diubah dengan -ln| B[Loss<br/>4,79]
+```
+
+Hubungannya **berlawanan**: semakin yakin pada jawaban yang benar, semakin kecil loss-nya.
+
+<details>
+<summary>Ingin tahu rumusnya?</summary>
+
+Pengubah keyakinan menjadi hukuman adalah **negatif logaritma natural** (`ln`):
+
+$$
+\text{loss} = -\ln(p)
+$$
+
+dengan $p$ adalah probabilitas untuk ras yang benar. Anda tidak perlu menghitungnya sendiri, karena TensorFlow melakukannya secara otomatis. Untuk mencobanya:
+
+```python
+import numpy as np
+
+print(-np.log(1 / 120))
+print(-np.log(0.5))
+```
+
+Output:
+
+```text
+4.787491742782046
+0.6931471805599453
+```
+
+</details>
+
+Cara memakainya saat membaca log: **4,79 adalah titik awal "belum tahu apa-apa"**. Jika loss turun dari angka itu menuju 0, model sedang belajar.
+
+:::note
+Pada epoch yang sama, `loss` dan `accuracy` training adalah rata-rata **selama epoch berjalan**, saat bobot masih terus diperbarui. Nilai `val_loss` dan `val_accuracy` dihitung **setelah** epoch tersebut selesai.
+:::
+
 ### Jumlah Step
 
 Setiap epoch terdiri atas sejumlah **step**, yaitu satu step untuk satu batch.
+
+Angka **32** adalah **batch size** (`BATCH_SIZE = 32`), yaitu jumlah gambar yang diproses sekaligus. Nilai ini kita tentukan pada materi [Mengubah Data Menjadi Batch](./18-mengubah-data-menjadi-batch.md). Jadi, jumlah step diperoleh dari **jumlah gambar dibagi 32**.
 
 | Data | Perhitungan | Step |
 | --- | --- | --- |

@@ -189,11 +189,11 @@ Bandingkan performa model **sebelum disimpan** dan **setelah dimuat** dengan `ev
 model.evaluate(val_data)
 ```
 
-Contoh output:
+Contoh output (angka ilustrasi):
 
 ```text
-7/7 [==============================] - ...s - loss: 1.2607 - accuracy: ...
-[1.2607..., ...]
+7/7 [==============================] - 1s 190ms/step - loss: 1.2607 - accuracy: 0.6300
+[1.2607, 0.63]
 ```
 
 ```python
@@ -201,14 +201,23 @@ Contoh output:
 loaded_1000_image_model.evaluate(val_data)
 ```
 
-Contoh output:
+Contoh output (angka ilustrasi):
 
 ```text
-7/7 [==============================] - ...s - loss: 1.2607 - accuracy: ...
-[1.2607..., ...]
+7/7 [==============================] - 1s 190ms/step - loss: 1.2607 - accuracy: 0.6300
+[1.2607, 0.63]
 ```
 
 `evaluate()` menghitung **loss** dan **metrik** model pada dataset yang diberikan.
+
+| Bagian | Arti |
+| --- | --- |
+| `7/7` | 7 batch data validasi selesai dinilai (200 gambar ÷ 32 gambar per batch, dibulatkan ke atas) |
+| `loss: 1.2607` | Rata-rata kesalahan. Semakin kecil semakin baik |
+| `accuracy: 0.6300` | 63% gambar ditebak dengan benar |
+| `[1.2607, 0.63]` | Nilai yang **dikembalikan**: `[loss, accuracy]` |
+
+Angka **32** adalah **batch size** (`BATCH_SIZE = 32`), yaitu jumlah gambar yang diproses sekaligus. Nilai ini kita tentukan pada materi [Mengubah Data Menjadi Batch](./18-mengubah-data-menjadi-batch.md).
 
 Pada contoh ini, keduanya menghasilkan **loss 1,2607** dengan **akurasi yang sama persis**. Artinya, model berhasil disimpan dan dimuat kembali. ✅
 

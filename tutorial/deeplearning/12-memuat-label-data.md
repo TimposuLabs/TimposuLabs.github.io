@@ -91,6 +91,17 @@ freq              1                 ...
 4               ...                 ...
 ```
 
+Output tersebut berisi dua tabel. Tabel pertama berasal dari `describe()`, yaitu **ringkasan** data:
+
+| Baris | Arti |
+| --- | --- |
+| `count` | Jumlah baris yang terisi |
+| `unique` | Jumlah nilai yang **berbeda** |
+| `top` | Nilai yang **paling sering** muncul |
+| `freq` | Berapa kali nilai `top` muncul |
+
+Tabel kedua berasal dari `head()`, yaitu **5 baris pertama** data. Angka `0` sampai `4` di sisi kiri adalah **index** (nomor baris), bukan bagian dari data.
+
 :::note
 Anda bisa mengetik path secara manual untuk berlatih, atau memakai **Copy path** dari panel **Files**. Sesuaikan `MyDrive` dengan nama folder di Drive Anda.
 :::
@@ -192,7 +203,7 @@ Maksimum : ...
 
 Bayangkan data yang sangat **tidak seimbang**:
 
-| Ras | Jumlah Gambar (contoh khayalan) |
+| Ras | Jumlah Gambar (ilustrasi) |
 | --- | --- |
 | Scottish Deerhound | 500 |
 | Eskimo Dog | 3 |

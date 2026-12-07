@@ -67,9 +67,19 @@ Contoh output:
 
 ```text
 <tf.Tensor: shape=(tinggi, lebar, 3), dtype=uint8, numpy=
-array([[[ R,  G,  B],
+array([[[204, 153, 102],
         ...]], dtype=uint8)>
 ```
+
+Cara membaca tampilan sebuah tensor:
+
+| Bagian | Arti |
+| --- | --- |
+| `tf.Tensor` | Objeknya adalah tensor TensorFlow |
+| `shape` | **Ukuran** tiap dimensi. `tinggi` dan `lebar` akan tampil sebagai angka, berbeda untuk tiap gambar |
+| `dtype=uint8` | **Tipe data**: bilangan bulat 0 sampai 255 |
+| `numpy=array(...)` | **Isi** tensor |
+| `[204, 153, 102]` | Satu **piksel**: merah 204, hijau 153, biru 102 (angka ilustrasi) |
 
 | Argumen | Arti |
 | --- | --- |
@@ -91,9 +101,11 @@ Contoh output:
 
 ```text
 <tf.Tensor: shape=(tinggi, lebar, 3), dtype=float32, numpy=
-array([[[0.xx, 0.xx, 0.xx],
+array([[[0.8, 0.6, 0.4],
         ...]], dtype=float32)>
 ```
+
+Piksel ilustrasi tadi, `[204, 153, 102]`, berubah menjadi `[0.8, 0.6, 0.4]` karena setiap nilai dibagi 255.
 
 Fungsi ini mengubah tipe data menjadi `float32` sekaligus **menskalakan nilai** dari **0–255** menjadi **0–1**. **Shape** gambarnya tetap sama.
 

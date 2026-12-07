@@ -58,7 +58,7 @@ Karena ini **data training**, fungsi tersebut akan:
 3. memetakan `get_image_label()`, sekaligus memproses gambarnya,
 4. membaginya menjadi **batch berisi 32**.
 
-Dengan 10.222 gambar, ada **320 batch** (10.222 ÷ 32, dibulatkan ke atas).
+Dengan 10.222 gambar, ada **320 batch** (10.222 ÷ 32, dibulatkan ke atas). Angka **32** adalah **batch size** (`BATCH_SIZE = 32`), yaitu jumlah gambar yang diproses sekaligus. Nilai ini kita tentukan pada materi [Mengubah Data Menjadi Batch](./18-mengubah-data-menjadi-batch.md).
 
 ## 2. Membuat Model Baru
 
@@ -106,14 +106,24 @@ full_model.fit(x=full_data,
                           full_model_early_stopping])
 ```
 
-Contoh output:
+Contoh output (angka ilustrasi):
 
 ```text
 Epoch 1/100
-320/320 [==============================] - 4730s ... - loss: ... - accuracy: ...
+320/320 [==============================] - 4730s 15s/step - loss: 1.3000 - accuracy: 0.6700
 Epoch 2/100
 ...
 ```
+
+| Bagian | Arti |
+| --- | --- |
+| `320/320` | 320 **batch** (10.222 gambar ÷ 32, dibulatkan ke atas) |
+| `4730s` | Satu epoch ini memakan 4.730 detik |
+| `15s/step` | Rata-rata sekitar 15 detik per batch |
+| `loss: 1.3000` | Rata-rata kesalahan pada data training |
+| `accuracy: 0.6700` | 67% tebakan pada data training benar |
+
+Tidak ada `val_loss` dan `val_accuracy`, karena kita **tidak memberikan** `validation_data`.
 
 Perbedaannya dengan training sebelumnya hanya **datanya lebih banyak** dan **tanpa `validation_data`**.
 

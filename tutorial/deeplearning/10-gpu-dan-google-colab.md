@@ -93,6 +93,8 @@ Jalankan kode ini hanya jika **GPU sudah aktif**.
 
 | Bagian Kode | Fungsi |
 | --- | --- |
+| `tf.random.normal((100, 100, 100, 3))` | Membuat 100 gambar acak berukuran 100 x 100 dengan 3 channel |
+| `Conv2D(32, 7)` | Layer konvolusi dengan **32 filter** berukuran 7 x 7. Angka 32 di sini **bukan batch size** |
 | `tf.device("/cpu:0")` | Menjalankan operasi di CPU |
 | `tf.device("/device:GPU:0")` | Menjalankan operasi di GPU pertama |
 | `timeit.timeit(..., number=10)` | Mengukur total waktu untuk 10 kali eksekusi |

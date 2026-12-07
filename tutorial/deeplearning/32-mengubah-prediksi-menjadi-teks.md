@@ -118,6 +118,8 @@ Untuk membandingkan prediksi, kita membutuhkan:
 
 Masalahnya, `val_data` masih berbentuk **batch dataset**. Bentuk ini efisien untuk komputasi TensorFlow, tetapi kita perlu memisahkannya menjadi **data satu per satu**.
 
+Setiap batch berisi **32** data, sesuai **batch size** (`BATCH_SIZE = 32`) yang kita tentukan pada materi [Mengubah Data Menjadi Batch](./18-mengubah-data-menjadi-batch.md).
+
 TensorFlow sudah menyediakan method **`unbatch()`**, yang memecah batch menjadi **elemen tunggal**. Setelah itu, **`as_numpy_iterator()`** mengubahnya menjadi sesuatu yang bisa **di-loop** dengan nilai berbentuk array NumPy.
 
 ```mermaid

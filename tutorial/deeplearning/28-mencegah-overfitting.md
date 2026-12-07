@@ -83,7 +83,7 @@ Istilah **epoch** akan dibahas pada materi berikutnya. Secara singkat, satu epoc
 
 ## Contoh Ilustrasi
 
-Angka berikut hanya **contoh khayalan**, dengan `patience=3`:
+Angka berikut hanya **ilustrasi**, dengan `patience=3`:
 
 | Epoch | `val_accuracy` | Membaik dari yang Terbaik? | Hitungan |
 | --- | --- | --- | --- |

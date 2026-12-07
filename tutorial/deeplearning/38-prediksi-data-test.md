@@ -119,11 +119,13 @@ Hasilnya adalah batch dataset **tanpa label**, dengan shape gambar `(None, 224, 
 test_predictions = loaded_full_model.predict(test_data, verbose=1)
 ```
 
-Contoh output:
+Contoh output (angka ilustrasi):
 
 ```text
-324/324 [==============================] - ...s ...
+324/324 [==============================] - 2300s 7s/step
 ```
+
+`324/324` berarti seluruh 324 batch sudah diproses, `2300s` adalah total waktunya (sekitar 38 menit), dan `7s/step` adalah rata-rata waktu per batch.
 
 :::caution Prosesnya lama
 Model harus memproses **10.357 gambar**. Sebagai contoh, ETA-nya sekitar **38 menit** sampai **1 jam**, walaupun memakai **GPU**. Sebagian besar waktu kemungkinan dipakai untuk membaca gambar dari Google Drive.
@@ -134,6 +136,8 @@ Jumlah batch-nya:
 ```text
 10.357 ÷ 32 = 323,66  →  dibulatkan ke atas menjadi 324 batch
 ```
+
+Angka **32** adalah **batch size** (`BATCH_SIZE = 32`), yaitu jumlah gambar yang diproses sekaligus. Nilai ini kita tentukan pada materi [Mengubah Data Menjadi Batch](./18-mengubah-data-menjadi-batch.md).
 
 Model **tidak belajar hal baru** saat `predict()`. Ia **menerapkan pola yang sudah dipelajari** dari data training pada gambar test.
 
@@ -182,12 +186,14 @@ Jika memakai file prediksi **buatan orang lain**, pastikan **urutan barisnya sam
 test_predictions[:10]
 ```
 
-Contoh output:
+Contoh output (angka ilustrasi):
 
 ```text
-array([[..., ..., ..., ...],
+array([[3.2e-06, 1.5e-04, 8.7e-01, ..., 4.1e-05],
        ...])
 ```
+
+Setiap **baris** mewakili satu gambar, dan setiap **kolom** mewakili satu ras sesuai urutan `unique_breeds`. Angka ditulis dalam **notasi ilmiah**: `8.7e-01` berarti 0,87 atau **87%**, sedangkan `3.2e-06` berarti 0,0000032, atau hampir nol.
 
 ```python
 test_predictions.shape  # (10357, 120)

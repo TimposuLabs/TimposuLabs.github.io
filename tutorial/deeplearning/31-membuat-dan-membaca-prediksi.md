@@ -39,11 +39,21 @@ Membuat prediksi mirip dengan cara di **Scikit-Learn**: panggil fungsi `predict(
 predictions = model.predict(val_data, verbose=1)
 ```
 
-Contoh output:
+Contoh output (angka ilustrasi):
 
 ```text
-7/7 [==============================] - 0s 187ms/step
+7/7 [==============================] - 1s 187ms/step
 ```
+
+| Bagian | Arti |
+| --- | --- |
+| `7/7` | 7 dari 7 **batch** selesai (200 gambar ÷ 32, dibulatkan ke atas) |
+| `1s` | Total waktu sekitar 1 detik |
+| `187ms/step` | Rata-rata waktu per batch: 187 milidetik |
+
+Angka **32** adalah **batch size** (`BATCH_SIZE = 32`), yaitu jumlah gambar yang diproses sekaligus. Nilai ini kita tentukan pada materi [Mengubah Data Menjadi Batch](./18-mengubah-data-menjadi-batch.md).
+
+`predict()` tidak menampilkan `loss` atau `accuracy`, karena tugasnya hanya **menghasilkan prediksi**.
 
 | Bagian | Arti |
 | --- | --- |
@@ -164,12 +174,22 @@ print(f"Label prediksi: {unique_breeds[np.argmax(predictions[index])]}")
 Contoh output:
 
 ```text
-[... ... ... ... ...]
+[2.1e-04 5.3e-05 4.7e-04 ... 1.1e-03]
 Nilai maksimum (probabilitas prediksi): 0.216...
 Jumlah: 1.0
 Indeks nilai maksimum: 17
 Label prediksi: border_terrier
 ```
+
+Baris pertama adalah array berisi **120 probabilitas** (angka di dalamnya ilustrasi). Tulisan seperti `2.1e-04` adalah **notasi ilmiah**:
+
+| Tertulis | Nilai Sebenarnya | Dalam Persen |
+| --- | --- | --- |
+| `2.1e-04` | 0,00021 | 0,021% |
+| `5.3e-05` | 0,000053 | 0,0053% |
+| `1.1e-03` | 0,0011 | 0,11% |
+
+Angka setelah `e-` menunjukkan berapa posisi koma digeser ke kiri. Nilai maksimum `0.216` berarti model memberi keyakinan sekitar **21,6%** pada ras di indeks 17.
 
 | Kode | Hasil |
 | --- | --- |

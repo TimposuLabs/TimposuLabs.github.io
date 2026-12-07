@@ -120,6 +120,13 @@ len(train_images), len(train_labels)  # (32, 32)
 train_images.shape, train_labels.shape  # ((32, 224, 224, 3), (32, 120))
 ```
 
+| Angka | Asalnya |
+| --- | --- |
+| `32` | **Batch size** (`BATCH_SIZE = 32`), lihat materi [Mengubah Data Menjadi Batch](./18-mengubah-data-menjadi-batch.md) |
+| `224, 224` | Tinggi dan lebar gambar (`IMG_SIZE = 224`) |
+| `3` | Channel warna: merah, hijau, biru |
+| `120` | Jumlah ras anjing, yaitu panjang setiap label |
+
 Sekarang kita tidak lagi berurusan dengan path file, melainkan **gambar yang sudah diproses**.
 
 ## Menampilkan Batch Training

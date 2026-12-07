@@ -213,7 +213,7 @@ Indeks dimulai dari **0**, jadi indeks 19 adalah elemen **ke-20**.
 
 Format dengan **satu angka 1** dan sisanya **0** disebut **one-hot encoding**.
 
-Gambaran sederhana dengan 5 kelas khayalan:
+Ilustrasi sederhana dengan 5 kelas:
 
 | Label | Kelas 0 | Kelas 1 | Kelas 2 | Kelas 3 | Kelas 4 |
 | --- | --- | --- | --- | --- | --- |

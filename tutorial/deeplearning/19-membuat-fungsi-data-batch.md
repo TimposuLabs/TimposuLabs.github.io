@@ -7,6 +7,8 @@ Kita sudah punya `process_image()` untuk mengubah gambar menjadi tensor, dan `ge
 
 Sekarang kita buat fungsi untuk mengubah **seluruh data** menjadi **batch berukuran 32**.
 
+Angka **32** adalah **batch size**, yaitu jumlah gambar dalam satu batch. Alasan memilih nilai ini dibahas pada materi [Mengubah Data Menjadi Batch](./18-mengubah-data-menjadi-batch.md). Di kode, nilainya disimpan dalam variabel `BATCH_SIZE`.
+
 ```markdown
 Sekarang kita punya cara mengubah data menjadi tuple tensor: (gambar, label).
 Selanjutnya, kita buat fungsi untuk mengubah semua data (X dan y) menjadi batch.

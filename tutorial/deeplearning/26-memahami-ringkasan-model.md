@@ -105,6 +105,10 @@ Di dalam MobileNet V2 terdapat **banyak layer** yang tersusun **bertingkat**. Ji
 
 Untuk membayangkannya, setiap layer bisa dianggap sebagai **tahap pencari pola** yang bekerja di atas hasil tahap sebelumnya.
 
+![Perbandingan jaringan dengan satu hidden layer dan jaringan dalam dengan banyak hidden layer bertingkat](/img/deeplearning/mengapa-deep-learning.svg)
+
+Pola yang tertulis di samping tiap layer hanya **ilustrasi**. Pada model yang sebenarnya, pembagiannya tidak setegas itu.
+
 :::info
 Gambaran "setiap layer adalah model kecil" hanyalah **penyederhanaan**. Pada dasarnya, setiap layer adalah **transformasi** terhadap data, dan seluruh layer bekerja bersama sebagai **satu model**.
 :::
