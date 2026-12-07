@@ -176,4 +176,3 @@ Pada materi berikutnya, kita akan membuat fungsi yang mengubah pasangan **(gamba
 - [Paper: Revisiting Small Batch Training for Deep Neural Networks](https://arxiv.org/abs/1804.07612)
 - [TensorFlow: tf.data](https://www.tensorflow.org/guide/data)
 - [TensorFlow: Load and preprocess images](https://www.tensorflow.org/tutorials/load_data/images)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

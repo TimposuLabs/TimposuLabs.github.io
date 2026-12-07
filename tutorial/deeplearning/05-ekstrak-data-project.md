@@ -149,4 +149,3 @@ Kedua angka tersebut seharusnya menunjukkan **10.222**. Jika jumlah gambar lebih
 
 - [Kaggle: Data Dog Breed Identification](https://www.kaggle.com/c/dog-breed-identification/data)
 - [Notebook contoh: memuat data eksternal](https://colab.research.google.com/notebooks/io.ipynb)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

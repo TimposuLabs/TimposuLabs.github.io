@@ -137,9 +137,9 @@ Tensor sangat mirip dengan array NumPy. Banyak jenis data bisa diubah menjadi te
 tf.constant(image)
 ```
 
-Baca docstring-nya, lalu **jalankan kodenya**. Ingat motonya:
+Baca docstring-nya, lalu **jalankan kodenya**.
 
-> **If in doubt, run the code.**
+> **Jika ragu, jalankan kodenya.**
 
 ### Membandingkan Keduanya
 
@@ -190,4 +190,3 @@ Kita sudah memahami bahwa gambar adalah **kumpulan nilai piksel** dan bisa diuba
 - [TensorFlow: Load and preprocess images](https://www.tensorflow.org/tutorials/load_data/images)
 - [Dokumentasi TensorFlow: tf.constant](https://www.tensorflow.org/api_docs/python/tf/constant)
 - [Dokumentasi Matplotlib: imread](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.imread.html)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

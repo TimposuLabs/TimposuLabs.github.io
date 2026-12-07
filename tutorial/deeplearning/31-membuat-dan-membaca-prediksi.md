@@ -54,7 +54,7 @@ Walaupun `val_data` berisi **gambar dan label**, `predict()` hanya memakai **gam
 `val_data` juga dipakai oleh **early stopping** untuk menentukan kapan training berhenti. Karena itu, hasil pada data ini bisa **sedikit terlalu optimistis** dibandingkan data yang benar-benar baru.
 :::
 
-Dengan **GPU**, prediksi untuk 200 gambar berlangsung sangat cepat. Di video, progress bar menunjukkan sekitar **187 milidetik**. Waktu total di runtime Anda bisa berbeda, terutama jika gambar perlu dibaca dari Drive.
+Dengan **GPU**, prediksi untuk 200 gambar berlangsung sangat cepat. Sebagai contoh, progress bar menunjukkan sekitar **187 milidetik**. Waktu total di runtime Anda bisa berbeda, terutama jika gambar perlu dibaca dari Drive.
 
 ## Memahami Bentuk Output
 
@@ -119,7 +119,7 @@ Layer `Dense` terakhir mengubah output **MobileNet V2** menjadi array berisi **1
 | **Binary** | `sigmoid` |
 
 :::note
-Di video disebut bahwa layer ini mengubah **1280** angka menjadi 120. Seperti dibahas pada materi **Memahami Ringkasan Model**, pada model kita inputnya adalah **1001** angka dari MobileNet V2 versi *classification*.
+MobileNet V2 sering dijelaskan menghasilkan **1280** angka sebelum diubah menjadi 120. Namun, seperti dibahas pada materi **Memahami Ringkasan Model**, pada model kita inputnya adalah **1001** angka dari MobileNet V2 versi *classification*.
 :::
 
 ## Mengubah Angka Menjadi Sesuatu yang Bisa Dipahami
@@ -154,7 +154,7 @@ flowchart LR
     B -->|unique_breeds| C[border_terrier]
 ```
 
-## Contoh Hasil dari Video
+## Contoh Hasil
 
 | | `index = 0` | `index = 42` |
 | --- | --- | --- |
@@ -208,4 +208,3 @@ Membandingkan prediksi model dengan kenyataan adalah salah satu bagian yang **pa
 - [Keras: Model training APIs](https://keras.io/api/models/model_training_apis/)
 - [Python: Floating-Point Arithmetic](https://docs.python.org/3/tutorial/floatingpoint.html)
 - [Dokumentasi NumPy: argmax](https://numpy.org/doc/stable/reference/generated/numpy.argmax.html)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

@@ -129,7 +129,7 @@ Beberapa hal yang bisa diperhatikan saat melihat sebuah model:
 - Apa **lisensi** penggunaannya?
 
 :::note
-Koleksi model **TensorFlow Hub** sudah dipindahkan ke **Kaggle Models**, sehingga tautan lama `tfhub.dev` bisa mengarah ke sana. Tampilannya mungkin berbeda dari yang ada di video.
+Koleksi model **TensorFlow Hub** sudah dipindahkan ke **Kaggle Models**, sehingga tautan lama `tfhub.dev` bisa mengarah ke sana. Tampilannya juga bisa berubah dari waktu ke waktu.
 :::
 
 ## Kode Lengkap
@@ -166,4 +166,3 @@ print("Output shape:", OUTPUT_SHAPE)
 
 - [TensorFlow Hub](https://www.tensorflow.org/hub)
 - [Kaggle Models](https://www.kaggle.com/models)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

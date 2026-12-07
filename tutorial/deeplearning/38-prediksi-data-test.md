@@ -68,7 +68,7 @@ test_filenames[:10]
 `os.listdir()` mengambil **semua nama file** di folder, lalu **list comprehension** menggabungkan `test_path` dengan setiap nama. Path bisa disalin lewat **Copy path** di panel Files.
 
 :::caution Mengapa memakai `sorted()`?
-Urutan hasil `os.listdir()` **tidak dijamin**. Padahal, baris ke-`i` pada prediksi harus cocok dengan file ke-`i`. Dengan `sorted()`, urutannya **konsisten** walaupun runtime diganti. Video tidak memakai `sorted()`; ini tambahan agar lebih aman.
+Urutan hasil `os.listdir()` **tidak dijamin**. Padahal, baris ke-`i` pada prediksi harus cocok dengan file ke-`i`. Dengan `sorted()`, urutannya **konsisten** walaupun runtime diganti.
 :::
 
 ### Memeriksa Jumlahnya
@@ -113,7 +113,7 @@ test_predictions = loaded_full_model.predict(test_data, verbose=1)
 ```
 
 :::caution Prosesnya lama
-Model harus memproses **10.357 gambar**. Di video, ETA-nya sekitar **38 menit** sampai **1 jam**, walaupun memakai **GPU**. Sebagian besar waktu kemungkinan dipakai untuk membaca gambar dari Google Drive.
+Model harus memproses **10.357 gambar**. Sebagai contoh, ETA-nya sekitar **38 menit** sampai **1 jam**, walaupun memakai **GPU**. Sebagian besar waktu kemungkinan dipakai untuk membaca gambar dari Google Drive.
 :::
 
 Jumlah batch-nya:
@@ -156,7 +156,7 @@ test_predictions = np.loadtxt("drive/MyDrive/Dog Vision/preds_array.csv",
 ```
 
 :::note
-Di video, instruktur **menghentikan** prediksi yang masih berjalan (*keyboard interrupt*), lalu memuat file CSV yang **sudah disiapkan sebelumnya**, seperti koki yang sudah menyiapkan masakannya.
+Jika file CSV prediksi **sudah disiapkan sebelumnya**, Anda bisa **menghentikan** prediksi yang masih berjalan (*keyboard interrupt*), lalu memuat file tersebut, seperti koki yang sudah menyiapkan masakannya.
 :::
 
 :::caution
@@ -227,4 +227,3 @@ flowchart LR
 - [Dokumentasi NumPy: savetxt](https://numpy.org/doc/stable/reference/generated/numpy.savetxt.html)
 - [Dokumentasi NumPy: loadtxt](https://numpy.org/doc/stable/reference/generated/numpy.loadtxt.html)
 - [Kaggle: Evaluation Dog Breed Identification](https://www.kaggle.com/c/dog-breed-identification/overview/evaluation)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

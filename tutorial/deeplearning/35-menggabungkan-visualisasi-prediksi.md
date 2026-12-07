@@ -105,7 +105,7 @@ Walaupun namanya *multiplier*, nilainya **ditambahkan**, bukan dikalikan. Data v
 
 ## Memperbaiki Tampilan
 
-Percobaan pertama di video terlihat **berantakan**. Kita memperbaikinya lewat coba-coba.
+Percobaan pertama biasanya terlihat **berantakan**. Kita memperbaikinya lewat coba-coba.
 
 | Masalah | Penyebab atau Solusi |
 | --- | --- |
@@ -114,16 +114,16 @@ Percobaan pertama di video terlihat **berantakan**. Kita memperbaikinya lewat co
 | Jarak antarbaris **terlalu rapat** | Tambah nilai `h_pad` |
 
 :::note
-Di video, `h_pad` disebut jarak **horizontal**. Menurut dokumentasi Matplotlib, `h_pad` (*height padding*) mengatur jarak **vertikal**, yaitu **antarbaris**. Jarak antarkolom diatur dengan `w_pad`.
+Jangan tertukar: `h_pad` bukan jarak **horizontal**. Menurut dokumentasi Matplotlib, `h_pad` (*height padding*) mengatur jarak **vertikal**, yaitu **antarbaris**. Jarak antarkolom diatur dengan `w_pad`.
 :::
 
-> **If in doubt, run the code.** Coba, amati, perbaiki, lalu coba lagi.
+> **Jika ragu, jalankan kodenya.** Coba, amati, perbaiki, lalu coba lagi.
 
 Plot sebanyak ini bisa memerlukan **beberapa saat** untuk tampil.
 
 ## Menganalisis Hasil
 
-Berikut beberapa contoh yang terlihat di video:
+Berikut beberapa contoh hasilnya:
 
 | Prediksi Model | Label Asli | Catatan |
 | --- | --- | --- |
@@ -137,7 +137,7 @@ Berikut beberapa contoh yang terlihat di video:
 Ada juga prediksi yang **sangat yakin**, misalnya sekitar **98%** pada satu kelas, sehingga nilai kelas lainnya jauh lebih kecil.
 
 :::note
-Nama kelas di dataset ditulis dengan **garis bawah**, misalnya `lakeland_terrier`. Hasil Anda bisa berbeda dari video.
+Nama kelas di dataset ditulis dengan **garis bawah**, misalnya `lakeland_terrier`. Hasil Anda bisa berbeda dari contoh ini.
 :::
 
 ## Mengapa Model Bisa Keliru?
@@ -226,4 +226,3 @@ flowchart LR
 
 - [Dokumentasi Matplotlib: subplot](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplot.html)
 - [Dokumentasi Matplotlib: tight_layout](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.tight_layout.html)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

@@ -165,7 +165,7 @@ Lalu cocokkan dengan labelnya:
 labels_csv["breed"][9000]
 ```
 
-Pada contoh di video, gambar tersebut adalah **Tibetan Mastiff**.
+Pada contoh ini, gambar tersebut adalah **Tibetan Mastiff**.
 
 :::note
 Indeks Python dimulai dari **0**, jadi indeks `9000` adalah data ke-9001.
@@ -202,4 +202,3 @@ flowchart LR
 - [Dokumentasi Python: os.listdir](https://docs.python.org/3/library/os.html#os.listdir)
 - [Dokumentasi IPython: display](https://ipython.readthedocs.io/en/stable/api/generated/IPython.display.html)
 - [Colaboratory FAQ](https://research.google.com/colaboratory/faq.html)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

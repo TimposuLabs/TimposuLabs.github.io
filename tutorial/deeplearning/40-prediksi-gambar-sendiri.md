@@ -36,7 +36,7 @@ Foto kita **tidak punya label**, karena label itulah yang ingin dicari. Maka dip
 ## Langkah 1: Menyiapkan Foto
 
 1. Buat folder **`my-dog-photos`** di dalam folder **Dog Vision**.
-2. Unggah beberapa foto anjing ke folder tersebut. Di video, dipakai **tiga foto**.
+2. Unggah beberapa foto anjing ke folder tersebut. Pada contoh ini dipakai **tiga foto**.
 
 :::caution Format foto
 Fungsi `process_image()` kita memakai `decode_jpeg`, jadi gunakan foto berformat **JPG/JPEG**. Mengganti nama ekstensi saja **tidak mengubah format** file. Format seperti **HEIC** atau **PNG** perlu dikonversi dahulu.
@@ -57,7 +57,7 @@ custom_image_paths
 
 ### Jika Hasilnya List Kosong
 
-Di video, hasil pertamanya **list kosong**. Penyebabnya sederhana: **foto belum diunggah** ke folder tersebut. 😄
+Penyebab yang paling sederhana: **foto belum diunggah** ke folder tersebut. 😄
 
 | Periksa | Keterangan |
 | --- | --- |
@@ -143,9 +143,9 @@ plt.subplot(jumlah_baris, jumlah_kolom, i + 1)
 ```
 :::
 
-## Hasil di Video
+## Contoh Hasil
 
-Instruktur memakai foto anjing miliknya sendiri:
+Contoh hasil dengan tiga foto anjing:
 
 | Foto | Prediksi Model | Catatan |
 | --- | --- | --- |
@@ -266,4 +266,3 @@ Masih ada **banyak peningkatan** yang bisa dilakukan, dan pengembangan lanjutan 
 
 - [TensorFlow: Transfer learning](https://www.tensorflow.org/tutorials/images/transfer_learning)
 - [TensorFlow: Load and preprocess images](https://www.tensorflow.org/tutorials/load_data/images)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

@@ -162,4 +162,3 @@ Konsep dasarnya sama dengan Jupyter Notebook. Namun, ada beberapa **perbedaan ke
 - [Notebook contoh: memuat data eksternal](https://colab.research.google.com/notebooks/io.ipynb)
 - [Kaggle: Dog Breed Identification](https://www.kaggle.com/c/dog-breed-identification)
 - [Dokumentasi Kaggle API](https://www.kaggle.com/docs/api)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

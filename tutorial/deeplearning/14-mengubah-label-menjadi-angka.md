@@ -107,7 +107,7 @@ NumPy membandingkan label tersebut dengan setiap elemen satu per satu. Hasilnya 
 - `False` di posisi yang **tidak cocok**,
 - `True` di **satu-satunya** posisi yang cocok.
 
-Pada contoh di video, `labels[0]` adalah **Boston Bull**, dan nilai `True` berada di **indeks 19**.
+Pada contoh ini, `labels[0]` adalah **Boston Bull**, dan nilai `True` berada di **indeks 19**.
 
 ## Menerapkan ke Semua Label
 
@@ -178,7 +178,7 @@ print(labels[2])
 print(boolean_labels[2].astype(int))
 ```
 
-Di video, label ini adalah **Pekinese**, dengan angka 1 berada di posisi ras tersebut.
+Pada contoh ini, label tersebut adalah **Pekinese**, dengan angka 1 berada di posisi ras tersebut.
 
 ## Posisi Kita Sekarang
 
@@ -219,4 +219,3 @@ flowchart LR
 - [Dokumentasi NumPy: unique](https://numpy.org/doc/stable/reference/generated/numpy.unique.html)
 - [Dokumentasi NumPy: where](https://numpy.org/doc/stable/reference/generated/numpy.where.html)
 - [Dokumentasi pandas: to_numpy](https://pandas.pydata.org/docs/reference/api/pandas.Series.to_numpy.html)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

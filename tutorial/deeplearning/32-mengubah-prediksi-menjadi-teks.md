@@ -16,7 +16,7 @@ Catatan: prediction probabilities juga dikenal sebagai confidence levels.
 ```
 
 :::caution Jangan tertukar dengan confidence interval
-Di video, istilah **confidence interval** juga ikut disebut. Dalam statistika, keduanya **berbeda**:
+Istilah ini mirip dengan **confidence interval**. Dalam statistika, keduanya **berbeda**:
 
 - **Confidence score** atau prediction probability: nilai keyakinan model untuk **satu prediksi**.
 - **Confidence interval**: **rentang nilai** yang menggambarkan ketidakpastian suatu **estimasi**, misalnya estimasi akurasi model.
@@ -52,7 +52,7 @@ Prediksi di atas ambang **tetap bisa salah**. Sebelum memakai strategi ini, peri
 
 Fungsi yang mengubah angka menjadi label sudah berguna, tetapi kita ingin melakukannya **dalam skala besar**, dan akan lebih baik lagi jika bisa **melihat gambarnya**.
 
-Bagi seorang data scientist atau machine learning engineer, **mengevaluasi** model adalah bagian yang **sangat penting**, bahkan menurut instruktur, **lebih penting daripada membangunnya**.
+Bagi seorang data scientist atau machine learning engineer, **mengevaluasi** model adalah bagian yang **sangat penting**, bahkan bisa dibilang **lebih penting daripada membangunnya**.
 
 Menunjukkan angka akurasi saja belum banyak menjelaskan. Bagi **rekan kerja atau mitra bisnis** yang tidak memahami istilah teknis, kalimat "probabilitas prediksinya 0,75" akan jauh lebih mudah dipahami jika disertai **tampilan visual**.
 
@@ -81,7 +81,7 @@ pred_label = get_pred_label(predictions[0])
 pred_label
 ```
 
-Pada contoh di video, hasilnya **Border Terrier**. Coba juga indeks lain:
+Pada contoh ini, hasilnya **Border Terrier**. Coba juga indeks lain:
 
 ```python
 get_pred_label(predictions[81])
@@ -178,7 +178,7 @@ get_pred_label(val_labels[0])
 Fungsi ini juga bekerja pada label boolean, karena `np.argmax()` menemukan posisi **`True`**.
 
 :::caution
-Perhatikan **nama variabelnya**. Di video sempat terjadi kekeliruan: `get_pred_label()` diberi variabel yang salah. Karena **gambar juga berupa angka**, kodenya tetap berjalan **tanpa error**, tetapi hasilnya **tidak bermakna**. Gunakan `val_labels`, bukan `val_images`.
+Perhatikan **nama variabelnya**. `get_pred_label()` mudah sekali diberi variabel yang salah. Karena **gambar juga berupa angka**, kodenya tetap berjalan **tanpa error**, tetapi hasilnya **tidak bermakna**. Gunakan `val_labels`, bukan `val_images`.
 :::
 
 ## Membandingkan Prediksi dengan Label Asli
@@ -190,7 +190,7 @@ print("Label asli    :", get_pred_label(val_labels[index]))
 print("Label prediksi:", get_pred_label(predictions[index]))
 ```
 
-Di video, gambar pertama diprediksi sebagai **Border Terrier**, sedangkan label aslinya **Cairn** (Cairn Terrier). Jadi, prediksi tersebut **salah**. Ini sejalan dengan confidence-nya yang rendah, hanya sekitar 21,6%.
+Pada contoh ini, gambar pertama diprediksi sebagai **Border Terrier**, sedangkan label aslinya **Cairn** (Cairn Terrier). Jadi, prediksi tersebut **salah**. Ini sejalan dengan confidence-nya yang rendah, hanya sekitar 21,6%.
 
 ### Mengapa Urutannya Cocok?
 
@@ -243,4 +243,3 @@ flowchart LR
 
 - [Dokumentasi TensorFlow: tf.data.Dataset](https://www.tensorflow.org/api_docs/python/tf/data/Dataset)
 - [Wikipedia: Confidence interval](https://en.wikipedia.org/wiki/Confidence_interval)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

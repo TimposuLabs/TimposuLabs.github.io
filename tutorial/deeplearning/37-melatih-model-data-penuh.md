@@ -66,7 +66,7 @@ Kita membuat **model baru**, bukan melanjutkan model 1.000 gambar.
 :::
 
 :::tip
-Fungsi `create_model()` di video belum punya **docstring**. Menambahkannya adalah latihan yang baik. Kode di materi ini sudah memilikinya.
+Biasakan menambahkan **docstring** pada fungsi seperti `create_model()`. Kode di materi ini sudah memilikinya.
 :::
 
 ## 3. Membuat Callbacks
@@ -87,7 +87,7 @@ full_model_early_stopping = tf_keras.callbacks.EarlyStopping(
 Saat melatih dengan **seluruh data**, **tidak ada validation set**. Jadi, `val_accuracy` tidak tersedia. Kita memantau **training accuracy**: jika **tidak naik selama 3 epoch**, training dihentikan.
 
 :::caution
-Video menyebut cara ini untuk mencoba mencegah overfitting. Namun, perlu dipahami bahwa memantau **training accuracy** **tidak bisa mendeteksi overfitting**, karena training accuracy tetap bisa terus naik saat model mulai menghafal. Callback ini terutama berfungsi **menghentikan training yang sudah tidak berkembang**.
+Cara ini sering dianggap bisa mencegah overfitting. Namun, perlu dipahami bahwa memantau **training accuracy** **tidak bisa mendeteksi overfitting**, karena training accuracy tetap bisa terus naik saat model mulai menghafal. Callback ini terutama berfungsi **menghentikan training yang sudah tidak berkembang**.
 :::
 
 ## 4. Melatih Model
@@ -102,7 +102,7 @@ full_model.fit(x=full_data,
 Perbedaannya dengan training sebelumnya hanya **datanya lebih banyak** dan **tanpa `validation_data`**.
 
 :::caution Training ini lama
-- Di video, **epoch pertama** memakan **4.730 detik**, atau sekitar **79 menit**.
+- Sebagai contoh, **epoch pertama** memakan **4.730 detik**, atau sekitar **79 menit**.
 - Total waktunya bisa **berjam-jam**.
 - Sebagai pembanding, epoch pertama pada 1.000 gambar hanya beberapa menit.
 
@@ -153,7 +153,7 @@ Menyelesaikan training model Deep Learning pertama dengan data penuh adalah **pe
 
 ## Setelah Training Selesai
 
-Di video, hasil **training accuracy** terlihat sangat baik. Namun:
+Pada contoh ini, hasil **training accuracy** terlihat sangat baik. Namun:
 
 :::caution Jangan cepat puas
 Angka tersebut diukur pada **data yang dipakai untuk melatih**. Tanpa **validation set**, kita **belum tahu** seberapa baik model bekerja pada gambar baru.
@@ -213,4 +213,3 @@ flowchart LR
 - [Keras: ModelCheckpoint](https://keras.io/api/callbacks/model_checkpoint/)
 - [TensorFlow: Save and load models](https://www.tensorflow.org/tutorials/keras/save_and_load)
 - [Colaboratory FAQ](https://research.google.com/colaboratory/faq.html)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

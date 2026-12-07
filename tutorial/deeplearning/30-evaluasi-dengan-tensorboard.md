@@ -7,7 +7,7 @@ Selamat, **model pertama kita sudah dilatih**. Langkah berikutnya adalah **menge
 
 ## Hasil dari Output Training
 
-Dari output training di video:
+Contoh hasil dari output training:
 
 | Data | Accuracy |
 | --- | --- |
@@ -37,7 +37,7 @@ Dog Vision/
     └── <tanggal-waktu eksperimen 2>/
 ```
 
-Di video terdapat dua log: satu dari **training kemarin**, dan satu dari training yang baru saja dilakukan.
+Pada contoh ini terdapat dua log: satu dari **training sebelumnya**, dan satu dari training yang baru saja dilakukan.
 
 ## Menampilkan TensorBoard
 
@@ -123,7 +123,7 @@ Salah satu cara yang **mungkin** membantu adalah **menggunakan lebih banyak data
 
 ## Membandingkan Eksperimen
 
-Aktifkan kedua run, lalu bandingkan misalnya **loss training**-nya. Di video, kedua eksperimen mengikuti **pola yang hampir sama**: loss terus turun, yang menunjukkan model memang mempelajari sesuatu.
+Aktifkan kedua run, lalu bandingkan misalnya **loss training**-nya. Pada contoh ini, kedua eksperimen mengikuti **pola yang hampir sama**: loss terus turun, yang menunjukkan model memang mempelajari sesuatu.
 
 ### Mengapa Hasilnya Mirip?
 
@@ -184,4 +184,3 @@ flowchart LR
 - [TensorBoard di notebook](https://www.tensorflow.org/tensorboard/tensorboard_in_notebooks)
 - [TensorBoard: Scalars](https://www.tensorflow.org/tensorboard/scalars_and_keras)
 - [Colaboratory FAQ](https://research.google.com/colaboratory/faq.html)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

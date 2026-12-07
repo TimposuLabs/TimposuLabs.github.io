@@ -162,7 +162,7 @@ Jika diminta memulai ulang, buka menu **Runtime**, lalu pilih **Restart session*
 Project ini membutuhkan **TensorFlow 2.x**. Pastikan angka versinya diawali dengan `2`.
 
 :::note
-Saat video kursus direkam, Colab masih menggunakan **TensorFlow 1.15** secara bawaan, sehingga muncul pesan bahwa versi bawaannya akan beralih ke 2.x. Colab saat ini sudah menggunakan TensorFlow 2.x. Jika versi Anda sudah 2.x, Anda tidak memerlukan trik untuk mengganti versi.
+Pada versi lama, Colab masih menggunakan **TensorFlow 1.15** secara bawaan, sehingga muncul pesan bahwa versi bawaannya akan beralih ke 2.x. Colab saat ini sudah menggunakan TensorFlow 2.x. Jika versi Anda sudah 2.x, Anda tidak memerlukan trik untuk mengganti versi.
 :::
 
 ## Import TensorFlow Hub
@@ -200,4 +200,3 @@ print("Versi TensorFlow Hub:", hub.__version__)
 - [Kaggle: Evaluation Dog Breed Identification](https://www.kaggle.com/c/dog-breed-identification/overview/evaluation)
 - [Dokumentasi TensorFlow](https://www.tensorflow.org/)
 - [TensorFlow Hub](https://www.tensorflow.org/hub)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

@@ -86,9 +86,9 @@ Jika muncul **warning**, baca isinya. Peringatan tidak selalu menghentikan progr
 
 ## Memuat Model yang Sudah Disimpan
 
-Karena model sudah **disimpan ke Google Drive** (di contoh video, di folder `models` di dalam **Dog Vision**), kita **tidak perlu melatihnya lagi**. Cukup muat kembali modelnya.
+Karena model sudah **disimpan ke Google Drive** (pada contoh ini, di folder `models` di dalam **Dog Vision**), kita **tidak perlu melatihnya lagi**. Cukup muat kembali modelnya.
 
-Setelah dimuat, **evaluasi** model pada data validasi untuk memastikan hasilnya **sama** dengan hasil sebelum disimpan. Pada contoh video, model yang dilatih dengan 1.000 gambar menunjukkan akurasi sekitar **63%**, baik untuk model asli maupun model yang dimuat ulang.
+Setelah dimuat, **evaluasi** model pada data validasi untuk memastikan hasilnya **sama** dengan hasil sebelum disimpan. Sebagai contoh, model yang dilatih dengan 1.000 gambar menunjukkan akurasi sekitar **63%**, baik untuk model asli maupun model yang dimuat ulang.
 
 :::caution
 Model yang **belum disimpan** ke tempat permanen akan **hilang** bersama runtime. Karena itu, simpan model setelah training selesai. Muat hanya file model yang **Anda percaya**.
@@ -136,4 +136,3 @@ siapkan_workspace()
 ## Referensi
 
 - [Colaboratory FAQ](https://research.google.com/colaboratory/faq.html)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

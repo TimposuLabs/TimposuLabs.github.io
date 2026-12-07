@@ -202,4 +202,3 @@ flowchart LR
 - [TensorFlow: Load and preprocess images](https://www.tensorflow.org/tutorials/load_data/images)
 - [Dokumentasi TensorFlow: tf.io.read_file](https://www.tensorflow.org/api_docs/python/tf/io/read_file)
 - [Dokumentasi TensorFlow: tf.image](https://www.tensorflow.org/api_docs/python/tf/image)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

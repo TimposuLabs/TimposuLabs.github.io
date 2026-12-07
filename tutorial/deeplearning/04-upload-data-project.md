@@ -131,4 +131,3 @@ File tersebut masih terkompresi, jadi perlu **diekstrak** (*unzip*) sebelum data
 - [Colaboratory FAQ](https://research.google.com/colaboratory/faq.html)
 - [Notebook contoh: memuat data eksternal](https://colab.research.google.com/notebooks/io.ipynb)
 - [Google Drive](https://drive.google.com/)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

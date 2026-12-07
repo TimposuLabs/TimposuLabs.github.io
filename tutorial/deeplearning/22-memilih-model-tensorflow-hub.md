@@ -32,11 +32,11 @@ TensorFlow adalah salah satu framework Deep Learning terbesar, tetapi bukan satu
 | [**TensorFlow Hub**](https://www.tensorflow.org/hub) | Model untuk TensorFlow |
 | [**PyTorch Hub**](https://pytorch.org/hub/) | Model untuk PyTorch |
 | [**Model Zoo**](https://modelzoo.co/) | Kumpulan kode Deep Learning dan model pre-trained |
-| **Papers with Code** | Di video: tren penelitian terbaru beserta paper dan kodenya |
+| **Papers with Code** | Tren penelitian terbaru beserta paper dan kodenya |
 | [**Kaggle Models**](https://www.kaggle.com/models) | Koleksi model, termasuk model dari TensorFlow Hub |
 
 :::note
-Kondisi layanan ini sudah berubah sejak video direkam. Model **TensorFlow Hub** (`tfhub.dev`) dipindahkan ke **Kaggle Models**, sedangkan situs **Papers with Code** sudah dihentikan.
+Kondisi sebagian layanan ini sudah berubah. Model **TensorFlow Hub** (`tfhub.dev`) dipindahkan ke **Kaggle Models**, sedangkan situs **Papers with Code** sudah dihentikan.
 :::
 
 ## Belum Ada Peta yang Baku
@@ -70,7 +70,7 @@ Di TensorFlow Hub, model bisa dijelajahi berdasarkan **domain masalah**:
 Kategori lain, misalnya *image augmentation*, *feature vector*, atau *generator*, bukan yang kita cari saat ini.
 
 :::tip
-Di tampilan Kaggle Models, gunakan **filter atau pencarian** untuk tugas, framework, dan nama model. Susunan menunya berbeda dari yang ada di video.
+Di tampilan Kaggle Models, gunakan **filter atau pencarian** untuk tugas, framework, dan nama model. Susunan menunya bisa berubah dari waktu ke waktu.
 :::
 
 ## Mengenal Arsitektur Model
@@ -83,7 +83,7 @@ Di tampilan Kaggle Models, gunakan **filter atau pencarian** untuk tugas, framew
 
 ### Contoh: ResNet-50
 
-Kita **tidak** akan memakai ResNet. Namun, contohnya menarik. Instruktur menunjukkan slide dari presentasi **PyTorch at Tesla** oleh **Andrej Karpathy**, yang menyebut bahwa sistem *computer vision* Tesla memakai *backbone* sejenis **ResNet-50** (dengan modifikasi dan layer tambahan).
+Kita **tidak** akan memakai ResNet. Namun, contohnya menarik. Sistem *computer vision* **Tesla**, misalnya, pernah dijelaskan memakai *backbone* sejenis **ResNet-50** (dengan modifikasi dan layer tambahan).
 
 Artinya, **arsitektur yang serupa dengan yang dipakai di industri** juga bisa kita manfaatkan. Tentu saja, arsitektur yang sama **tidak berarti** modelnya sama, karena data dan layer tambahannya berbeda.
 
@@ -115,7 +115,7 @@ Sebelum memakai sebuah model, baca halamannya. Yang perlu diperhatikan:
 
 | Informasi | Untuk Model Ini |
 | --- | --- |
-| **Format** | **TF2 SavedModel**. Halaman di video menyebut perlu TensorFlow 2, atau 1.15 ke atas |
+| **Format** | **TF2 SavedModel**. Memerlukan TensorFlow 2, atau 1.15 ke atas |
 | **Ukuran input** | **224 x 224**, 3 channel warna |
 | **Rentang nilai piksel** | **0 sampai 1** |
 | **Data training** | **ImageNet** |
@@ -182,4 +182,3 @@ Pada materi berikutnya, ketiganya akan digabungkan dalam **fungsi yang membuat m
 - [Model MobileNet V2 130 224](https://tfhub.dev/google/imagenet/mobilenet_v2_130_224/classification/4)
 - [Paper: MobileNetV2](https://arxiv.org/abs/1801.04381)
 - [Kaggle Models](https://www.kaggle.com/models)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

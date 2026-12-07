@@ -67,7 +67,7 @@ Contoh garis dan lingkaran di atas adalah **penyederhanaan** agar mudah dibayang
 
 ## Output dari Model Pre-trained
 
-Saat membahas arsitektur, instruktur menunjukkan bahwa MobileNet V2 menerima input **224 x 224 x 3**, melakukan serangkaian transformasi, lalu pada layer akhirnya menghasilkan daftar berisi **1280 angka**.
+Pada arsitekturnya, MobileNet V2 menerima input **224 x 224 x 3**, melakukan serangkaian transformasi, lalu pada layer akhirnya menghasilkan daftar berisi **1280 angka**.
 
 Bayangannya seperti array NumPy berikut:
 
@@ -214,4 +214,3 @@ Materi ini cukup padat, dan itu wajar. Pada beberapa materi berikutnya, kita aka
 - [Keras: Fungsi aktivasi](https://keras.io/api/layers/activations/)
 - [Paper: MobileNetV2](https://arxiv.org/abs/1801.04381)
 - [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

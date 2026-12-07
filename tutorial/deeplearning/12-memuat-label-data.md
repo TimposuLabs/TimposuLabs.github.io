@@ -127,7 +127,7 @@ labels_csv["breed"].value_counts().plot.bar(figsize=(20, 10));
 
 Di Colab, grafik ini bisa langsung tampil **tanpa meng-import Matplotlib secara eksplisit**, karena pandas memakai Matplotlib di balik layar.
 
-Grafiknya menampilkan **120 batang**, satu untuk setiap ras, diurutkan dari jumlah gambar terbanyak. Contoh ras yang terlihat di video adalah **Scottish Deerhound** dan **Eskimo Dog**.
+Grafiknya menampilkan **120 batang**, satu untuk setiap ras, diurutkan dari jumlah gambar terbanyak. Contoh ras yang terlihat pada grafik adalah **Scottish Deerhound** dan **Eskimo Dog**.
 
 ### Rata-rata dan Median
 
@@ -164,7 +164,7 @@ Model kemungkinan akan jauh lebih baik mengenali **Scottish Deerhound** karena m
 
 ### Berapa Gambar yang Dibutuhkan?
 
-Instruktur merujuk panduan **Google AutoML** tentang persiapan data training gambar. Angka yang dikutip saat video direkam:
+Sebagai acuan, panduan **Google AutoML** tentang persiapan data training gambar pernah menyebut angka berikut:
 
 | Jumlah Gambar per Kelas | Keterangan |
 | --- | --- |
@@ -207,4 +207,3 @@ flowchart LR
 - [Dokumentasi pandas: value_counts](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html)
 - [TensorFlow: Pengenalan Tensor](https://www.tensorflow.org/guide/tensor)
 - [Kaggle: Data Dog Breed Identification](https://www.kaggle.com/c/dog-breed-identification/data)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

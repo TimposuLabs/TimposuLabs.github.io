@@ -136,15 +136,15 @@ Setiap epoch terdiri atas sejumlah **step**, yaitu satu step untuk satu batch.
 
 ## Mengapa Epoch Pertama Lama?
 
-Di video, **epoch pertama** memakan waktu beberapa menit (sekitar 5 menit), sedangkan epoch berikutnya hanya **sekitar 5 detik**. Waktu pada runtime Anda bisa berbeda. Data yang lebih besar umumnya membutuhkan waktu lebih lama.
+Sebagai contoh, **epoch pertama** memakan waktu beberapa menit (sekitar 5 menit), sedangkan epoch berikutnya hanya **sekitar 5 detik**. Waktu pada runtime Anda bisa berbeda. Data yang lebih besar umumnya membutuhkan waktu lebih lama.
 
-Instruktur menjelaskan bahwa epoch pertama harus **memuat data** terlebih dahulu.
+Epoch pertama harus **memuat data** terlebih dahulu.
 
 :::info Tambahan
 Penyebab utama lambatnya epoch pertama kemungkinan besar adalah **membaca gambar dari Google Drive untuk pertama kali**. Setelah itu, file biasanya sudah **tersimpan sementara** (*cache*) di runtime. Gambar tidak disimpan seluruhnya di memori GPU; pipeline `tf.data` kita tetap memproses data **batch demi batch** di setiap epoch.
 :::
 
-## Hasil Training di Video
+## Contoh Hasil Training
 
 - Training berhenti pada **epoch ke-18** dari 100, karena **early stopping**.
 - **Training accuracy** mencapai **1.0** (100%) dengan loss yang rendah.
@@ -228,4 +228,3 @@ flowchart LR
 - [Keras: Model training APIs](https://keras.io/api/models/model_training_apis/)
 - [TensorFlow: Overfit and underfit](https://www.tensorflow.org/tutorials/keras/overfit_and_underfit)
 - [TensorFlow: Data augmentation](https://www.tensorflow.org/tutorials/images/data_augmentation)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

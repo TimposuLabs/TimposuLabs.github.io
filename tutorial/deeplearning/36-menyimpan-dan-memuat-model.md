@@ -133,7 +133,7 @@ Muat hanya file model yang **Anda percaya**. File model dari sumber yang tidak d
 :::
 
 :::note
-Video memakai `tf.keras.models.load_model`. Karena model kita dibuat dengan **`tf_keras`**, gunakan `tf_keras` juga saat memuatnya.
+Contoh kode lama sering memakai `tf.keras.models.load_model`. Karena model kita dibuat dengan **`tf_keras`**, gunakan `tf_keras` juga saat memuatnya.
 :::
 
 ## Menguji Kedua Fungsi
@@ -146,7 +146,7 @@ model_path = save_model(model, suffix="1000-images-mobilenetv2-Adam")
 
 Suffix bebas diisi. Yang penting **informatif**, sehingga saat membuka folder `models`, Anda atau rekan Anda tidak hanya melihat deretan waktu dan bisa tahu **model yang mana**.
 
-Di video, percobaan pertama gagal dengan error **`Unable to create file`**. Penyebabnya adalah **salah ketik pada path**. Setelah diperbaiki, file `.h5` muncul di folder `models`.
+Jika muncul error **`Unable to create file`**, periksa kemungkinan **salah ketik pada path**. Setelah path benar, file `.h5` muncul di folder `models`.
 
 :::tip
 **Salah ketik** dan masalah **bentuk data** (*shape*) adalah dua hal yang akan sering ditemui dalam Machine Learning. Baca pesan errornya dengan teliti.
@@ -160,7 +160,7 @@ loaded_1000_image_model = load_model(model_path)
 
 ## Tentang Peringatan Saat Memuat
 
-Saat video memuat model, muncul **peringatan** yang cukup panjang, antara lain terkait model **Sequential** tanpa `input_shape` pada layer pertama, sehingga **status optimizer** tidak dapat dimuat ulang. Instruktur menunjukkan dokumentasi yang menyatakan bahwa peringatan terkait penyimpanan status optimizer bisa diabaikan.
+Saat memuat model, bisa muncul **peringatan** yang cukup panjang, antara lain terkait model **Sequential** tanpa `input_shape` pada layer pertama, sehingga **status optimizer** tidak dapat dimuat ulang. Menurut dokumentasi, peringatan terkait penyimpanan status optimizer bisa diabaikan.
 
 :::caution Baca sesuai kebutuhan
 Untuk **evaluasi dan prediksi**, status optimizer tidak diperlukan. Namun, jika model akan **dilanjutkan training-nya**, hilangnya status optimizer **berpengaruh**: optimizer mulai lagi dari awal. Baca isi peringatannya sebelum mengabaikannya.
@@ -182,10 +182,10 @@ loaded_1000_image_model.evaluate(val_data)
 
 `evaluate()` menghitung **loss** dan **metrik** model pada dataset yang diberikan.
 
-Pada video, keduanya menghasilkan **loss 1,2607** dengan **akurasi yang sama persis**. Artinya, model berhasil disimpan dan dimuat kembali. ✅
+Pada contoh ini, keduanya menghasilkan **loss 1,2607** dengan **akurasi yang sama persis**. Artinya, model berhasil disimpan dan dimuat kembali. ✅
 
 :::note
-Angka Anda **bisa berbeda** dari video, tetapi hasil model asli dan model yang dimuat seharusnya **sama** atau hanya berbeda sangat kecil.
+Angka Anda **bisa berbeda** dari contoh ini, tetapi hasil model asli dan model yang dimuat seharusnya **sama** atau hanya berbeda sangat kecil.
 :::
 
 ## Langkah Selanjutnya
@@ -210,4 +210,3 @@ Alur dari data sampai penyimpanan model sudah berjalan. Sekarang saatnya **melat
 
 - [TensorFlow: Save and load models](https://www.tensorflow.org/tutorials/keras/save_and_load)
 - [Dokumentasi Scikit-Learn: confusion_matrix](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

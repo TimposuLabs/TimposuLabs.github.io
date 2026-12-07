@@ -12,7 +12,7 @@ model.summary()
 
 ## Membaca Hasil `model.summary()`
 
-Pada video kursus, hasilnya seperti berikut:
+Hasilnya seperti berikut:
 
 ```text
 Model: "sequential"
@@ -35,7 +35,7 @@ Tampilan di TensorFlow atau Keras yang Anda gunakan bisa **sedikit berbeda**, mi
 | Kolom | Arti |
 | --- | --- |
 | **Layer (type)** | Nama dan jenis layer |
-| **Output Shape** | Bentuk output layer. Di video tertulis `multiple` |
+| **Output Shape** | Bentuk output layer. Pada contoh ini tertulis `multiple` |
 | **Param #** | Jumlah **parameter** pada layer |
 
 **Params** adalah singkatan dari **parameters**, yaitu angka-angka di dalam model, seperti **bobot (*weights*)** dan **bias**. Di sinilah **pola** yang dipelajari model disimpan.
@@ -155,4 +155,3 @@ flowchart LR
 - [ImageNet](https://www.image-net.org/)
 - [Model MobileNet V2 130 224](https://tfhub.dev/google/imagenet/mobilenet_v2_130_224/classification/4)
 - [TensorFlow: Transfer learning](https://www.tensorflow.org/tutorials/images/transfer_learning)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

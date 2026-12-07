@@ -114,4 +114,3 @@ Menyiapkan Colab memang jauh lebih cepat daripada menyiapkan Jupyter sendiri. Se
 
 - [Colaboratory FAQ](https://research.google.com/colaboratory/faq.html)
 - [Notebook contoh: memuat data eksternal](https://colab.research.google.com/notebooks/io.ipynb)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

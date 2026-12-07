@@ -194,4 +194,3 @@ flowchart LR
 - [Keras: Optimizers](https://keras.io/api/optimizers/)
 - [Keras: Metrics](https://keras.io/api/metrics/)
 - [Paper: Adam, A Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

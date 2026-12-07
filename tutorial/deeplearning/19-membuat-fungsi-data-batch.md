@@ -128,7 +128,7 @@ Perhatikan **tanda kurung ganda** pada data berlabel. `X` dan `y` diberikan seba
 | Test | `process_image` | `gambar` |
 
 :::caution
-Kesalahan yang mudah terjadi, dan juga sempat terjadi di video, adalah memakai `process_image` untuk **data validasi**. Data validasi **punya label**, jadi harus menggunakan `get_image_label`. Fungsi `process_image` hanya untuk data **tanpa label**.
+Kesalahan yang mudah terjadi adalah memakai `process_image` untuk **data validasi**. Data validasi **punya label**, jadi harus menggunakan `get_image_label`. Fungsi `process_image` hanya untuk data **tanpa label**.
 :::
 
 ### `batch()`
@@ -249,4 +249,3 @@ Konsep batch masih sulit dibayangkan hanya dari output seperti di atas. Karena i
 - [TensorFlow: tf.data](https://www.tensorflow.org/guide/data)
 - [Dokumentasi TensorFlow: tf.data.Dataset](https://www.tensorflow.org/api_docs/python/tf/data/Dataset)
 - [TensorFlow: Load and preprocess images](https://www.tensorflow.org/tutorials/load_data/images)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

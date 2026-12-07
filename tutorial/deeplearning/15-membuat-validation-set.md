@@ -195,4 +195,3 @@ Data sudah terbagi menjadi **training set** dan **validation set** dalam ukuran 
 
 - [Dokumentasi Scikit-Learn: train_test_split](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html)
 - [Colab: Forms](https://colab.research.google.com/notebooks/forms.ipynb)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

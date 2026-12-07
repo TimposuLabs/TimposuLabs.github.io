@@ -68,7 +68,7 @@ Perhatikan **titik dua**:
 - `[-10:]` menghasilkan **10 elemen**.
 - `[-10]` hanya menghasilkan **satu angka**.
 
-Jika titik duanya terlewat lalu hasilnya diiris lagi, akan muncul error **`invalid index to scalar variable`**. Kesalahan ini sempat terjadi di video.
+Jika titik duanya terlewat lalu hasilnya diiris lagi, akan muncul error **`invalid index to scalar variable`**.
 :::
 
 ### Mengambil Nilainya
@@ -140,7 +140,7 @@ def plot_pred_conf(prediction_probabilities, labels, n=1):
 Jika label asli **tidak termasuk** 10 besar, semua batang tetap **abu-abu**.
 
 :::caution
-Perhatikan ejaan `unique_breeds` dan `"vertical"`. Di video, keduanya sempat salah ketik. Nilai `rotation` yang salah eja akan menimbulkan error.
+Perhatikan ejaan `unique_breeds` dan `"vertical"`. Keduanya rawan salah ketik. Nilai `rotation` yang salah eja akan menimbulkan error.
 :::
 
 ## Mencoba Fungsi
@@ -161,18 +161,18 @@ plot_pred_conf(prediction_probabilities=predictions,
 
 Jika batang **paling kiri berwarna hijau**, prediksinya **benar**.
 
-### Contoh di Video
+### Contoh Hasil
 
 Pada contoh `n=9`, model memprediksi **Collie**, padahal label aslinya (batang hijau) adalah **Border Collie**. Kedua nama ini terdengar mirip, tetapi di dataset merupakan **dua kelas yang berbeda**.
 
-Instruktur juga melihat ras lain di 10 besar, yaitu **Malamute**, yang pada pencarian gambar terlihat memiliki pola **hitam putih** yang mirip. Dari sini kita mulai memahami **apa yang membingungkan model**.
+Ada juga ras lain di 10 besar, yaitu **Malamute**, yang jika dicari gambarnya terlihat memiliki pola **hitam putih** yang mirip. Dari sini kita mulai memahami **apa yang membingungkan model**.
 
 :::info
 Penjelasan tentang kemiripan warna hanyalah **dugaan** berdasarkan pengamatan. Kita tidak bisa memastikan ciri yang digunakan model hanya dari hal tersebut.
 :::
 
 :::note
-Hasil Anda **bisa berbeda** dari video.
+Hasil Anda **bisa berbeda** dari contoh ini.
 :::
 
 ## Top-1 dan Top-5 Accuracy
@@ -235,4 +235,3 @@ flowchart LR
 - [Dokumentasi NumPy: argsort](https://numpy.org/doc/stable/reference/generated/numpy.argsort.html)
 - [Dokumentasi NumPy: isin](https://numpy.org/doc/stable/reference/generated/numpy.isin.html)
 - [Dokumentasi Matplotlib: bar](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.bar.html)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

@@ -7,7 +7,7 @@ title: "Opsional: Masalah Versi Default TensorFlow"
 Jika `tf.__version__` sudah menunjukkan **2.x**, **lewati materi ini** dan lanjut ke materi berikutnya.
 :::
 
-Project ini membutuhkan **TensorFlow 2.0 ke atas**. Materi ini menjelaskan masalah yang muncul **saat kursus direkam**, ketika Google Colab masih menggunakan **TensorFlow 1.x** secara bawaan.
+Project ini membutuhkan **TensorFlow 2.0 ke atas**. Materi ini menjelaskan masalah yang muncul **pada Colab versi lama**, ketika Google Colab masih menggunakan **TensorFlow 1.x** secara bawaan.
 
 :::caution Catatan versi
 Trik `%tensorflow_version` di bawah ini adalah **cara lama**. Colab saat ini sudah menggunakan TensorFlow 2.x, dan perintah tersebut **tidak lagi didukung untuk mengganti versi**. Bagian ini berguna untuk memahami kode yang masih Anda temui di tutorial atau notebook lama.
@@ -21,7 +21,7 @@ import tensorflow as tf
 print("Versi TensorFlow:", tf.__version__)
 ```
 
-Pada saat video direkam, hasilnya adalah `1.15.0`, disertai pesan bahwa versi bawaan Colab akan beralih ke TensorFlow 2.x.
+Pada Colab versi lama, hasilnya adalah `1.15.0`, disertai pesan bahwa versi bawaan Colab akan beralih ke TensorFlow 2.x.
 
 ```mermaid
 flowchart TD
@@ -32,7 +32,7 @@ flowchart TD
 
 ## Cara Lama: Magic Command `%tensorflow_version`
 
-Cara yang digunakan di kursus:
+Cara yang dulu digunakan:
 
 ```python
 try:
@@ -87,7 +87,7 @@ import tensorflow as tf
 print("Versi TensorFlow:", tf.__version__)
 ```
 
-Pada saat video direkam, hasilnya menjadi `2.1.0`. Versi di Colab Anda sekarang kemungkinan jauh lebih baru.
+Sebagai contoh, hasilnya menjadi `2.1.0`. Versi di Colab Anda sekarang kemungkinan jauh lebih baru.
 
 Perhatikan juga penulisan `__version__`: gunakan **tepat dua garis bawah** di depan dan di belakang.
 
@@ -113,7 +113,7 @@ pip install tensorflow
 Periksa [panduan instalasi resmi](https://www.tensorflow.org/install) untuk mengetahui versi Python dan sistem operasi yang didukung.
 
 :::info
-Karena versi TensorFlow terus berubah, kode dari kursus bisa saja tidak berjalan persis sama. Jika muncul error, **periksa versi** terlebih dahulu. Perhatikan juga catatan **Keras 3** pada materi sebelumnya.
+Karena versi TensorFlow terus berubah, kode di materi ini bisa saja tidak berjalan persis sama. Jika muncul error, **periksa versi** terlebih dahulu. Perhatikan juga catatan **Keras 3** pada materi sebelumnya.
 :::
 
 ## Ringkasan
@@ -128,4 +128,3 @@ Karena versi TensorFlow terus berubah, kode dari kursus bisa saja tidak berjalan
 
 - [Instalasi TensorFlow](https://www.tensorflow.org/install)
 - [Dokumentasi TensorFlow](https://www.tensorflow.org/)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

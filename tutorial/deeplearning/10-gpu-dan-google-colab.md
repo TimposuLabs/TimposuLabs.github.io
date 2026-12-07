@@ -89,9 +89,9 @@ Jalankan kode ini hanya jika **GPU sudah aktif**.
 | `tf.device("/device:GPU:0")` | Menjalankan operasi di GPU pertama |
 | `timeit.timeit(..., number=10)` | Mengukur total waktu untuk 10 kali eksekusi |
 
-## Hasil pada Video
+## Contoh Hasil
 
-Pada notebook contoh yang dijalankan di video kursus, hasilnya kira-kira:
+Sebagai contoh, hasilnya kira-kira:
 
 | Perangkat | Waktu |
 | --- | --- |
@@ -107,7 +107,7 @@ Angka Anda **bisa berbeda**. Hasilnya tergantung jenis GPU dan CPU yang diberika
 
 Saat menemukan notebook tutorial di Colab, jangan hanya dibaca. **Hubungkan ke runtime, jalankan kodenya**, lalu amati hasilnya.
 
-> **If in doubt, run the code.**
+> **Mencoba langsung adalah cara terbaik untuk memahami kode.**
 
 Setelah melihat kemampuan GPU, kita kembali ke notebook **Dog Vision** dan menggunakannya di project.
 
@@ -122,11 +122,10 @@ Setelah melihat kemampuan GPU, kita kembali ke notebook **Dog Vision** dan mengg
 - Notebook Colab **mudah dibagikan** dan dicoba.
 - GPU perlu diaktifkan pada **setiap notebook** yang membutuhkannya.
 - `tf.device()` digunakan untuk memilih perangkat komputasi.
-- Pada contoh di video, GPU sekitar **30 kali lebih cepat** daripada CPU.
+- Pada contoh tadi, GPU sekitar **30 kali lebih cepat** daripada CPU.
 - Besarnya percepatan **bergantung pada perangkat dan operasinya**.
 
 ## Referensi
 
 - [Colab: TensorFlow with GPU](https://colab.research.google.com/notebooks/gpu.ipynb)
 - [TensorFlow: Menggunakan GPU](https://www.tensorflow.org/guide/gpu)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

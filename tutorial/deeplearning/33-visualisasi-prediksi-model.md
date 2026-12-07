@@ -41,7 +41,7 @@ Contoh ini memakai gambar, tetapi gagasan **memvisualisasikan sampel beserta pre
 
 ## Memperbarui `unbatchify()`
 
-Saat pertama dicoba di video, **label asli** pada judul plot **tidak tampil dengan benar**. Setelah ditelusuri, penyebabnya adalah `val_labels` masih berupa **array boolean**, belum **nama ras**.
+Jika langsung dicoba, **label asli** pada judul plot **tidak tampil dengan benar**. Setelah ditelusuri, penyebabnya adalah `val_labels` masih berupa **array boolean**, belum **nama ras**.
 
 Solusinya, fungsi `unbatchify()` diubah agar label **langsung dikonversi** menjadi nama:
 
@@ -146,7 +146,7 @@ Cara ini hanyalah **salah satu** cara menulisnya. Masih ada ruang untuk dioptima
 Contohnya, probabilitas `0.7557` ditampilkan sebagai **`76%`**.
 
 :::caution
-Argumen `color` diberikan kepada **`plt.title()`**, **bukan** kepada `.format()`. Perhatikan posisi **tanda kurung**-nya. Di video, kesalahan ini sempat terjadi. Nama parameternya juga memakai ejaan `color`, bukan `colour`.
+Argumen `color` diberikan kepada **`plt.title()`**, **bukan** kepada `.format()`. Perhatikan posisi **tanda kurung**-nya. Nama parameternya juga memakai ejaan `color`, bukan `colour`.
 :::
 
 ## Mengapa Perlu Warna?
@@ -175,7 +175,7 @@ plot_pred(prediction_probabilities=predictions,
 
 Coba juga nilai `n` yang lain, misalnya `1` atau `77`.
 
-## Contoh Hasil di Video
+## Contoh Hasil
 
 | Hasil | Penjelasan |
 | --- | --- |
@@ -230,4 +230,3 @@ flowchart LR
 - [Dokumentasi Matplotlib: imshow](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.imshow.html)
 - [Dokumentasi Matplotlib: title](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.title.html)
 - [Python: Format String Syntax](https://docs.python.org/3/library/string.html#format-string-syntax)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).
