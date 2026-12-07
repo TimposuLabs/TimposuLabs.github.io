@@ -7,12 +7,12 @@ Selamat, **model pertama kita sudah dilatih**. Langkah berikutnya adalah **menge
 
 ## Hasil dari Output Training
 
-Dari output training di video:
+Hasil pada epoch terakhir (epoch ke-10) dari salah satu training dengan 1.000 gambar:
 
-| Data | Accuracy |
-| --- | --- |
-| **Training** | **100%** |
-| **Validasi** | hanya sekitar **63%** |
+| Data | Accuracy | Loss |
+| --- | --- | --- |
+| **Training** | **100%** (`1.0000`) | `0.0408` |
+| **Validasi** | **63,5%** (`0.6350`) | `1.3073` |
 
 Model mengalami **overfitting**. Untuk percobaan awal, ini tetap pertanda baik: model **mampu mempelajari sesuatu**.
 
@@ -31,13 +31,13 @@ Namun, cara tersebut **tidak praktis untuk jangka panjang**, apalagi jika eksper
 Buka folder **Dog Vision**, lalu **logs**. Setiap eksperimen memiliki foldernya sendiri, dengan nama berdasarkan **tanggal dan waktu**:
 
 ```text
-Dog Vision/
-└── logs/
-    ├── <tanggal-waktu eksperimen 1>/
-    └── <tanggal-waktu eksperimen 2>/
+logs/
+├── 20261207-115956/
+├── 20261207-120043/
+└── 20261207-121427/
 ```
 
-Di video terdapat dua log: satu dari **training kemarin**, dan satu dari training yang baru saja dilakukan.
+Contoh di atas berisi tiga folder. Dua folder terakhir memiliki data **train** dan **validation** yang lengkap. Folder `20261207-115956` hanya memiliki bagian `train` dan tidak punya nilai per epoch, sehingga tidak muncul sebagai garis pada grafik.
 
 ## Menampilkan TensorBoard
 
@@ -53,11 +53,17 @@ lalu memvisualisasikan isinya.
 Jalankan magic command berikut:
 
 ```python
+%load_ext tensorboard
 %tensorboard --logdir drive/MyDrive/Dog\ Vision/logs
 ```
 
+| Perintah | Fungsi |
+| --- | --- |
+| `%load_ext tensorboard` | **Memuat ekstensi** TensorBoard ke notebook |
+| `%tensorboard --logdir ...` | **Menampilkan** TensorBoard dari folder log |
+
 :::note
-Pastikan ekstensi sudah dimuat dengan `%load_ext tensorboard`. Sesuaikan `MyDrive` dengan nama folder di Drive Anda.
+Jika muncul pesan `The tensorboard extension is already loaded`, ekstensinya memang sudah dimuat sebelumnya. Pesan ini bukan error. Sesuaikan `MyDrive` dengan nama folder di Drive Anda. Jika menjalankan notebook di komputer sendiri, gunakan lokasi folder `logs` Anda.
 :::
 
 ### Menulis Path yang Mengandung Spasi
@@ -72,6 +78,7 @@ Argumen magic command ini ditulis **seperti perintah di terminal**. Spasi diangg
 Cara lain adalah mengapit seluruh path dengan **tanda kutip**:
 
 ```python
+%load_ext tensorboard
 %tensorboard --logdir "drive/MyDrive/Dog Vision/logs"
 ```
 
@@ -80,6 +87,29 @@ Biasakan **mengetik path sendiri** untuk berlatih, walaupun bisa juga disalin da
 :::
 
 Saat pertama kali dibuka, TensorBoard bisa memerlukan **waktu untuk dimuat**, karena antarmukanya berbentuk grafis.
+
+## Hasil Tampilan TensorBoard
+
+Berikut tampilan tab **Scalars** setelah model dilatih:
+
+![TensorBoard tab Scalars berisi grafik epoch_accuracy dan epoch_loss dari dua training](/img/deeplearning/tensorboard-scalars.png)
+
+Cara membacanya:
+
+| Garis | Run | Data |
+| --- | --- | --- |
+| **Biru tua** | `20261207-120043` | Training |
+| **Merah tua** | `20261207-120043` | Validasi |
+| **Biru muda** | `20261207-121427` | Training |
+| **Merah muda** | `20261207-121427` | Validasi |
+
+- Sumbu horizontal dimulai dari **0**. Jadi, angka `0` adalah **epoch ke-1**, dan angka `9` adalah **epoch ke-10**.
+- Ada garis **pekat** dan garis **samar**. Garis samar adalah **nilai asli**, sedangkan garis pekat sudah **dihaluskan** karena **Smoothing** bernilai `0.6`.
+- Untuk melihat nilai asli saja, geser **Smoothing** ke `0`.
+
+:::caution
+Karena dihaluskan, ujung garis pekat bisa berbeda dari angka di output training. Gunakan garis samar atau smoothing `0` saat membandingkan angka.
+:::
 
 ## Mengenal Tampilan TensorBoard
 
@@ -107,23 +137,29 @@ Tata letak dan **warna garis** bisa berbeda antarversi. Perhatikan nama run pada
 
 Pada grafik **accuracy**, garis **training** naik jauh lebih tinggi daripada garis **validation**. Selisih yang besar itu menunjukkan model **mempelajari data training terlalu baik**, tetapi belum bisa menggeneralisasi dengan baik.
 
-```text
-accuracy
-100% |           ●●●●●●●●  training
-     |       ●●●
-     |    ●●
- 60% |   ●      ○○○○○○○○○  validation
-     |  ●   ○○○
-     | ● ○○
-     +------------------------- epoch
-        (ilustrasi, bukan data asli)
-```
+Nilai asli pada epoch terakhir setiap run:
+
+| Run | Berhenti di | Accuracy Training | Accuracy Validasi | Loss Training | Loss Validasi |
+| --- | --- | --- | --- | --- | --- |
+| `20261207-120043` | Epoch 7 | 100% | 66% | 0,0766 | 1,3398 |
+| `20261207-121427` | Epoch 10 | 100% | 63,5% | 0,0408 | 1,3073 |
+
+Selisih accuracy training dan validasi mencapai sekitar **34 sampai 36 poin persen**.
 
 Salah satu cara yang **mungkin** membantu adalah **menggunakan lebih banyak data**. Kita akan mencobanya nanti.
 
 ## Membandingkan Eksperimen
 
-Aktifkan kedua run, lalu bandingkan misalnya **loss training**-nya. Di video, kedua eksperimen mengikuti **pola yang hampir sama**: loss terus turun, yang menunjukkan model memang mempelajari sesuatu.
+Aktifkan kedua run, lalu bandingkan. Pada grafik di atas, keduanya mengikuti **pola yang hampir sama**: loss terus turun, yang menunjukkan model memang mempelajari sesuatu.
+
+Perbedaannya ada pada **kapan training berhenti**:
+
+| Run | `val_accuracy` Terbaik | Berhenti di |
+| --- | --- | --- |
+| `20261207-120043` | 66,5% pada epoch 4 | Epoch 7 |
+| `20261207-121427` | 64,5% pada epoch 7 | Epoch 10 |
+
+Keduanya berhenti **3 epoch setelah nilai terbaik**, sesuai dengan `patience=3` pada early stopping.
 
 ### Mengapa Hasilnya Mirip?
 
@@ -184,4 +220,3 @@ flowchart LR
 - [TensorBoard di notebook](https://www.tensorflow.org/tensorboard/tensorboard_in_notebooks)
 - [TensorBoard: Scalars](https://www.tensorflow.org/tensorboard/scalars_and_keras)
 - [Colaboratory FAQ](https://research.google.com/colaboratory/faq.html)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

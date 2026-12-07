@@ -19,14 +19,13 @@ Fokus pertama kita adalah membuat **kode yang berjalan**, lalu **memahami apa ya
 
 ## Apa Itu `Sequential`?
 
-`Sequential` adalah **tumpukan layer secara linear** (*linear stack of layers*). Data masuk, diproses oleh setiap layer **secara berurutan dari atas ke bawah**, lalu menghasilkan output.
+`Sequential` adalah **tumpukan layer secara linear** (*linear stack of layers*). Data masuk, diproses oleh setiap layer **secara berurutan sesuai urutan penulisannya**, lalu menghasilkan output.
 
-```mermaid
-flowchart TD
-    A[Input: gambar<br/>224 x 224 x 3] --> B[Layer 1: MobileNet V2<br/>mencari pola]
-    B --> C[Layer 2: Dense + softmax<br/>menyesuaikan ke 120 ras]
-    C --> D[Output: 120 nilai]
-```
+![Susunan model: gambar 224 x 224 x 3 masuk ke MobileNet V2, lalu layer Dense dengan softmax menghasilkan 120 nilai](/img/deeplearning/susunan-layer-model.svg)
+
+:::note
+Gambar ini adalah **penyederhanaan**. Jumlah blok dan titik di dalamnya tidak menunjukkan jumlah layer atau neuron yang sebenarnya.
+:::
 
 :::note
 Google Colab kadang menampilkan pesan error atau peringatan miliknya sendiri. Sering kali masalah seperti ini hilang sendiri. Jika tidak, baca pesannya, lalu cari penyebabnya.
@@ -59,6 +58,8 @@ Secara umum, gambar input melewati serangkaian **transformasi data**, hingga akh
 - bentuk **lingkaran**,
 - gabungan pola yang lebih kompleks, misalnya tekstur atau bagian tubuh.
 
+![Contoh fitur: garis vertikal, garis horizontal, lingkaran, dan pola gabungan berupa wajah anjing](/img/deeplearning/fitur-konvolusi.svg)
+
 :::info Inti Machine Learning
 Kita **tidak menentukan** fitur apa yang harus dipelajari. **Model menemukannya sendiri** dari data saat training.
 :::
@@ -67,7 +68,7 @@ Contoh garis dan lingkaran di atas adalah **penyederhanaan** agar mudah dibayang
 
 ## Output dari Model Pre-trained
 
-Saat membahas arsitektur, instruktur menunjukkan bahwa MobileNet V2 menerima input **224 x 224 x 3**, melakukan serangkaian transformasi, lalu pada layer akhirnya menghasilkan daftar berisi **1280 angka**.
+Pada arsitekturnya, MobileNet V2 menerima input **224 x 224 x 3**, melakukan serangkaian transformasi, lalu pada layer akhirnya menghasilkan daftar berisi **1280 angka**.
 
 Bayangannya seperti array NumPy berikut:
 
@@ -76,6 +77,12 @@ import numpy as np
 
 outputs = np.ones(shape=(1, 1, 1280))
 outputs.shape
+```
+
+Output:
+
+```text
+(1, 1, 1280)
 ```
 
 Ini hanya **ilustrasi bentuk**. Nilai aslinya berupa beragam angka, bukan angka 1 semua.
@@ -91,6 +98,8 @@ Angka **1280** adalah ukuran fitur pada **arsitektur MobileNet V2 standar** (pen
 Jadi, pada model kita, layer `Dense` menerima **1001 angka**, lalu mengubahnya menjadi **120**.
 :::
 
+![MobileNet V2 standar menghasilkan 1280 angka fitur, sedangkan versi classification menghasilkan 1001 angka](/img/deeplearning/output-mobilenet.svg)
+
 Anda bisa **membuktikannya sendiri** dengan memberi gambar kosong ke layer tersebut:
 
 ```python
@@ -98,6 +107,12 @@ layer_pertama = hub.KerasLayer(MODEL_URL)
 
 contoh_input = tf.zeros([1, IMG_SIZE, IMG_SIZE, 3])
 print(layer_pertama(contoh_input).shape)  # diharapkan: (1, 1001)
+```
+
+Output:
+
+```text
+(1, 1001)
 ```
 
 ## Keunggulan Transfer Learning
@@ -156,6 +171,8 @@ $$
 
 dengan $K$ adalah jumlah kelas.
 
+![Softmax mengubah skor 2,0, 1,0, dan 0,1 menjadi sekitar 0,66, 0,24, dan 0,10](/img/deeplearning/softmax.svg)
+
 ### Mencobanya Sendiri
 
 ```python
@@ -164,6 +181,13 @@ probabilitas = tf.nn.softmax(skor)
 
 print(probabilitas.numpy())              # sekitar [[0.66 0.24 0.10]]
 print(tf.reduce_sum(probabilitas).numpy())  # sekitar 1.0
+```
+
+Contoh output:
+
+```text
+[[0.6590011  0.24243298 0.09856589]]
+0.99999994
 ```
 
 Nilai **tertinggi** menunjukkan **label prediksi**. Pada project kita, hasilnya adalah **array 120 nilai**, dan posisi nilai tertingginya dicocokkan dengan `unique_breeds`.
@@ -214,4 +238,3 @@ Materi ini cukup padat, dan itu wajar. Pada beberapa materi berikutnya, kita aka
 - [Keras: Fungsi aktivasi](https://keras.io/api/layers/activations/)
 - [Paper: MobileNetV2](https://arxiv.org/abs/1801.04381)
 - [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

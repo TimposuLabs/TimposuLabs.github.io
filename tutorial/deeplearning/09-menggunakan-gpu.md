@@ -27,7 +27,7 @@ Neural network umumnya membutuhkan **komputasi jauh lebih besar** daripada model
 | **Ukuran data** | Kilobyte hingga beberapa megabyte | Mendekati 1 gigabyte |
 | **Jumlah contoh** | Relatif kecil | Lebih dari 10.000 gambar training |
 
-Pada data tidak terstruktur, pola yang harus dipelajari biasanya juga jauh lebih rumit. Dengan GPU, training jauh lebih cepat. Meski begitu, training pada project ini **tetap bisa memakan waktu cukup lama**. Instruktur kursus memperkirakan sekitar setengah jam.
+Pada data tidak terstruktur, pola yang harus dipelajari biasanya juga jauh lebih rumit. Dengan GPU, training jauh lebih cepat. Meski begitu, training pada project ini **tetap bisa memakan waktu cukup lama**. Perkiraannya sekitar setengah jam.
 
 :::info
 Akses yang lebih mudah ke **GPU** adalah salah satu pendorong utama pesatnya perkembangan Deep Learning.
@@ -46,6 +46,13 @@ import tensorflow_hub as hub
 
 print("Versi TensorFlow:", tf.__version__)
 print("Versi TensorFlow Hub:", hub.__version__)
+```
+
+Contoh output:
+
+```text
+Versi TensorFlow: 2.x.x
+Versi TensorFlow Hub: 0.x.x
 ```
 
 Tools lain akan di-import saat dibutuhkan. Dua library ini diletakkan di bagian atas karena merupakan **tools utama** project ini.
@@ -68,6 +75,12 @@ if gpu:
     print("GPU tersedia ✅")
 else:
     print("GPU tidak tersedia 😞")
+```
+
+Contoh output:
+
+```text
+GPU tersedia ✅
 ```
 
 ### Penjelasan Kode
@@ -98,7 +111,7 @@ Jika runtime Anda belum menggunakan GPU, hasilnya adalah **"GPU tidak tersedia"*
 | **GPU** | Akselerator yang kita gunakan untuk project ini |
 | **TPU** | Akselerator buatan Google, tetapi memerlukan penyiapan kode tambahan |
 
-Jenis GPU yang disediakan Colab **bisa berbeda-beda** dan berubah dari waktu ke waktu. Saat video direkam, contohnya adalah GPU **NVIDIA** seperti **T4**, **P4**, dan **P100**.
+Jenis GPU yang disediakan Colab **bisa berbeda-beda** dan berubah dari waktu ke waktu. Contohnya adalah GPU **NVIDIA** seperti **T4**, **P4**, dan **P100**.
 
 :::caution
 Mengganti jenis runtime akan memberikan **runtime baru**. Variabel di memori, import, dan file di penyimpanan sementara akan **hilang**. File di Google Drive tetap aman, tetapi Drive mungkin perlu **di-mount** kembali.
@@ -117,7 +130,7 @@ GPU tersedia ✅
 ```
 
 :::note
-Di video, instruktur juga menjalankan ulang trik `%tensorflow_version` karena versi bawaan Colab saat itu masih 1.x. Jika Colab Anda sudah menggunakan TensorFlow 2.x, langkah tersebut tidak diperlukan.
+Pada Colab versi lama yang masih memakai TensorFlow 1.x, trik `%tensorflow_version` juga perlu dijalankan ulang. Jika Colab Anda sudah menggunakan TensorFlow 2.x, langkah tersebut tidak diperlukan.
 :::
 
 ### Melihat Detail GPU
@@ -171,4 +184,3 @@ Tahap berikutnya adalah mulai **menyiapkan data** hingga bisa diubah menjadi **t
 - [TensorFlow: Menggunakan GPU](https://www.tensorflow.org/guide/gpu)
 - [TensorFlow Hub](https://www.tensorflow.org/hub)
 - [Colaboratory FAQ](https://research.google.com/colaboratory/faq.html)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

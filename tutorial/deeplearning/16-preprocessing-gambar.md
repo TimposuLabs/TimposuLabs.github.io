@@ -86,6 +86,12 @@ image = imread(filenames[42])
 image.shape
 ```
 
+Contoh output:
+
+```text
+(tinggi, lebar, 3)
+```
+
 ### Memahami Shape Gambar
 
 Hasil `shape` terdiri dari tiga angka:
@@ -104,14 +110,30 @@ Angka tinggi dan lebar **berbeda-beda** untuk setiap gambar. Itulah alasan kita 
 
 ## Nilai Piksel
 
+![Gambar tersusun dari piksel, dan setiap piksel memiliki nilai merah, hijau, dan biru](/img/deeplearning/piksel-rgb.svg)
+
 Setiap piksel merupakan kombinasi nilai **merah, hijau, dan biru**. Pada gambar JPEG ini, nilainya berada di rentang **0 sampai 255**.
 
 ```python
 image
 ```
 
+Contoh output:
+
+```text
+array([[[ R,  G,  B],
+        [ R,  G,  B],
+        ...]], dtype=uint8)
+```
+
 ```python
 image.min(), image.max()
+```
+
+Contoh output:
+
+```text
+(0, 255)
 ```
 
 | Contoh Piksel (R, G, B) | Warna |
@@ -137,9 +159,17 @@ Tensor sangat mirip dengan array NumPy. Banyak jenis data bisa diubah menjadi te
 tf.constant(image)
 ```
 
-Baca docstring-nya, lalu **jalankan kodenya**. Ingat motonya:
+Contoh output:
 
-> **If in doubt, run the code.**
+```text
+<tf.Tensor: shape=(tinggi, lebar, 3), dtype=uint8, numpy=
+array([[[ R,  G,  B],
+        ...]], dtype=uint8)>
+```
+
+Baca docstring-nya, lalu **jalankan kodenya**.
+
+> **Jika ragu, jalankan kodenya.**
 
 ### Membandingkan Keduanya
 
@@ -190,4 +220,3 @@ Kita sudah memahami bahwa gambar adalah **kumpulan nilai piksel** dan bisa diuba
 - [TensorFlow: Load and preprocess images](https://www.tensorflow.org/tutorials/load_data/images)
 - [Dokumentasi TensorFlow: tf.constant](https://www.tensorflow.org/api_docs/python/tf/constant)
 - [Dokumentasi Matplotlib: imread](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.imread.html)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

@@ -12,7 +12,7 @@ model.summary()
 
 ## Membaca Hasil `model.summary()`
 
-Pada video kursus, hasilnya seperti berikut:
+Hasilnya seperti berikut:
 
 ```text
 Model: "sequential"
@@ -35,7 +35,7 @@ Tampilan di TensorFlow atau Keras yang Anda gunakan bisa **sedikit berbeda**, mi
 | Kolom | Arti |
 | --- | --- |
 | **Layer (type)** | Nama dan jenis layer |
-| **Output Shape** | Bentuk output layer. Di video tertulis `multiple` |
+| **Output Shape** | Bentuk output layer. Pada contoh ini tertulis `multiple` |
 | **Param #** | Jumlah **parameter** pada layer |
 
 **Params** adalah singkatan dari **parameters**, yaitu angka-angka di dalam model, seperti **bobot (*weights*)** dan **bias**. Di sinilah **pola** yang dipelajari model disimpan.
@@ -105,6 +105,10 @@ Di dalam MobileNet V2 terdapat **banyak layer** yang tersusun **bertingkat**. Ji
 
 Untuk membayangkannya, setiap layer bisa dianggap sebagai **tahap pencari pola** yang bekerja di atas hasil tahap sebelumnya.
 
+![Perbandingan jaringan dengan satu hidden layer dan jaringan dalam dengan banyak hidden layer bertingkat](/img/deeplearning/mengapa-deep-learning.svg)
+
+Pola yang tertulis di samping tiap layer hanya **ilustrasi**. Pada model yang sebenarnya, pembagiannya tidak setegas itu.
+
 :::info
 Gambaran "setiap layer adalah model kecil" hanyalah **penyederhanaan**. Pada dasarnya, setiap layer adalah **transformasi** terhadap data, dan seluruh layer bekerja bersama sebagai **satu model**.
 :::
@@ -121,6 +125,13 @@ def hitung(daftar_bobot):
 
 print("Trainable    :", hitung(model.trainable_weights))
 print("Non-trainable:", hitung(model.non_trainable_weights))
+```
+
+Output:
+
+```text
+Trainable    : 120240
+Non-trainable: 5432713
 ```
 
 Hasil yang diharapkan adalah **120.240** dan **5.432.713**.
@@ -155,4 +166,3 @@ flowchart LR
 - [ImageNet](https://www.image-net.org/)
 - [Model MobileNet V2 130 224](https://tfhub.dev/google/imagenet/mobilenet_v2_130_224/classification/4)
 - [TensorFlow: Transfer learning](https://www.tensorflow.org/tutorials/images/transfer_learning)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

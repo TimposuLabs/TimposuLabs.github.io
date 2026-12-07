@@ -65,10 +65,17 @@ test_filenames = [test_path + fname for fname in sorted(os.listdir(test_path))]
 test_filenames[:10]
 ```
 
+Contoh output:
+
+```text
+['drive/MyDrive/Dog Vision/test/<id>.jpg',
+ ...]
+```
+
 `os.listdir()` mengambil **semua nama file** di folder, lalu **list comprehension** menggabungkan `test_path` dengan setiap nama. Path bisa disalin lewat **Copy path** di panel Files.
 
 :::caution Mengapa memakai `sorted()`?
-Urutan hasil `os.listdir()` **tidak dijamin**. Padahal, baris ke-`i` pada prediksi harus cocok dengan file ke-`i`. Dengan `sorted()`, urutannya **konsisten** walaupun runtime diganti. Video tidak memakai `sorted()`; ini tambahan agar lebih aman.
+Urutan hasil `os.listdir()` **tidak dijamin**. Padahal, baris ke-`i` pada prediksi harus cocok dengan file ke-`i`. Dengan `sorted()`, urutannya **konsisten** walaupun runtime diganti.
 :::
 
 ### Memeriksa Jumlahnya
@@ -112,8 +119,16 @@ Hasilnya adalah batch dataset **tanpa label**, dengan shape gambar `(None, 224, 
 test_predictions = loaded_full_model.predict(test_data, verbose=1)
 ```
 
+Contoh output (angka ilustrasi):
+
+```text
+324/324 [==============================] - 2300s 7s/step
+```
+
+`324/324` berarti seluruh 324 batch sudah diproses, `2300s` adalah total waktunya (sekitar 38 menit), dan `7s/step` adalah rata-rata waktu per batch.
+
 :::caution Prosesnya lama
-Model harus memproses **10.357 gambar**. Di video, ETA-nya sekitar **38 menit** sampai **1 jam**, walaupun memakai **GPU**. Sebagian besar waktu kemungkinan dipakai untuk membaca gambar dari Google Drive.
+Model harus memproses **10.357 gambar**. Sebagai contoh, ETA-nya sekitar **38 menit** sampai **1 jam**, walaupun memakai **GPU**. Sebagian besar waktu kemungkinan dipakai untuk membaca gambar dari Google Drive.
 :::
 
 Jumlah batch-nya:
@@ -121,6 +136,8 @@ Jumlah batch-nya:
 ```text
 10.357 ÷ 32 = 323,66  →  dibulatkan ke atas menjadi 324 batch
 ```
+
+Angka **32** adalah **batch size** (`BATCH_SIZE = 32`), yaitu jumlah gambar yang diproses sekaligus. Nilai ini kita tentukan pada materi [Mengubah Data Menjadi Batch](./18-mengubah-data-menjadi-batch.md).
 
 Model **tidak belajar hal baru** saat `predict()`. Ia **menerapkan pola yang sudah dipelajari** dari data training pada gambar test.
 
@@ -156,7 +173,7 @@ test_predictions = np.loadtxt("drive/MyDrive/Dog Vision/preds_array.csv",
 ```
 
 :::note
-Di video, instruktur **menghentikan** prediksi yang masih berjalan (*keyboard interrupt*), lalu memuat file CSV yang **sudah disiapkan sebelumnya**, seperti koki yang sudah menyiapkan masakannya.
+Jika file CSV prediksi **sudah disiapkan sebelumnya**, Anda bisa **menghentikan** prediksi yang masih berjalan (*keyboard interrupt*), lalu memuat file tersebut, seperti koki yang sudah menyiapkan masakannya.
 :::
 
 :::caution
@@ -168,6 +185,15 @@ Jika memakai file prediksi **buatan orang lain**, pastikan **urutan barisnya sam
 ```python
 test_predictions[:10]
 ```
+
+Contoh output (angka ilustrasi):
+
+```text
+array([[3.2e-06, 1.5e-04, 8.7e-01, ..., 4.1e-05],
+       ...])
+```
+
+Setiap **baris** mewakili satu gambar, dan setiap **kolom** mewakili satu ras sesuai urutan `unique_breeds`. Angka ditulis dalam **notasi ilmiah**: `8.7e-01` berarti 0,87 atau **87%**, sedangkan `3.2e-06` berarti 0,0000032, atau hampir nol.
 
 ```python
 test_predictions.shape  # (10357, 120)
@@ -227,4 +253,3 @@ flowchart LR
 - [Dokumentasi NumPy: savetxt](https://numpy.org/doc/stable/reference/generated/numpy.savetxt.html)
 - [Dokumentasi NumPy: loadtxt](https://numpy.org/doc/stable/reference/generated/numpy.loadtxt.html)
 - [Kaggle: Evaluation Dog Breed Identification](https://www.kaggle.com/c/dog-breed-identification/overview/evaluation)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

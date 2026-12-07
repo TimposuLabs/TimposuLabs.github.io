@@ -47,6 +47,12 @@ from google.colab import drive
 drive.mount('/content/drive')
 ```
 
+Contoh output:
+
+```text
+Mounted at /content/drive
+```
+
 :::caution
 Setelah Drive di-mount, kode di dalam notebook dapat **membaca dan mengubah file** di Google Drive Anda. Berikan izin hanya pada notebook yang Anda percaya, dan periksa kodenya sebelum dijalankan.
 :::
@@ -131,4 +137,3 @@ File tersebut masih terkompresi, jadi perlu **diekstrak** (*unzip*) sebelum data
 - [Colaboratory FAQ](https://research.google.com/colaboratory/faq.html)
 - [Notebook contoh: memuat data eksternal](https://colab.research.google.com/notebooks/io.ipynb)
 - [Google Drive](https://drive.google.com/)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

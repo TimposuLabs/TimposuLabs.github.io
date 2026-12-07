@@ -21,6 +21,13 @@ len(X), len(y)  # (10222, 10222)
 X[:10]
 ```
 
+Contoh output:
+
+```text
+['drive/MyDrive/Dog Vision/train/<id>.jpg',
+ ...]
+```
+
 Bandingkan dengan data yang dipakai sebelumnya:
 
 ```python
@@ -51,7 +58,7 @@ Karena ini **data training**, fungsi tersebut akan:
 3. memetakan `get_image_label()`, sekaligus memproses gambarnya,
 4. membaginya menjadi **batch berisi 32**.
 
-Dengan 10.222 gambar, ada **320 batch** (10.222 ÷ 32, dibulatkan ke atas).
+Dengan 10.222 gambar, ada **320 batch** (10.222 ÷ 32, dibulatkan ke atas). Angka **32** adalah **batch size** (`BATCH_SIZE = 32`), yaitu jumlah gambar yang diproses sekaligus. Nilai ini kita tentukan pada materi [Mengubah Data Menjadi Batch](./18-mengubah-data-menjadi-batch.md).
 
 ## 2. Membuat Model Baru
 
@@ -66,7 +73,7 @@ Kita membuat **model baru**, bukan melanjutkan model 1.000 gambar.
 :::
 
 :::tip
-Fungsi `create_model()` di video belum punya **docstring**. Menambahkannya adalah latihan yang baik. Kode di materi ini sudah memilikinya.
+Biasakan menambahkan **docstring** pada fungsi seperti `create_model()`. Kode di materi ini sudah memilikinya.
 :::
 
 ## 3. Membuat Callbacks
@@ -87,7 +94,7 @@ full_model_early_stopping = tf_keras.callbacks.EarlyStopping(
 Saat melatih dengan **seluruh data**, **tidak ada validation set**. Jadi, `val_accuracy` tidak tersedia. Kita memantau **training accuracy**: jika **tidak naik selama 3 epoch**, training dihentikan.
 
 :::caution
-Video menyebut cara ini untuk mencoba mencegah overfitting. Namun, perlu dipahami bahwa memantau **training accuracy** **tidak bisa mendeteksi overfitting**, karena training accuracy tetap bisa terus naik saat model mulai menghafal. Callback ini terutama berfungsi **menghentikan training yang sudah tidak berkembang**.
+Cara ini sering dianggap bisa mencegah overfitting. Namun, perlu dipahami bahwa memantau **training accuracy** **tidak bisa mendeteksi overfitting**, karena training accuracy tetap bisa terus naik saat model mulai menghafal. Callback ini terutama berfungsi **menghentikan training yang sudah tidak berkembang**.
 :::
 
 ## 4. Melatih Model
@@ -99,10 +106,29 @@ full_model.fit(x=full_data,
                           full_model_early_stopping])
 ```
 
+Contoh output (angka ilustrasi):
+
+```text
+Epoch 1/100
+320/320 [==============================] - 4730s 15s/step - loss: 1.3000 - accuracy: 0.6700
+Epoch 2/100
+...
+```
+
+| Bagian | Arti |
+| --- | --- |
+| `320/320` | 320 **batch** (10.222 gambar ÷ 32, dibulatkan ke atas) |
+| `4730s` | Satu epoch ini memakan 4.730 detik |
+| `15s/step` | Rata-rata sekitar 15 detik per batch |
+| `loss: 1.3000` | Rata-rata kesalahan pada data training |
+| `accuracy: 0.6700` | 67% tebakan pada data training benar |
+
+Tidak ada `val_loss` dan `val_accuracy`, karena kita **tidak memberikan** `validation_data`.
+
 Perbedaannya dengan training sebelumnya hanya **datanya lebih banyak** dan **tanpa `validation_data`**.
 
 :::caution Training ini lama
-- Di video, **epoch pertama** memakan **4.730 detik**, atau sekitar **79 menit**.
+- Sebagai contoh, **epoch pertama** memakan **4.730 detik**, atau sekitar **79 menit**.
 - Total waktunya bisa **berjam-jam**.
 - Sebagai pembanding, epoch pertama pada 1.000 gambar hanya beberapa menit.
 
@@ -122,6 +148,12 @@ Bayangkan melatih model selama **satu minggu**, lalu ternyata ada yang **salah**
 ```python
 full_model_path = save_model(full_model,
                              suffix="full-image-set-mobilenetv2-Adam")
+```
+
+Contoh output:
+
+```text
+Menyimpan model ke: drive/MyDrive/Dog Vision/models/<tanggal-waktu>-full-image-set-mobilenetv2-Adam.h5...
 ```
 
 :::caution
@@ -153,7 +185,7 @@ Menyelesaikan training model Deep Learning pertama dengan data penuh adalah **pe
 
 ## Setelah Training Selesai
 
-Di video, hasil **training accuracy** terlihat sangat baik. Namun:
+Pada contoh ini, hasil **training accuracy** terlihat sangat baik. Namun:
 
 :::caution Jangan cepat puas
 Angka tersebut diukur pada **data yang dipakai untuk melatih**. Tanpa **validation set**, kita **belum tahu** seberapa baik model bekerja pada gambar baru.
@@ -213,4 +245,3 @@ flowchart LR
 - [Keras: ModelCheckpoint](https://keras.io/api/callbacks/model_checkpoint/)
 - [TensorFlow: Save and load models](https://www.tensorflow.org/tutorials/keras/save_and_load)
 - [Colaboratory FAQ](https://research.google.com/colaboratory/faq.html)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

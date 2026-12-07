@@ -47,6 +47,8 @@ Jadi, langkah pertama adalah mengubah gambar menjadi tensor
 | 2 | Matriks | tabel angka |
 | 3 atau lebih | Tensor berdimensi tinggi | gambar berwarna (tinggi × lebar × channel warna) |
 
+![Skalar, vektor, matriks, dan tensor tiga dimensi](/img/deeplearning/dimensi-tensor.svg)
+
 Nama **TensorFlow** menggambarkan gagasan ini: data diubah menjadi tensor, lalu **mengalir** (*flow*) melalui rangkaian proses.
 
 ### Shortcut Colab yang Berguna
@@ -72,6 +74,33 @@ labels_csv = pd.read_csv("drive/MyDrive/Dog Vision/labels.csv")
 print(labels_csv.describe())
 print(labels_csv.head())
 ```
+
+Contoh output:
+
+```text
+                 id               breed
+count         10222               10222
+unique        10222                 120
+top             ...                 ...
+freq              1                 ...
+                 id               breed
+0               ...         boston_bull
+1               ...                 ...
+2               ...            pekinese
+3               ...                 ...
+4               ...                 ...
+```
+
+Output tersebut berisi dua tabel. Tabel pertama berasal dari `describe()`, yaitu **ringkasan** data:
+
+| Baris | Arti |
+| --- | --- |
+| `count` | Jumlah baris yang terisi |
+| `unique` | Jumlah nilai yang **berbeda** |
+| `top` | Nilai yang **paling sering** muncul |
+| `freq` | Berapa kali nilai `top` muncul |
+
+Tabel kedua berasal dari `head()`, yaitu **5 baris pertama** data. Angka `0` sampai `4` di sisi kiri adalah **index** (nomor baris), bukan bagian dari data.
 
 :::note
 Anda bisa mengetik path secara manual untuk berlatih, atau memakai **Copy path** dari panel **Files**. Sesuaikan `MyDrive` dengan nama folder di Drive Anda.
@@ -119,6 +148,16 @@ Hitung jumlah gambar per ras dengan `value_counts()`:
 labels_csv["breed"].value_counts()
 ```
 
+Contoh output:
+
+```text
+breed
+scottish_deerhound    ...
+...
+eskimo_dog            ...
+Name: count, Length: 120, dtype: int64
+```
+
 ### Memvisualisasikan Distribusi
 
 ```python
@@ -127,7 +166,7 @@ labels_csv["breed"].value_counts().plot.bar(figsize=(20, 10));
 
 Di Colab, grafik ini bisa langsung tampil **tanpa meng-import Matplotlib secara eksplisit**, karena pandas memakai Matplotlib di balik layar.
 
-Grafiknya menampilkan **120 batang**, satu untuk setiap ras, diurutkan dari jumlah gambar terbanyak. Contoh ras yang terlihat di video adalah **Scottish Deerhound** dan **Eskimo Dog**.
+Grafiknya menampilkan **120 batang**, satu untuk setiap ras, diurutkan dari jumlah gambar terbanyak. Contoh ras yang terlihat pada grafik adalah **Scottish Deerhound** dan **Eskimo Dog**.
 
 ### Rata-rata dan Median
 
@@ -138,6 +177,15 @@ print("Median   :", jumlah_per_ras.median())
 print("Rata-rata:", round(jumlah_per_ras.mean(), 1))
 print("Minimum  :", jumlah_per_ras.min())
 print("Maksimum :", jumlah_per_ras.max())
+```
+
+Contoh output:
+
+```text
+Median   : 82.0
+Rata-rata: 85.2
+Minimum  : ...
+Maksimum : ...
 ```
 
 | Ukuran | Nilai |
@@ -155,7 +203,7 @@ print("Maksimum :", jumlah_per_ras.max())
 
 Bayangkan data yang sangat **tidak seimbang**:
 
-| Ras | Jumlah Gambar (contoh khayalan) |
+| Ras | Jumlah Gambar (ilustrasi) |
 | --- | --- |
 | Scottish Deerhound | 500 |
 | Eskimo Dog | 3 |
@@ -164,7 +212,7 @@ Model kemungkinan akan jauh lebih baik mengenali **Scottish Deerhound** karena m
 
 ### Berapa Gambar yang Dibutuhkan?
 
-Instruktur merujuk panduan **Google AutoML** tentang persiapan data training gambar. Angka yang dikutip saat video direkam:
+Sebagai acuan, panduan **Google AutoML** tentang persiapan data training gambar pernah menyebut angka berikut:
 
 | Jumlah Gambar per Kelas | Keterangan |
 | --- | --- |
@@ -207,4 +255,3 @@ flowchart LR
 - [Dokumentasi pandas: value_counts](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html)
 - [TensorFlow: Pengenalan Tensor](https://www.tensorflow.org/guide/tensor)
 - [Kaggle: Data Dog Breed Identification](https://www.kaggle.com/c/dog-breed-identification/data)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

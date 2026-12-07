@@ -65,7 +65,7 @@ early_stopping = tf_keras.callbacks.EarlyStopping(
 ```
 
 :::note
-Video memakai `tf.keras.callbacks.EarlyStopping`. Karena model kita memakai **`tf_keras`**, callback-nya juga memakai `tf_keras`.
+Contoh kode lama sering memakai `tf.keras.callbacks.EarlyStopping`. Karena model kita memakai **`tf_keras`**, callback-nya juga memakai `tf_keras`.
 :::
 
 ### Parameter
@@ -83,7 +83,7 @@ Istilah **epoch** akan dibahas pada materi berikutnya. Secara singkat, satu epoc
 
 ## Contoh Ilustrasi
 
-Angka berikut hanya **contoh khayalan**, dengan `patience=3`:
+Angka berikut hanya **ilustrasi**, dengan `patience=3`:
 
 | Epoch | `val_accuracy` | Membaik dari yang Terbaik? | Hitungan |
 | --- | --- | --- | --- |
@@ -93,6 +93,8 @@ Angka berikut hanya **contoh khayalan**, dengan `patience=3`:
 | 4 | 0,61 | Tidak | 1 |
 | 5 | 0,62 | Tidak (hanya menyamai) | 2 |
 | 6 | 0,60 | Tidak | **3, training berhenti** |
+
+![Grafik val_accuracy terbaik di epoch 3 dan training berhenti di epoch 6](/img/deeplearning/early-stopping.svg)
 
 Perbandingannya dilakukan terhadap **nilai terbaik** sejauh ini, bukan hanya terhadap epoch sebelumnya.
 
@@ -110,7 +112,7 @@ early_stopping = tf_keras.callbacks.EarlyStopping(
 )
 ```
 
-Ini adalah **opsi tambahan**. Kode kursus memakai pengaturan bawaan.
+Ini adalah **opsi tambahan**. Kode utama di materi ini memakai pengaturan bawaan.
 
 ## Syarat agar Berfungsi
 
@@ -158,4 +160,3 @@ Pada materi berikutnya, kita akan membuat **fungsi untuk melatih model**.
 
 - [Keras: EarlyStopping](https://keras.io/api/callbacks/early_stopping/)
 - [TensorFlow: Overfit and underfit](https://www.tensorflow.org/tutorials/keras/overfit_and_underfit)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

@@ -39,6 +39,22 @@ Membuat prediksi mirip dengan cara di **Scikit-Learn**: panggil fungsi `predict(
 predictions = model.predict(val_data, verbose=1)
 ```
 
+Contoh output (angka ilustrasi):
+
+```text
+7/7 [==============================] - 1s 187ms/step
+```
+
+| Bagian | Arti |
+| --- | --- |
+| `7/7` | 7 dari 7 **batch** selesai (200 gambar ÷ 32, dibulatkan ke atas) |
+| `1s` | Total waktu sekitar 1 detik |
+| `187ms/step` | Rata-rata waktu per batch: 187 milidetik |
+
+Angka **32** adalah **batch size** (`BATCH_SIZE = 32`), yaitu jumlah gambar yang diproses sekaligus. Nilai ini kita tentukan pada materi [Mengubah Data Menjadi Batch](./18-mengubah-data-menjadi-batch.md).
+
+`predict()` tidak menampilkan `loss` atau `accuracy`, karena tugasnya hanya **menghasilkan prediksi**.
+
 | Bagian | Arti |
 | --- | --- |
 | `val_data` | **Data batch** validasi, berisi gambar dan label |
@@ -54,7 +70,7 @@ Walaupun `val_data` berisi **gambar dan label**, `predict()` hanya memakai **gam
 `val_data` juga dipakai oleh **early stopping** untuk menentukan kapan training berhenti. Karena itu, hasil pada data ini bisa **sedikit terlalu optimistis** dibandingkan data yang benar-benar baru.
 :::
 
-Dengan **GPU**, prediksi untuk 200 gambar berlangsung sangat cepat. Di video, progress bar menunjukkan sekitar **187 milidetik**. Waktu total di runtime Anda bisa berbeda, terutama jika gambar perlu dibaca dari Drive.
+Dengan **GPU**, prediksi untuk 200 gambar berlangsung sangat cepat. Sebagai contoh, progress bar menunjukkan sekitar **187 milidetik**. Waktu total di runtime Anda bisa berbeda, terutama jika gambar perlu dibaca dari Drive.
 
 ## Memahami Bentuk Output
 
@@ -81,6 +97,12 @@ predictions[0]
 len(predictions[0])  # 120
 ```
 
+Output:
+
+```text
+120
+```
+
 Sebagian besar angkanya **sangat kecil**. Setiap angka adalah **probabilitas prediksi** untuk satu ras: seberapa besar kemungkinan, menurut model, gambar tersebut termasuk ras itu.
 
 :::tip
@@ -95,6 +117,12 @@ Layer terakhir memakai **softmax**, sehingga setiap nilai berada di antara **0 d
 np.sum(predictions[0]), np.sum(predictions[1])
 ```
 
+Contoh output:
+
+```text
+(1.0, 0.99999994)
+```
+
 Hasilnya **sangat dekat dengan 1**, tetapi bisa sedikit kurang atau sedikit lebih.
 
 ### Presisi Angka Desimal
@@ -103,6 +131,12 @@ Komputer menyimpan angka desimal (*floating point*) dengan **presisi terbatas**,
 
 ```python
 0.1 + 0.2  # 0.30000000000000004
+```
+
+Output:
+
+```text
+0.30000000000000004
 ```
 
 :::caution
@@ -119,7 +153,7 @@ Layer `Dense` terakhir mengubah output **MobileNet V2** menjadi array berisi **1
 | **Binary** | `sigmoid` |
 
 :::note
-Di video disebut bahwa layer ini mengubah **1280** angka menjadi 120. Seperti dibahas pada materi **Memahami Ringkasan Model**, pada model kita inputnya adalah **1001** angka dari MobileNet V2 versi *classification*.
+MobileNet V2 sering dijelaskan menghasilkan **1280** angka sebelum diubah menjadi 120. Namun, seperti dibahas pada materi **Memahami Ringkasan Model**, pada model kita inputnya adalah **1001** angka dari MobileNet V2 versi *classification*.
 :::
 
 ## Mengubah Angka Menjadi Sesuatu yang Bisa Dipahami
@@ -136,6 +170,26 @@ print(f"Jumlah: {np.sum(predictions[index])}")
 print(f"Indeks nilai maksimum: {np.argmax(predictions[index])}")
 print(f"Label prediksi: {unique_breeds[np.argmax(predictions[index])]}")
 ```
+
+Contoh output:
+
+```text
+[2.1e-04 5.3e-05 4.7e-04 ... 1.1e-03]
+Nilai maksimum (probabilitas prediksi): 0.216...
+Jumlah: 1.0
+Indeks nilai maksimum: 17
+Label prediksi: border_terrier
+```
+
+Baris pertama adalah array berisi **120 probabilitas** (angka di dalamnya ilustrasi). Tulisan seperti `2.1e-04` adalah **notasi ilmiah**:
+
+| Tertulis | Nilai Sebenarnya | Dalam Persen |
+| --- | --- | --- |
+| `2.1e-04` | 0,00021 | 0,021% |
+| `5.3e-05` | 0,000053 | 0,0053% |
+| `1.1e-03` | 0,0011 | 0,11% |
+
+Angka setelah `e-` menunjukkan berapa posisi koma digeser ke kiri. Nilai maksimum `0.216` berarti model memberi keyakinan sekitar **21,6%** pada ras di indeks 17.
 
 | Kode | Hasil |
 | --- | --- |
@@ -154,7 +208,7 @@ flowchart LR
     B -->|unique_breeds| C[border_terrier]
 ```
 
-## Contoh Hasil dari Video
+## Contoh Hasil
 
 | | `index = 0` | `index = 42` |
 | --- | --- | --- |
@@ -208,4 +262,3 @@ Membandingkan prediksi model dengan kenyataan adalah salah satu bagian yang **pa
 - [Keras: Model training APIs](https://keras.io/api/models/model_training_apis/)
 - [Python: Floating-Point Arithmetic](https://docs.python.org/3/tutorial/floatingpoint.html)
 - [Dokumentasi NumPy: argmax](https://numpy.org/doc/stable/reference/generated/numpy.argmax.html)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

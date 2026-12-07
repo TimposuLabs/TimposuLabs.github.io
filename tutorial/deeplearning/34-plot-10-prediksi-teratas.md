@@ -43,10 +43,22 @@ Jika bingung, **tulis dan jalankan** satu per satu sebelum dijadikan fungsi.
 predictions[0].argsort()
 ```
 
+Contoh output:
+
+```text
+array([..., ..., ..., 17])
+```
+
 Karena urutannya naik, **10 indeks terakhir** adalah indeks dari **10 nilai tertinggi**:
 
 ```python
 predictions[0].argsort()[-10:]
+```
+
+Contoh output:
+
+```text
+array([..., ..., ..., ..., ..., ..., ..., ..., ..., 17])
 ```
 
 ### Membalik Urutannya
@@ -55,6 +67,12 @@ Kita ingin urutan dari **terbesar ke terkecil**. Gunakan `[::-1]`:
 
 ```python
 predictions[0].argsort()[-10:][::-1]
+```
+
+Contoh output:
+
+```text
+array([17, ..., ..., ..., ..., ..., ..., ..., ..., ...])
 ```
 
 | Irisan | Arti |
@@ -68,7 +86,7 @@ Perhatikan **titik dua**:
 - `[-10:]` menghasilkan **10 elemen**.
 - `[-10]` hanya menghasilkan **satu angka**.
 
-Jika titik duanya terlewat lalu hasilnya diiris lagi, akan muncul error **`invalid index to scalar variable`**. Kesalahan ini sempat terjadi di video.
+Jika titik duanya terlewat lalu hasilnya diiris lagi, akan muncul error **`invalid index to scalar variable`**.
 :::
 
 ### Mengambil Nilainya
@@ -79,6 +97,12 @@ top_indexes = predictions[0].argsort()[-10:][::-1]
 predictions[0][top_indexes]  # 10 nilai tertinggi
 ```
 
+Contoh output:
+
+```text
+array([0.216..., ..., ..., ..., ..., ..., ..., ..., ..., ...], dtype=float32)
+```
+
 Nilai pertama sama dengan `predictions[0].max()`.
 
 ### Mengambil Nama Rasnya
@@ -87,6 +111,12 @@ Indeks yang sama bisa dipakai pada `unique_breeds`:
 
 ```python
 unique_breeds[top_indexes]  # 10 nama ras
+```
+
+Contoh output:
+
+```text
+array(['border_terrier', ..., ...], dtype=object)
 ```
 
 :::tip
@@ -140,7 +170,7 @@ def plot_pred_conf(prediction_probabilities, labels, n=1):
 Jika label asli **tidak termasuk** 10 besar, semua batang tetap **abu-abu**.
 
 :::caution
-Perhatikan ejaan `unique_breeds` dan `"vertical"`. Di video, keduanya sempat salah ketik. Nilai `rotation` yang salah eja akan menimbulkan error.
+Perhatikan ejaan `unique_breeds` dan `"vertical"`. Keduanya rawan salah ketik. Nilai `rotation` yang salah eja akan menimbulkan error.
 :::
 
 ## Mencoba Fungsi
@@ -161,18 +191,18 @@ plot_pred_conf(prediction_probabilities=predictions,
 
 Jika batang **paling kiri berwarna hijau**, prediksinya **benar**.
 
-### Contoh di Video
+### Contoh Hasil
 
 Pada contoh `n=9`, model memprediksi **Collie**, padahal label aslinya (batang hijau) adalah **Border Collie**. Kedua nama ini terdengar mirip, tetapi di dataset merupakan **dua kelas yang berbeda**.
 
-Instruktur juga melihat ras lain di 10 besar, yaitu **Malamute**, yang pada pencarian gambar terlihat memiliki pola **hitam putih** yang mirip. Dari sini kita mulai memahami **apa yang membingungkan model**.
+Ada juga ras lain di 10 besar, yaitu **Malamute**, yang jika dicari gambarnya terlihat memiliki pola **hitam putih** yang mirip. Dari sini kita mulai memahami **apa yang membingungkan model**.
 
 :::info
 Penjelasan tentang kemiripan warna hanyalah **dugaan** berdasarkan pengamatan. Kita tidak bisa memastikan ciri yang digunakan model hanya dari hal tersebut.
 :::
 
 :::note
-Hasil Anda **bisa berbeda** dari video.
+Hasil Anda **bisa berbeda** dari contoh ini.
 :::
 
 ## Top-1 dan Top-5 Accuracy
@@ -205,6 +235,14 @@ for k in [1, 5, 10]:
     print(f"Top-{k} accuracy: {top_k_accuracy(predictions, val_labels, k):.1%}")
 ```
 
+Contoh output:
+
+```text
+Top-1 accuracy: ...%
+Top-5 accuracy: ...%
+Top-10 accuracy: ...%
+```
+
 ## Langkah Selanjutnya
 
 Sekarang kita punya **dua fungsi visualisasi**. Pada materi berikutnya, keduanya akan **digabungkan**: **gambar** di sisi kiri dan **10 prediksi teratas** di sisi kanan, untuk beberapa gambar sekaligus.
@@ -235,4 +273,3 @@ flowchart LR
 - [Dokumentasi NumPy: argsort](https://numpy.org/doc/stable/reference/generated/numpy.argsort.html)
 - [Dokumentasi NumPy: isin](https://numpy.org/doc/stable/reference/generated/numpy.isin.html)
 - [Dokumentasi Matplotlib: bar](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.bar.html)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

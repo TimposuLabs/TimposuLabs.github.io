@@ -114,7 +114,7 @@ def create_tensorboard_callback():
 ```
 
 :::caution
-Karena model kita dibuat dengan **`tf_keras`**, callback-nya juga harus dari **`tf_keras`**. Video memakai `tf.keras.callbacks.TensorBoard`, yang pada TensorFlow baru merujuk ke **Keras 3**. Jangan mencampur keduanya.
+Karena model kita dibuat dengan **`tf_keras`**, callback-nya juga harus dari **`tf_keras`**. Hindari `tf.keras.callbacks.TensorBoard`, yang pada TensorFlow baru merujuk ke **Keras 3**. Jangan mencampur keduanya.
 :::
 
 ### Memahami Kodenya
@@ -162,6 +162,12 @@ Callback ini mencatat berbagai informasi untuk divisualisasikan, antara lain:
 ```python
 tensorboard_callback = create_tensorboard_callback()
 print(tensorboard_callback.log_dir)
+```
+
+Contoh output:
+
+```text
+drive/MyDrive/Dog Vision/logs/<tanggal-waktu>
 ```
 
 Callback ini nantinya diberikan ke `fit()` lewat argumen `callbacks`. Gambaran singkatnya:
@@ -214,4 +220,3 @@ Pada materi berikutnya, kita akan membuat **callback early stopping**. Setelah i
 - [Keras: Callbacks](https://keras.io/api/callbacks/)
 - [TensorBoard di notebook](https://www.tensorflow.org/tensorboard/tensorboard_in_notebooks)
 - [Dokumentasi Python: strftime](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

@@ -7,6 +7,8 @@ Kita sudah punya `process_image()` untuk mengubah gambar menjadi tensor, dan `ge
 
 Sekarang kita buat fungsi untuk mengubah **seluruh data** menjadi **batch berukuran 32**.
 
+Angka **32** adalah **batch size**, yaitu jumlah gambar dalam satu batch. Alasan memilih nilai ini dibahas pada materi [Mengubah Data Menjadi Batch](./18-mengubah-data-menjadi-batch.md). Di kode, nilainya disimpan dalam variabel `BATCH_SIZE`.
+
 ```markdown
 Sekarang kita punya cara mengubah data menjadi tuple tensor: (gambar, label).
 Selanjutnya, kita buat fungsi untuk mengubah semua data (X dan y) menjadi batch.
@@ -128,7 +130,7 @@ Perhatikan **tanda kurung ganda** pada data berlabel. `X` dan `y` diberikan seba
 | Test | `process_image` | `gambar` |
 
 :::caution
-Kesalahan yang mudah terjadi, dan juga sempat terjadi di video, adalah memakai `process_image` untuk **data validasi**. Data validasi **punya label**, jadi harus menggunakan `get_image_label`. Fungsi `process_image` hanya untuk data **tanpa label**.
+Kesalahan yang mudah terjadi adalah memakai `process_image` untuk **data validasi**. Data validasi **punya label**, jadi harus menggunakan `get_image_label`. Fungsi `process_image` hanya untuk data **tanpa label**.
 :::
 
 ### `batch()`
@@ -249,4 +251,3 @@ Konsep batch masih sulit dibayangkan hanya dari output seperti di atas. Karena i
 - [TensorFlow: tf.data](https://www.tensorflow.org/guide/data)
 - [Dokumentasi TensorFlow: tf.data.Dataset](https://www.tensorflow.org/api_docs/python/tf/data/Dataset)
 - [TensorFlow: Load and preprocess images](https://www.tensorflow.org/tutorials/load_data/images)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

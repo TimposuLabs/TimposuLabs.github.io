@@ -79,19 +79,29 @@ print(f"GPU       : {waktu_gpu:.2f} detik")
 print(f"Percepatan: {waktu_cpu / waktu_gpu:.1f}x")
 ```
 
+Contoh output:
+
+```text
+CPU       : 3.40 detik
+GPU       : 0.11 detik
+Percepatan: 30.9x
+```
+
 :::caution
 Jalankan kode ini hanya jika **GPU sudah aktif**.
 :::
 
 | Bagian Kode | Fungsi |
 | --- | --- |
+| `tf.random.normal((100, 100, 100, 3))` | Membuat 100 gambar acak berukuran 100 x 100 dengan 3 channel |
+| `Conv2D(32, 7)` | Layer konvolusi dengan **32 filter** berukuran 7 x 7. Angka 32 di sini **bukan batch size** |
 | `tf.device("/cpu:0")` | Menjalankan operasi di CPU |
 | `tf.device("/device:GPU:0")` | Menjalankan operasi di GPU pertama |
 | `timeit.timeit(..., number=10)` | Mengukur total waktu untuk 10 kali eksekusi |
 
-## Hasil pada Video
+## Contoh Hasil
 
-Pada notebook contoh yang dijalankan di video kursus, hasilnya kira-kira:
+Sebagai contoh, hasilnya kira-kira:
 
 | Perangkat | Waktu |
 | --- | --- |
@@ -107,7 +117,7 @@ Angka Anda **bisa berbeda**. Hasilnya tergantung jenis GPU dan CPU yang diberika
 
 Saat menemukan notebook tutorial di Colab, jangan hanya dibaca. **Hubungkan ke runtime, jalankan kodenya**, lalu amati hasilnya.
 
-> **If in doubt, run the code.**
+> **Mencoba langsung adalah cara terbaik untuk memahami kode.**
 
 Setelah melihat kemampuan GPU, kita kembali ke notebook **Dog Vision** dan menggunakannya di project.
 
@@ -122,11 +132,10 @@ Setelah melihat kemampuan GPU, kita kembali ke notebook **Dog Vision** dan mengg
 - Notebook Colab **mudah dibagikan** dan dicoba.
 - GPU perlu diaktifkan pada **setiap notebook** yang membutuhkannya.
 - `tf.device()` digunakan untuk memilih perangkat komputasi.
-- Pada contoh di video, GPU sekitar **30 kali lebih cepat** daripada CPU.
+- Pada contoh tadi, GPU sekitar **30 kali lebih cepat** daripada CPU.
 - Besarnya percepatan **bergantung pada perangkat dan operasinya**.
 
 ## Referensi
 
 - [Colab: TensorFlow with GPU](https://colab.research.google.com/notebooks/gpu.ipynb)
 - [TensorFlow: Menggunakan GPU](https://www.tensorflow.org/guide/gpu)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

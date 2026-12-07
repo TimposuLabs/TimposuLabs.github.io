@@ -185,4 +185,3 @@ Kita akan mempelajari konsep dan kode sekaligus melalui project. Jika menemui ke
 - [Dokumentasi TensorFlow](https://www.tensorflow.org/)
 - [Google Colab](https://colab.research.google.com/)
 - [Kaggle: Dog Breed Identification](https://www.kaggle.com/c/dog-breed-identification)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

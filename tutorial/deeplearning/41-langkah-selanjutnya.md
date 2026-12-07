@@ -163,9 +163,9 @@ Tim TensorFlow juga mengumpulkan banyak **sumber belajar** Machine Learning di s
 
 ## Jika Ragu, Jalankan Kodenya
 
-Saat menemukan contoh yang terlihat **terlalu rumit**, ingat:
+Saat menemukan contoh yang terlihat **terlalu rumit**, jangan langsung menyerah.
 
-> **If in doubt, run the code.**
+> **Jalankan dulu, lalu pelajari bagian demi bagian.**
 
 Cobalah **mereproduksi** apa yang Anda lihat. Itu cara terbaik untuk praktik langsung dan membangun pengetahuan sendiri.
 
@@ -193,4 +193,3 @@ Tidak ada orang yang sejak awal tahu cara mengerjakan semuanya. Lama-kelamaan, k
 - [Dokumentasi tf.image](https://www.tensorflow.org/api_docs/python/tf/image)
 - [Keras Applications](https://keras.io/api/applications/)
 - [Sumber belajar TensorFlow](https://www.tensorflow.org/resources/learn-ml)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

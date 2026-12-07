@@ -99,7 +99,7 @@ Dengan cara ini, nilainya tetap sesuai jika daftar kelasnya berubah.
 
 Untuk **setiap gambar**, model diharapkan menghasilkan **array sepanjang 120**. Setiap posisi mewakili satu ras, sesuai urutan di `unique_breeds`. Harapannya, nilai pada posisi **ras yang benar** adalah yang paling menonjol.
 
-Contoh khayalan yang disederhanakan menjadi 5 ras:
+Ilustrasi yang disederhanakan menjadi 5 ras:
 
 | Posisi | 0 | 1 | **2** | 3 | 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -108,7 +108,7 @@ Contoh khayalan yang disederhanakan menjadi 5 ras:
 Pada contoh ini, prediksinya adalah ras di **posisi 2**.
 
 :::note
-Untuk **satu gambar**, panjang output-nya 120. Untuk **satu batch berisi 32 gambar**, shape-nya menjadi `(32, 120)`.
+Untuk **satu gambar**, panjang output-nya 120. Untuk **satu batch berisi 32 gambar**, shape-nya menjadi `(32, 120)`. Angka **32** adalah **batch size** (`BATCH_SIZE = 32`) yang kita tentukan pada materi [Mengubah Data Menjadi Batch](./18-mengubah-data-menjadi-batch.md), sedangkan **120** adalah jumlah ras.
 :::
 
 ## Menentukan URL Model
@@ -129,7 +129,7 @@ Beberapa hal yang bisa diperhatikan saat melihat sebuah model:
 - Apa **lisensi** penggunaannya?
 
 :::note
-Koleksi model **TensorFlow Hub** sudah dipindahkan ke **Kaggle Models**, sehingga tautan lama `tfhub.dev` bisa mengarah ke sana. Tampilannya mungkin berbeda dari yang ada di video.
+Koleksi model **TensorFlow Hub** sudah dipindahkan ke **Kaggle Models**, sehingga tautan lama `tfhub.dev` bisa mengarah ke sana. Tampilannya juga bisa berubah dari waktu ke waktu.
 :::
 
 ## Kode Lengkap
@@ -143,6 +143,13 @@ OUTPUT_SHAPE = len(unique_breeds)
 
 print("Input shape :", INPUT_SHAPE)
 print("Output shape:", OUTPUT_SHAPE)
+```
+
+Output:
+
+```text
+Input shape : [None, 224, 224, 3]
+Output shape: 120
 ```
 
 `MODEL_URL` akan ditambahkan setelah model dipilih.
@@ -166,4 +173,3 @@ print("Output shape:", OUTPUT_SHAPE)
 
 - [TensorFlow Hub](https://www.tensorflow.org/hub)
 - [Kaggle Models](https://www.kaggle.com/models)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

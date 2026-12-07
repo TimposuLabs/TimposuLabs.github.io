@@ -79,7 +79,7 @@ Langkah **build** juga dicontohkan pada halaman model **MobileNet V2** di Tensor
 ## Perhatikan Versi Keras
 
 :::caution Penting untuk Colab saat ini
-Video kursus menggunakan `tf.keras` bawaan TensorFlow 2.x yang lama. Pada **TensorFlow 2.16 ke atas**, `tf.keras` adalah **Keras 3**, dan `hub.KerasLayer` **tidak bisa langsung digunakan** di dalamnya.
+Banyak contoh kode lama menggunakan `tf.keras` bawaan TensorFlow 2.x versi lama. Pada **TensorFlow 2.16 ke atas**, `tf.keras` adalah **Keras 3**, dan `hub.KerasLayer` **tidak bisa langsung digunakan** di dalamnya.
 
 Karena itu, kode di bawah memakai **`tf_keras`**, yaitu Keras 2.
 :::
@@ -98,7 +98,7 @@ Jika muncul `ModuleNotFoundError`, instal terlebih dahulu:
 !pip install tf_keras
 ```
 
-| Kode di Video | Kode di Materi Ini |
+| Kode Lama | Kode di Materi Ini |
 | --- | --- |
 | `tf.keras.Sequential` | `tf_keras.Sequential` |
 | `tf.keras.layers.Dense` | `tf_keras.layers.Dense` |
@@ -154,7 +154,7 @@ Tidak masalah jika istilah berikut belum dipahami. Semuanya akan **dibahas pada 
 | `accuracy` | **Metrik** evaluasi |
 
 :::note
-Di video, layer pertama disebut **input layer**. Sebenarnya `hub.KerasLayer` ini memuat **seluruh model MobileNet V2** yang terdiri dari banyak layer. Bagi model kita, ia diperlakukan sebagai **satu layer** pertama.
+Layer pertama sering disebut **input layer**. Sebenarnya `hub.KerasLayer` ini memuat **seluruh model MobileNet V2** yang terdiri dari banyak layer. Bagi model kita, ia diperlakukan sebagai **satu layer** pertama.
 :::
 
 :::tip
@@ -178,7 +178,7 @@ Pada bagian bawah ringkasan ada jumlah parameter yang **trainable** dan **non-tr
 
 ## Jika Muncul Error
 
-Menemui error adalah hal yang **wajar**. Di video, ada kesalahan penulisan yang perlu diperbaiki.
+Menemui error adalah hal yang **wajar**. Periksa beberapa penyebab umum berikut.
 
 | Penyebab Umum | Perbaikan |
 | --- | --- |
@@ -212,4 +212,3 @@ Menemui error adalah hal yang **wajar**. Di video, ada kesalahan penulisan yang 
 - [Keras: Sequential model](https://keras.io/guides/sequential_model/)
 - [Keras: Functional API](https://keras.io/guides/functional_api/)
 - [TensorFlow Hub](https://www.tensorflow.org/hub)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

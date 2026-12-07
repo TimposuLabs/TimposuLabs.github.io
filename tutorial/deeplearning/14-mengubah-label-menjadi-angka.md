@@ -25,6 +25,16 @@ labels = labels_csv["breed"]
 labels
 ```
 
+Contoh output:
+
+```text
+0        boston_bull
+1                ...
+2           pekinese
+            ...
+Name: breed, Length: 10222, dtype: object
+```
+
 Ubah menjadi **array NumPy**:
 
 ```python
@@ -34,6 +44,13 @@ labels = labels_csv["breed"].to_numpy()
 
 print(labels)
 print(len(labels))  # 10222
+```
+
+Contoh output:
+
+```text
+['boston_bull' ... 'pekinese' ...]
+10222
 ```
 
 Ada beberapa cara lain, misalnya dengan `np.array()`:
@@ -55,6 +72,12 @@ if len(labels) == len(filenames):
     print("Jumlah label sesuai dengan jumlah path.")
 else:
     print("Jumlah label tidak sesuai dengan jumlah path. Periksa folder data.")
+```
+
+Output:
+
+```text
+Jumlah label sesuai dengan jumlah path.
 ```
 
 :::note
@@ -86,6 +109,15 @@ print(len(unique_breeds))  # 120
 unique_breeds[:10]
 ```
 
+Output:
+
+```text
+120
+array(['affenpinscher', 'afghan_hound', 'african_hunting_dog', 'airedale',
+       'american_staffordshire_terrier', 'appenzeller',
+       'australian_terrier', 'basenji', 'basset', 'beagle'], dtype=object)
+```
+
 Hasilnya berisi **120 ras**, sesuai dengan jumlah kelas pada project ini.
 
 :::note
@@ -102,12 +134,19 @@ print(labels[0])
 labels[0] == unique_breeds
 ```
 
+Contoh output:
+
+```text
+boston_bull
+array([False False False ... False False False])
+```
+
 NumPy membandingkan label tersebut dengan setiap elemen satu per satu. Hasilnya adalah array berisi **120 nilai boolean**:
 
 - `False` di posisi yang **tidak cocok**,
 - `True` di **satu-satunya** posisi yang cocok.
 
-Pada contoh di video, `labels[0]` adalah **Boston Bull**, dan nilai `True` berada di **indeks 19**.
+Pada contoh ini, `labels[0]` adalah **Boston Bull**, dan nilai `True` berada di **indeks 19**.
 
 ## Menerapkan ke Semua Label
 
@@ -118,6 +157,14 @@ boolean_labels = [label == unique_breeds for label in labels]
 
 print(len(boolean_labels))  # 10222
 boolean_labels[:2]
+```
+
+Contoh output:
+
+```text
+10222
+[array([False False False ... False False False]),
+ array([False False False ... False False False])]
 ```
 
 Sekarang ada **10.222 array boolean**, dan masing-masing berisi **120 nilai**.
@@ -141,6 +188,15 @@ print(boolean_labels[0].argmax())                 # posisi True di array boolean
 print(boolean_labels[0].astype(int))              # array berisi 0 dan 1
 ```
 
+Contoh output:
+
+```text
+boston_bull
+19
+19
+[0 0 0 ... 0 0 0]
+```
+
 | Kode | Fungsi |
 | --- | --- |
 | `np.where(...)` | Mencari **indeks** yang memenuhi kondisi |
@@ -157,7 +213,7 @@ Indeks dimulai dari **0**, jadi indeks 19 adalah elemen **ke-20**.
 
 Format dengan **satu angka 1** dan sisanya **0** disebut **one-hot encoding**.
 
-Gambaran sederhana dengan 5 kelas khayalan:
+Ilustrasi sederhana dengan 5 kelas:
 
 | Label | Kelas 0 | Kelas 1 | Kelas 2 | Kelas 3 | Kelas 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -178,7 +234,14 @@ print(labels[2])
 print(boolean_labels[2].astype(int))
 ```
 
-Di video, label ini adalah **Pekinese**, dengan angka 1 berada di posisi ras tersebut.
+Contoh output:
+
+```text
+pekinese
+[0 0 0 ... 0 0 0]
+```
+
+Pada contoh ini, label tersebut adalah **Pekinese**, dengan angka 1 berada di posisi ras tersebut.
 
 ## Posisi Kita Sekarang
 
@@ -219,4 +282,3 @@ flowchart LR
 - [Dokumentasi NumPy: unique](https://numpy.org/doc/stable/reference/generated/numpy.unique.html)
 - [Dokumentasi NumPy: where](https://numpy.org/doc/stable/reference/generated/numpy.where.html)
 - [Dokumentasi pandas: to_numpy](https://pandas.pydata.org/docs/reference/api/pandas.Series.to_numpy.html)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

@@ -6,7 +6,7 @@ title: "Memeriksa Hasil Ekstraksi"
 Pada materi sebelumnya kita menjalankan perintah `unzip`. Sekarang kita periksa **hasil ekstraksinya** di Google Drive.
 
 :::info
-Lama proses ekstraksi bisa berbeda-beda, antara lain tergantung **jumlah dan ukuran file**. Sebagai gambaran, pada contoh di kursus, proses ini memakan waktu sekitar **5 menit**.
+Lama proses ekstraksi bisa berbeda-beda, antara lain tergantung **jumlah dan ukuran file**. Sebagai gambaran, proses ini bisa memakan waktu sekitar **5 menit**.
 :::
 
 ## Struktur Folder Project
@@ -91,4 +91,3 @@ Data sudah **tersedia**, tetapi belum siap untuk melatih model. Gambar masih per
 
 - [Kaggle: Data Dog Breed Identification](https://www.kaggle.com/c/dog-breed-identification/data)
 - [Dokumentasi Kaggle API](https://www.kaggle.com/docs/api)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

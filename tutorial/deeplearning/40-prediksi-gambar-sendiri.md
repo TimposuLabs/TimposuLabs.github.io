@@ -36,7 +36,7 @@ Foto kita **tidak punya label**, karena label itulah yang ingin dicari. Maka dip
 ## Langkah 1: Menyiapkan Foto
 
 1. Buat folder **`my-dog-photos`** di dalam folder **Dog Vision**.
-2. Unggah beberapa foto anjing ke folder tersebut. Di video, dipakai **tiga foto**.
+2. Unggah beberapa foto anjing ke folder tersebut. Pada contoh ini dipakai **tiga foto**.
 
 :::caution Format foto
 Fungsi `process_image()` kita memakai `decode_jpeg`, jadi gunakan foto berformat **JPG/JPEG**. Mengganti nama ekstensi saja **tidak mengubah format** file. Format seperti **HEIC** atau **PNG** perlu dikonversi dahulu.
@@ -55,9 +55,17 @@ custom_image_paths = [custom_path + fname
 custom_image_paths
 ```
 
+Contoh output:
+
+```text
+['drive/MyDrive/Dog Vision/my-dog-photos/<foto-1>.jpg',
+ 'drive/MyDrive/Dog Vision/my-dog-photos/<foto-2>.jpg',
+ 'drive/MyDrive/Dog Vision/my-dog-photos/<foto-3>.jpg']
+```
+
 ### Jika Hasilnya List Kosong
 
-Di video, hasil pertamanya **list kosong**. Penyebabnya sederhana: **foto belum diunggah** ke folder tersebut. 😄
+Penyebab yang paling sederhana: **foto belum diunggah** ke folder tersebut. 😄
 
 | Periksa | Keterangan |
 | --- | --- |
@@ -83,6 +91,12 @@ custom_preds = loaded_full_model.predict(custom_data)
 custom_preds.shape
 ```
 
+Contoh output:
+
+```text
+(3, 120)
+```
+
 :::info Tebak dulu
 Berapa shape hasilnya untuk tiga foto?
 :::
@@ -97,6 +111,12 @@ custom_pred_labels = [get_pred_label(custom_preds[i])
                       for i in range(len(custom_preds))]
 
 custom_pred_labels
+```
+
+Contoh output:
+
+```text
+['lakeland_terrier', 'golden_retriever', 'labrador_retriever']
 ```
 
 ## Langkah 5: Mengambil Gambar dari Batch
@@ -143,9 +163,9 @@ plt.subplot(jumlah_baris, jumlah_kolom, i + 1)
 ```
 :::
 
-## Hasil di Video
+## Contoh Hasil
 
-Instruktur memakai foto anjing miliknya sendiri:
+Contoh hasil dengan tiga foto anjing:
 
 | Foto | Prediksi Model | Catatan |
 | --- | --- | --- |
@@ -170,6 +190,14 @@ for path, pred in zip(custom_image_paths, custom_preds):
     top3 = pred.argsort()[-3:][::-1]
     hasil = ", ".join(f"{unique_breeds[i]} {pred[i]:.0%}" for i in top3)
     print(f"{os.path.basename(path)}: {hasil}")
+```
+
+Contoh output:
+
+```text
+<foto-1>.jpg: lakeland_terrier ...%, <ras> ...%, <ras> ...%
+<foto-2>.jpg: golden_retriever ...%, <ras> ...%, <ras> ...%
+<foto-3>.jpg: labrador_retriever ...%, <ras> ...%, <ras> ...%
 ```
 
 :::tip Bagikan hasilnya
@@ -266,4 +294,3 @@ Masih ada **banyak peningkatan** yang bisa dilakukan, dan pengembangan lanjutan 
 
 - [TensorFlow: Transfer learning](https://www.tensorflow.org/tutorials/images/transfer_learning)
 - [TensorFlow: Load and preprocess images](https://www.tensorflow.org/tutorials/load_data/images)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

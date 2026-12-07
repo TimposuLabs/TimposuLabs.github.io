@@ -48,6 +48,16 @@ Nama kolomnya adalah `id`, ditambah semua nama ras:
 ["id"] + list(unique_breeds)
 ```
 
+Output:
+
+```text
+['id',
+ 'affenpinscher',
+ 'afghan_hound',
+ 'african_hunting_dog',
+ ...]
+```
+
 `unique_breeds` adalah **array NumPy**, jadi diubah menjadi **list** dengan `list()` sebelum digabungkan.
 
 ```python
@@ -103,7 +113,7 @@ preds_df.head()
 | `os.path.splitext()[0]` | Membuang **ekstensi** |
 
 :::caution Hati-hati dengan urutan
-Di video, id dibuat dengan memanggil **`os.listdir(test_path)`** lagi. Urutan `os.listdir()` **tidak dijamin**. Jika urutannya berbeda dari saat prediksi, **id akan tertukar** dengan probabilitas gambar lain, **tanpa error**. Akibatnya, skor submission menjadi sangat buruk.
+Hindari membuat id dengan memanggil **`os.listdir(test_path)`** lagi. Urutan `os.listdir()` **tidak dijamin**. Jika urutannya berbeda dari saat prediksi, **id akan tertukar** dengan probabilitas gambar lain, **tanpa error**. Akibatnya, skor submission menjadi sangat buruk.
 :::
 
 ## Langkah 3: Mengisi Probabilitas
@@ -132,6 +142,15 @@ print("Himpunan id sama  :", set(preds_df["id"]) == set(sample["id"]))
 print("Jumlah per baris  :", preds_df[list(unique_breeds)].sum(axis=1).head().tolist())
 ```
 
+Contoh output:
+
+```text
+(10357, 121)
+Kolom sama        : True
+Himpunan id sama  : True
+Jumlah per baris  : [1.0..., 1.0..., 1.0..., 1.0..., 1.0...]
+```
+
 Kedua perbandingan seharusnya menghasilkan `True`, dan jumlah probabilitas per baris mendekati **1**.
 
 ## Langkah 4: Ekspor ke CSV
@@ -153,7 +172,7 @@ Beri nama file yang **informatif**, misalnya memuat nomor submission dan nama mo
 ## Hati-hati Membuka Folder Besar
 
 :::caution
-**Jangan membuka** folder berisi ribuan file, seperti `test` atau `train`, di panel **Files** Colab. Tampilannya bisa **membeku**. Di video, instruktur sampai harus **memuat ulang** halaman Colab.
+**Jangan membuka** folder berisi ribuan file, seperti `test` atau `train`, di panel **Files** Colab. Tampilannya bisa **membeku**. Jika itu terjadi, **muat ulang** halaman Colab.
 :::
 
 ## Mengunduh CSV
@@ -162,7 +181,7 @@ Beri nama file yang **informatif**, misalnya memuat nomor submission dan nama mo
 2. Cari file CSV di folder **Dog Vision**. Jika belum muncul, klik **Refresh**.
 3. Klik kanan file, lalu pilih **Download**.
 
-Di video, ukurannya sekitar **30 MB**. File ini juga bisa diunduh lewat Google Drive.
+Ukurannya sekitar **30 MB**. File ini juga bisa diunduh lewat Google Drive.
 
 ## Mengirim ke Kaggle
 
@@ -173,7 +192,7 @@ Di video, ukurannya sekitar **30 MB**. File ini juga bisa diunduh lewat Google D
 5. Kirim, lalu tunggu Kaggle memberi **skor**.
 
 :::note
-Tombol dan menu Kaggle bisa berbeda dari yang ada di video. Ikuti juga **aturan kompetisi** yang berlaku.
+Tombol dan menu Kaggle bisa berubah dari waktu ke waktu. Ikuti juga **aturan kompetisi** yang berlaku.
 :::
 
 ## Memahami Skor
@@ -181,7 +200,7 @@ Tombol dan menu Kaggle bisa berbeda dari yang ada di video. Ikuti juga **aturan 
 Skornya adalah **Multiclass Log Loss**, jadi **semakin kecil semakin baik**.
 
 :::info Soal leaderboard
-Di video, instruktur melihat ada peserta dengan skor **0** di leaderboard dan menyatakan **sangat meragukannya**. Skor pada kompetisi seperti ini bisa **diakali**.
+Jika ada peserta dengan skor **0** di leaderboard, skor tersebut **patut diragukan**. Skor pada kompetisi seperti ini bisa **diakali**.
 :::
 
 ### Fokus pada Skor Sendiri
@@ -229,4 +248,3 @@ Tujuan awal kita sebenarnya adalah **mengenali ras anjing dari foto yang kita am
 - [Dokumentasi pandas: to_csv](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_csv.html)
 - [Dokumentasi Python: os.path](https://docs.python.org/3/library/os.path.html)
 - [Kaggle: Evaluation Dog Breed Identification](https://www.kaggle.com/c/dog-breed-identification/overview/evaluation)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

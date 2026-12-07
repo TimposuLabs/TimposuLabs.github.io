@@ -121,6 +121,12 @@ import os
 gambar = [f for f in os.listdir("drive/MyDrive/Dog Vision/train") if f.endswith(".jpg")]
 print(len(gambar))
 ```
+
+Output:
+
+```text
+10222
+```
 :::
 
 ## Menggunakan Judul sebagai Navigasi
@@ -147,6 +153,12 @@ import tensorflow as tf
 print("Versi TensorFlow:", tf.__version__)
 ```
 
+Contoh output:
+
+```text
+Versi TensorFlow: 2.x.x
+```
+
 Perhatikan `__version__` menggunakan **dua garis bawah** di depan dan **dua** di belakang.
 
 :::tip
@@ -162,7 +174,7 @@ Jika diminta memulai ulang, buka menu **Runtime**, lalu pilih **Restart session*
 Project ini membutuhkan **TensorFlow 2.x**. Pastikan angka versinya diawali dengan `2`.
 
 :::note
-Saat video kursus direkam, Colab masih menggunakan **TensorFlow 1.15** secara bawaan, sehingga muncul pesan bahwa versi bawaannya akan beralih ke 2.x. Colab saat ini sudah menggunakan TensorFlow 2.x. Jika versi Anda sudah 2.x, Anda tidak memerlukan trik untuk mengganti versi.
+Pada versi lama, Colab masih menggunakan **TensorFlow 1.15** secara bawaan, sehingga muncul pesan bahwa versi bawaannya akan beralih ke 2.x. Colab saat ini sudah menggunakan TensorFlow 2.x. Jika versi Anda sudah 2.x, Anda tidak memerlukan trik untuk mengganti versi.
 :::
 
 ## Import TensorFlow Hub
@@ -173,6 +185,12 @@ Kita juga akan menggunakan **TensorFlow Hub** untuk memilih model *pre-trained*:
 import tensorflow_hub as hub
 
 print("Versi TensorFlow Hub:", hub.__version__)
+```
+
+Contoh output:
+
+```text
+Versi TensorFlow Hub: 0.x.x
 ```
 
 :::caution
@@ -200,4 +218,3 @@ print("Versi TensorFlow Hub:", hub.__version__)
 - [Kaggle: Evaluation Dog Breed Identification](https://www.kaggle.com/c/dog-breed-identification/overview/evaluation)
 - [Dokumentasi TensorFlow](https://www.tensorflow.org/)
 - [TensorFlow Hub](https://www.tensorflow.org/hub)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).

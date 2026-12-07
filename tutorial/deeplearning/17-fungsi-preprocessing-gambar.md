@@ -48,6 +48,12 @@ tensor = tf.io.read_file(filenames[26])
 tensor
 ```
 
+Contoh output:
+
+```text
+<tf.Tensor: shape=(), dtype=string, numpy=b'\xff\xd8\xff\xe0\x00\x10JFIF...'>
+```
+
 Hasilnya adalah tensor bertipe **`string`** dengan `shape=()`. Isinya deretan karakter yang sulit dibaca, yaitu **byte mentah** file JPEG. Pada tahap ini, isinya **belum** berupa nilai piksel.
 
 ### Langkah 2: Decode JPEG
@@ -56,6 +62,24 @@ Hasilnya adalah tensor bertipe **`string`** dengan `shape=()`. Isinya deretan ka
 tensor = tf.image.decode_jpeg(tensor, channels=3)
 tensor
 ```
+
+Contoh output:
+
+```text
+<tf.Tensor: shape=(tinggi, lebar, 3), dtype=uint8, numpy=
+array([[[204, 153, 102],
+        ...]], dtype=uint8)>
+```
+
+Cara membaca tampilan sebuah tensor:
+
+| Bagian | Arti |
+| --- | --- |
+| `tf.Tensor` | Objeknya adalah tensor TensorFlow |
+| `shape` | **Ukuran** tiap dimensi. `tinggi` dan `lebar` akan tampil sebagai angka, berbeda untuk tiap gambar |
+| `dtype=uint8` | **Tipe data**: bilangan bulat 0 sampai 255 |
+| `numpy=array(...)` | **Isi** tensor |
+| `[204, 153, 102]` | Satu **piksel**: merah 204, hijau 153, biru 102 (angka ilustrasi) |
 
 | Argumen | Arti |
 | --- | --- |
@@ -72,6 +96,16 @@ TensorFlow juga menyediakan decoder untuk format lain, misalnya `tf.image.decode
 tensor = tf.image.convert_image_dtype(tensor, tf.float32)
 tensor
 ```
+
+Contoh output:
+
+```text
+<tf.Tensor: shape=(tinggi, lebar, 3), dtype=float32, numpy=
+array([[[0.8, 0.6, 0.4],
+        ...]], dtype=float32)>
+```
+
+Piksel ilustrasi tadi, `[204, 153, 102]`, berubah menjadi `[0.8, 0.6, 0.4]` karena setiap nilai dibagi 255.
 
 Fungsi ini mengubah tipe data menjadi `float32` sekaligus **menskalakan nilai** dari **0–255** menjadi **0–1**. **Shape** gambarnya tetap sama.
 
@@ -146,6 +180,15 @@ print("Minimum  :", tf.reduce_min(hasil).numpy())
 print("Maksimum :", tf.reduce_max(hasil).numpy())
 ```
 
+Contoh output:
+
+```text
+Shape    : (224, 224, 3)
+Tipe data: <dtype: 'float32'>
+Minimum  : 0.0
+Maksimum : 1.0
+```
+
 Hasil yang diharapkan: shape `(224, 224, 3)`, tipe `float32`, dan seluruh nilainya berada di antara **0 dan 1**.
 
 ### Menampilkan Hasilnya
@@ -202,4 +245,3 @@ flowchart LR
 - [TensorFlow: Load and preprocess images](https://www.tensorflow.org/tutorials/load_data/images)
 - [Dokumentasi TensorFlow: tf.io.read_file](https://www.tensorflow.org/api_docs/python/tf/io/read_file)
 - [Dokumentasi TensorFlow: tf.image](https://www.tensorflow.org/api_docs/python/tf/image)
-- Rangkuman ini disusun dari catatan belajar kursus *Complete A.I. & Machine Learning, Data Science Bootcamp* (Udemy).
