@@ -177,11 +177,15 @@ Coba juga nilai `n` yang lain, misalnya `1` atau `77`.
 
 ## Contoh Hasil
 
-| Hasil | Penjelasan |
+![Gambar anjing dengan judul merah: sealyham_terrier 10% (english_foxhound)](/img/deeplearning/hasil-plot-pred.png)
+
+| Bagian Judul | Arti |
 | --- | --- |
-| **Benar** | Sebuah gambar diprediksi sebagai **Scotch Terrier** dengan keyakinan sekitar **68%** |
-| **Salah** (`n=42`) | Diprediksi **Walker Hound** sekitar **76%**, padahal aslinya **English Foxhound** |
-| **Benar** (`n=77`) | Diprediksi benar sebagai **Groenendael** dengan keyakinan sekitar **96%** |
+| `sealyham_terrier` | **Prediksi** model |
+| `10%` | **Probabilitas** prediksi tertinggi |
+| `(english_foxhound)` | **Label asli** |
+
+Judulnya **merah**, artinya prediksi **salah**. Model memilih **Sealyham Terrier** dengan keyakinan hanya sekitar **10%**, padahal label aslinya **English Foxhound**.
 
 :::note
 Hasil Anda **bisa berbeda**, karena setiap training menghasilkan model yang tidak persis sama.
@@ -189,13 +193,13 @@ Hasil Anda **bisa berbeda**, karena setiap training menghasilkan model yang tida
 
 ### Belajar dari Kesalahan Model
 
-Pada gambar ke-42, model **cukup yakin**, tetapi **salah**. Jika dicari gambarnya, **Walker Hound** dan **English Foxhound** memang **tampak mirip**, misalnya pada pola warna hitam di punggungnya. Dari sini kita bisa memperkirakan **mengapa model keliru**.
+Pada gambar ke-42, model **salah** dan **tidak yakin** (hanya sekitar 10%). Ini wajar, karena model baru dilatih dengan **subset 1.000 gambar**. Memeriksa contoh yang salah membantu kita menduga **mengapa model keliru**, misalnya karena ada ras yang **tampak mirip** atau karena datanya masih sedikit.
 
 :::info
-Penjelasan kemiripan tersebut adalah **dugaan** dari pengamatan visual. Kita tidak bisa memastikan ciri apa yang sebenarnya dipakai model hanya dari satu gambar.
+Dugaan tersebut berasal dari pengamatan visual. Kita tidak bisa memastikan ciri apa yang sebenarnya dipakai model hanya dari satu gambar.
 :::
 
-Contoh ini juga mengingatkan bahwa **keyakinan tinggi tidak menjamin jawaban benar**.
+Pada model yang sudah **sangat yakin**, kesalahan seperti ini tetap bisa terjadi. **Keyakinan tinggi tidak menjamin jawaban benar**.
 
 ## Pencapaian Kita
 
