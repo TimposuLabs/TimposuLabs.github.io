@@ -36,7 +36,7 @@ Foto kita **tidak punya label**, karena label itulah yang ingin dicari. Maka dip
 ## Langkah 1: Menyiapkan Foto
 
 1. Buat folder **`my-dog-photos`** di dalam folder **Dog Vision**.
-2. Unggah beberapa foto anjing ke folder tersebut. Pada contoh ini dipakai **tiga foto**.
+2. Unggah beberapa foto anjing ke folder tersebut. Pada contoh ini dipakai **empat foto**.
 
 :::caution Format foto
 Fungsi `process_image()` kita memakai `decode_jpeg`, jadi gunakan foto berformat **JPG/JPEG**. Mengganti nama ekstensi saja **tidak mengubah format** file. Format seperti **HEIC** atau **PNG** perlu dikonversi dahulu.
@@ -58,9 +58,10 @@ custom_image_paths
 Contoh output:
 
 ```text
-['drive/MyDrive/Dog Vision/my-dog-photos/<foto-1>.jpg',
- 'drive/MyDrive/Dog Vision/my-dog-photos/<foto-2>.jpg',
- 'drive/MyDrive/Dog Vision/my-dog-photos/<foto-3>.jpg']
+['drive/MyDrive/Dog Vision/my-dog-photos/dog-1.jpeg',
+ 'drive/MyDrive/Dog Vision/my-dog-photos/dog-2.jpeg',
+ 'drive/MyDrive/Dog Vision/my-dog-photos/dog-3.jpg',
+ 'drive/MyDrive/Dog Vision/my-dog-photos/dog-4.jpg']
 ```
 
 ### Jika Hasilnya List Kosong
@@ -94,14 +95,14 @@ custom_preds.shape
 Contoh output:
 
 ```text
-(3, 120)
+(4, 120)
 ```
 
 :::info Tebak dulu
-Berapa shape hasilnya untuk tiga foto?
+Berapa shape hasilnya untuk empat foto?
 :::
 
-Hasilnya **`(3, 120)`**: tiga foto, masing-masing dengan **120 probabilitas**.
+Hasilnya **`(4, 120)`**: empat foto, masing-masing dengan **120 probabilitas**.
 
 ## Langkah 4: Mengubah Menjadi Label
 
@@ -116,7 +117,7 @@ custom_pred_labels
 Contoh output:
 
 ```text
-['lakeland_terrier', 'golden_retriever', 'labrador_retriever']
+['vizsla', 'german_shepherd', 'miniature_poodle', 'beagle']
 ```
 
 ## Langkah 5: Mengambil Gambar dari Batch
@@ -140,7 +141,7 @@ for image in custom_data.unbatch().as_numpy_iterator():
 plt.figure(figsize=(10, 10))
 
 for i, image in enumerate(custom_images):
-    plt.subplot(1, 3, i + 1)     # 1 baris, 3 kolom
+    plt.subplot(1, 4, i + 1)     # 1 baris, 4 kolom
     plt.xticks([])
     plt.yticks([])
     plt.title(custom_pred_labels[i])
@@ -150,14 +151,14 @@ for i, image in enumerate(custom_images):
 | Kode | Fungsi |
 | --- | --- |
 | `enumerate(...)` | Menghasilkan **nomor urut** `i` sekaligus **isinya** |
-| `plt.subplot(1, 3, i + 1)` | Posisi ke-`i + 1` pada grid 1 x 3 |
+| `plt.subplot(1, 4, i + 1)` | Posisi ke-`i + 1` pada grid 1 x 4 |
 | `plt.title(...)` | Menampilkan **label prediksi** |
 
 :::note
-Susunan `1, 3` hanya cukup untuk **tiga foto**. Jika fotonya lebih banyak, sesuaikan jumlah barisnya:
+Susunan `1, 4` hanya cukup untuk **empat foto**. Jika fotonya lebih banyak, sesuaikan jumlah barisnya:
 
 ```python
-jumlah_kolom = 3
+jumlah_kolom = 4
 jumlah_baris = int(np.ceil(len(custom_images) / jumlah_kolom))
 plt.subplot(jumlah_baris, jumlah_kolom, i + 1)
 ```
@@ -165,13 +166,16 @@ plt.subplot(jumlah_baris, jumlah_kolom, i + 1)
 
 ## Contoh Hasil
 
-Contoh hasil dengan tiga foto anjing:
+Contoh hasil dengan empat foto anjing:
+
+![Empat foto anjing beserta label prediksi: vizsla, german_shepherd, miniature_poodle, dan beagle](/img/deeplearning/hasil-prediksi-gambar-sendiri.png)
 
 | Foto | Prediksi Model | Catatan |
 | --- | --- | --- |
-| Foto 1: anak anjing berbulu halus | **Lakeland Terrier** | Anjingnya Labrador, jadi prediksinya **keliru**. Bulunya yang lebat saat masih kecil mungkin membuatnya terlihat mirip |
-| Foto 2 | **Golden Retriever** | **Benar** |
-| Foto 3 | **Labrador Retriever** | **Benar** |
+| Foto 1 | **Vizsla** | Anjing berbulu cokelat kemerahan, sesuai ciri ras ini |
+| Foto 2 | **German Shepherd** | Sesuai dengan tampilan fotonya |
+| Foto 3 | **Miniature Poodle** | Bulu keriting berwarna krem, sesuai dengan tampilan fotonya |
+| Foto 4 | **Beagle** | Bulu berwarna putih, cokelat, dan hitam, sesuai dengan tampilan fotonya |
 
 **Dog Vision** pun benar-benar hidup. 🐶🎉
 
@@ -195,9 +199,10 @@ for path, pred in zip(custom_image_paths, custom_preds):
 Contoh output:
 
 ```text
-<foto-1>.jpg: lakeland_terrier ...%, <ras> ...%, <ras> ...%
-<foto-2>.jpg: golden_retriever ...%, <ras> ...%, <ras> ...%
-<foto-3>.jpg: labrador_retriever ...%, <ras> ...%, <ras> ...%
+dog-1.jpeg: vizsla ...%, <ras> ...%, <ras> ...%
+dog-2.jpeg: german_shepherd ...%, <ras> ...%, <ras> ...%
+dog-3.jpg: miniature_poodle ...%, <ras> ...%, <ras> ...%
+dog-4.jpg: beagle ...%, <ras> ...%, <ras> ...%
 ```
 
 :::tip Bagikan hasilnya
