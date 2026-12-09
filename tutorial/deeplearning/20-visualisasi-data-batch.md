@@ -135,6 +135,8 @@ Sekarang kita tidak lagi berurusan dengan path file, melainkan **gambar yang sud
 show_25_images(train_images, train_labels)
 ```
 
+![25 gambar dari satu batch training beserta nama rasnya](/img/deeplearning/batch-training-1.jpg)
+
 Semua gambar berbentuk **persegi**, karena sudah diubah ukurannya menjadi **224 x 224**.
 
 ## Menampilkan Batch Validasi
@@ -152,6 +154,10 @@ Lakukan percobaan berikut:
 2. **Jalankan lagi** cell yang sama. Perhatikan gambarnya **berubah**.
 3. Jalankan cell **batch validasi**, ingat beberapa gambarnya.
 4. **Jalankan lagi**. Gambar yang muncul **tetap sama**.
+
+Berikut hasil menjalankan ulang cell batch training. Gambar dan labelnya sudah **berbeda** dari sebelumnya:
+
+![25 gambar dari batch training setelah cell dijalankan ulang, berbeda dari sebelumnya](/img/deeplearning/batch-training-2.jpg)
 
 | Dataset | Diacak? | Saat Cell Dijalankan Ulang |
 | --- | --- | --- |

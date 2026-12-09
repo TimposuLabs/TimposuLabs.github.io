@@ -193,13 +193,11 @@ Jika batang **paling kiri berwarna hijau**, prediksinya **benar**.
 
 ### Contoh Hasil
 
-Pada contoh `n=9`, model memprediksi **Collie**, padahal label aslinya (batang hijau) adalah **Border Collie**. Kedua nama ini terdengar mirip, tetapi di dataset merupakan **dua kelas yang berbeda**.
+![Bar plot 10 prediksi teratas: english_foxhound sekitar 0,14, papillon, standard_poodle, dan seterusnya, semua batang berwarna abu-abu](/img/deeplearning/hasil-plot-pred-conf.png)
 
-Ada juga ras lain di 10 besar, yaitu **Malamute**, yang jika dicari gambarnya terlihat memiliki pola **hitam putih** yang mirip. Dari sini kita mulai memahami **apa yang membingungkan model**.
+Pada contoh `n=9`, **semua batang berwarna abu-abu**. Artinya, label asli **tidak masuk 10 besar**. Prediksi tertinggi adalah **English Foxhound** dengan nilai sekitar **0,14** (14%), disusul **Papillon** dan **Standard Poodle**.
 
-:::info
-Penjelasan tentang kemiripan warna hanyalah **dugaan** berdasarkan pengamatan. Kita tidak bisa memastikan ciri yang digunakan model hanya dari hal tersebut.
-:::
+Nilai tertinggi yang rendah menunjukkan model **belum yakin**. Wajar, karena model ini baru dilatih dengan **subset 1.000 gambar**.
 
 :::note
 Hasil Anda **bisa berbeda** dari contoh ini.

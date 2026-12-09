@@ -123,21 +123,23 @@ Plot sebanyak ini bisa memerlukan **beberapa saat** untuk tampil.
 
 ## Menganalisis Hasil
 
-Berikut beberapa contoh hasilnya:
+Hasilnya seperti berikut:
+
+![Enam sampel validasi: setiap baris berisi dua gambar dengan judul merah, masing-masing diikuti plot 10 prediksi teratas](/img/deeplearning/hasil-visualisasi-prediksi.png)
 
 | Prediksi Model | Label Asli | Catatan |
 | --- | --- | --- |
-| Border Terrier (sekitar 22%) | **Cairn** | Salah, dengan keyakinan rendah |
-| Lakeland Terrier (sangat yakin) | **Bluetick** | Salah. Label asli berada di **urutan ke-4**. Isi gambarnya ramai |
-| Golden Retriever | **Flat-coated Retriever** | Salah, tertukar antarjenis retriever |
-| Irish Wolfhound (sekitar 34%) | **Yorkshire Terrier** | Salah. Gambarnya ramai, ada orang di dalamnya |
-| Miniature Poodle | **Standard Poodle** | Salah, tertukar antarjenis pudel |
-| Groenendael (sekitar 96%) | **Groenendael** | **Benar**, dengan keyakinan sangat tinggi |
+| Dandie Dinmont (sekitar 11%) | **Cairn** | Salah. Label asli tidak masuk 10 besar |
+| Bluetick (sekitar 8%) | **Scotch Terrier** | Salah. Label asli tidak masuk 10 besar |
+| Cocker Spaniel (sekitar 16%) | **Basset** | Salah. Label asli tidak masuk 10 besar |
+| Giant Schnauzer (sekitar 9%) | **Bluetick** | Salah. Gambarnya ramai, ada banyak perabot |
+| Collie (sekitar 13%) | **Airedale** | Salah. Label asli berada di **urutan ke-7** (batang hijau) |
+| Mexican Hairless (sekitar 6%) | **Bedlington Terrier** | Salah. Label asli tidak masuk 10 besar |
 
-Ada juga prediksi yang **sangat yakin**, misalnya sekitar **98%** pada satu kelas, sehingga nilai kelas lainnya jauh lebih kecil.
+Pada contoh ini, keenam prediksi **salah** dan keyakinannya **rendah**, antara **6% sampai 16%**. Judul yang merah menandakan prediksi salah.
 
 :::note
-Nama kelas di dataset ditulis dengan **garis bawah**, misalnya `lakeland_terrier`. Hasil Anda bisa berbeda dari contoh ini.
+Nama kelas di dataset ditulis dengan **garis bawah**, misalnya `scotch_terrier`. Hasil Anda bisa berbeda dari contoh ini.
 :::
 
 ## Mengapa Model Bisa Keliru?

@@ -168,6 +168,8 @@ Di Colab, grafik ini bisa langsung tampil **tanpa meng-import Matplotlib secara 
 
 Grafiknya menampilkan **120 batang**, satu untuk setiap ras, diurutkan dari jumlah gambar terbanyak. Contoh ras yang terlihat pada grafik adalah **Scottish Deerhound** dan **Eskimo Dog**.
 
+![Grafik batang jumlah gambar untuk 120 ras anjing, dari sekitar 126 gambar hingga sekitar 66 gambar](/img/deeplearning/jumlah-gambar-per-ras.png)
+
 ### Rata-rata dan Median
 
 ```python

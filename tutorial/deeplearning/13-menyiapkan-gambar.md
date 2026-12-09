@@ -29,6 +29,8 @@ Image(f"drive/MyDrive/Dog Vision/train/{contoh_id}.jpg")
 Kolom `id` hanya berisi nama **tanpa ekstensi**. Nama file aslinya diakhiri **`.jpg`**, sehingga ekstensi tersebut harus ditambahkan.
 :::
 
+![Foto anjing pertama dari data training](/img/deeplearning/contoh-gambar-training.jpg)
+
 Fungsi ini berguna untuk **memeriksa gambar** yang sedang diolah. Cara lainnya adalah menggunakan `imshow()` dari **Matplotlib**, yang akan digunakan nanti.
 
 ### Melihat Docstring di Colab
