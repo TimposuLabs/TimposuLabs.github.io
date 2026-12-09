@@ -193,6 +193,24 @@ Angka tersebut diukur pada **data yang dipakai untuk melatih**. Tanpa **validati
 
 Untuk mengujinya, kita bisa memakai **data test** dari Kaggle: membuatnya menjadi batch, membuat prediksi, lalu **mengirimnya ke Kaggle**.
 
+### Untuk Apa Dikirim ke Kaggle?
+
+Tujuannya satu: **mengetahui seberapa baik model bekerja pada gambar yang belum pernah dilihatnya**.
+
+Anggap saja seperti ujian:
+
+| Bagian | Analogi | Keterangan |
+| --- | --- | --- |
+| **Data training** | Soal latihan | Kita punya kunci jawabannya, dan model belajar dari situ |
+| **Data test** | Soal ujian | Kunci jawabannya **disimpan Kaggle**, bukan kita |
+| **Mengirim ke Kaggle** | Mengumpulkan lembar jawaban | Kaggle memeriksanya dengan kunci rahasia, lalu memberi **nilai** |
+
+Kita tidak bisa menilainya sendiri karena **data test tidak punya label**. Kalau model dinilai dengan soal latihan, nilainya pasti bagus karena model sudah menghafalnya, dan itu tidak membuktikan model benar-benar bisa.
+
+:::note Mengirim ke Kaggle tidak wajib
+Mengirim ke Kaggle bukan bagian dari Deep Learning-nya. Ia hanya cara untuk mendapat **nilai ujian yang jujur**. Jika kita sudah punya cara lain untuk menguji pada data yang tidak dipakai melatih, misalnya **validation set**, pengiriman ini tidak diperlukan. Bedanya, kita tidak mendapat **skor resmi** dan **peringkat** dibanding peserta lain.
+:::
+
 ## Memuat Model Penuh
 
 Periksa folder `models`, lalu muat file hasil training penuh:
